@@ -6618,7 +6618,7 @@ h2.content-heading {
 
 @media (min-width: 1025px) {
   .nav-item-has-dropdown.has-mega-menu {
-    position: static;
+    position: relative;
   }
 }
 
@@ -6675,22 +6675,22 @@ h2.content-heading {
   list-style: none;
 }
 
-/* Desktop Mega Dropdown Architecture (3-Column White Panel matching benchmark) */
+/* Desktop Mega Dropdown Architecture (Exact Match with Standard Dropdowns) */
 @media (min-width: 1025px) {
   .nav-dropdown-menu.nav-mega-dropdown {
     position: absolute;
     top: 100%;
     left: 0;
-    right: 0;
-    width: 100%;
+    right: auto;
+    width: max-content;
     background: #ffffff;
     border-top: 3.5px solid #dfb235;
     border-bottom: 2px solid #e2e8f0;
     border-left: 1px solid #e2e8f0;
     border-right: 1px solid #e2e8f0;
     border-radius: 0 0 10px 10px;
-    box-shadow: 0 24px 50px rgba(6, 42, 54, 0.22);
-    padding: 2.25rem 2.5rem;
+    box-shadow: 0 20px 45px rgba(6, 42, 54, 0.2);
+    padding: 1.25rem 1.5rem;
     margin: 0;
     list-style: none;
     opacity: 0;
@@ -6708,35 +6708,36 @@ h2.content-heading {
   }
 
   .mega-dropdown-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(240px, 1fr));
-    gap: 3.5rem;
-    align-items: start;
-    max-width: 1200px;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 2.25rem;
+    align-items: flex-start;
+    width: max-content;
+    margin: 0;
   }
 
   .mega-col {
     display: flex;
     flex-direction: column;
+    min-width: 190px;
   }
 
   .mega-col-title {
-    font-size: 1.12rem;
+    font-size: 0.94rem;
     font-weight: 800;
     text-transform: uppercase;
-    color: #062a36;
+    color: #8b3a0e;
     letter-spacing: 0.5px;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.95rem;
-    border-bottom: 2px solid #e2e8f0;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1.5px solid #dfb235;
     font-family: var(--font-heading);
   }
 
   .mega-col-title.highlighted-title {
-    color: #854d0e;
-    font-weight: 900;
-    border-bottom: 2px solid #dfb235;
+    color: #8b3a0e;
+    font-weight: 800;
+    border-bottom: 1.5px solid #dfb235;
   }
 
   .mega-col-list {
@@ -6745,26 +6746,27 @@ h2.content-heading {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.1rem;
   }
 
   .nav-mega-dropdown .dropdown-link-btn {
     width: 100%;
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
-    padding: 0.42rem 0.65rem;
+    padding: 0.55rem 0.85rem;
     background: transparent;
     border: none;
     text-align: left;
     color: #1e293b;
-    font-size: 1rem;
+    font-size: 0.94rem;
     font-weight: 600;
     cursor: pointer;
     border-radius: 4px;
-    border-bottom: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
     transition: all 0.2s ease;
     font-family: var(--font-body);
+    white-space: nowrap;
   }
 
   .nav-mega-dropdown .dropdown-link-btn .sub-arrow {
@@ -6772,15 +6774,14 @@ h2.content-heading {
   }
 
   .nav-mega-dropdown .dropdown-link-btn:hover {
-    background: rgba(223, 178, 53, 0.12);
+    background: rgba(223, 178, 53, 0.14);
     color: #062a36;
     font-weight: 700;
-    padding-left: 0.95rem;
+    padding-left: 1.15rem;
   }
 
   .nav-mega-dropdown .dropdown-link-btn:hover .sub-arrow {
-    color: #dfb235;
-    transform: translateX(4px);
+    display: none;
   }
 }
 
@@ -7664,101 +7665,129 @@ h2.content-heading {
   margin-bottom: 1rem;
 }
 
-/* Member Profile Photo Card Grid */
+/* Member Profile Photo Card Grid - Matrix Format matching design screenshot */
 .member-profile-photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.35rem;
-  margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+  align-items: stretch;
 }
 
 .member-photo-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
+  border-radius: var(--radius-md, 8px);
+  padding: 1.25rem 1.25rem 1.5rem 1.25rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  text-align: center;
 }
 
 .member-photo-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(6, 42, 54, 0.08);
-  border-color: #dfb235;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(13, 92, 117, 0.12);
+  border-color: var(--primary-navy);
 }
 
 .member-card-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
+  width: 100%;
+  margin-bottom: 0;
 }
 
+/* Using display: contents so header children can be re-ordered using CSS order */
+.member-meta-block {
+  display: contents;
+}
+
+/* 1. Category / Role at the top above photo */
+.member-role-badge {
+  order: 1;
+  display: block;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  font-family: var(--font-heading);
+  margin: 0 0 0.85rem 0;
+  letter-spacing: 0.2px;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.member-photo-card.primary-lead .member-role-badge {
+  color: var(--primary-navy);
+}
+
+/* 2. Square Photo Frame directly below role */
 .member-avatar-frame {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
+  order: 2;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-height: 280px;
+  border-radius: 4px;
   overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  margin: 0 0 0.9rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
   flex-shrink: 0;
-  border: 3px solid #dfb235;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  background: #f1f5f9;
 }
 
 .member-avatar-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
 }
 
-.member-meta-block {
-  flex: 1;
-  min-width: 0;
+.member-photo-card:hover .member-avatar-frame img {
+  transform: scale(1.03);
 }
 
-.member-role-badge {
-  display: inline-block;
-  background: #e0f2fe;
-  color: #0369a1;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
-  margin-bottom: 0.35rem;
-}
-
-.member-photo-card.primary-lead .member-role-badge {
-  background: #dfb235;
-  color: #062a36;
-}
-
+/* 3. Member Name below photo */
 .member-name {
-  font-size: 1.05rem;
-  color: #062a36;
-  font-weight: 800;
-  line-height: 1.3;
-  margin: 0 0 0.2rem 0;
-}
-
-.member-subtitle {
-  font-size: 0.78rem;
-  color: #64748b;
-  font-weight: 600;
+  order: 3;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  text-align: center;
+  margin: 0 0 0.3rem 0;
   line-height: 1.35;
+  font-family: var(--font-heading);
 }
 
+/* 4. Subtitle / Designation */
+.member-subtitle {
+  order: 4;
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.45;
+  margin: 0 0 0.25rem 0;
+  min-height: 2.6rem;
+}
+
+/* 5. Horizontal divider line & Description (Bio/Quote) */
 .member-desc {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
   font-size: 0.84rem;
   color: #334155;
-  line-height: 1.55;
-  margin-top: 0.4rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid #f1f5f9;
+  line-height: 1.6;
+  text-align: center;
 }
 
 /* Managing Committee Officers Grid */
@@ -14058,3 +14087,54 @@ h2.content-heading {
 
 
 
+
+
+/* ==========================================================================
+   LANDING PAGE SOFT SCROLL REVEAL ANIMATIONS (MATCHING BENCHMARK VIDEO)
+   ========================================================================== */
+.landing-soft-reveal-wrapper {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.landing-soft-reveal-wrapper.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger card reveals inside sections for high-end feel */
+.landing-soft-reveal-wrapper.is-revealed .course-card-enhanced,
+.landing-soft-reveal-wrapper.is-revealed .ref-feature-card,
+.landing-soft-reveal-wrapper.is-revealed .testimonial-card,
+.landing-soft-reveal-wrapper.is-revealed .highlight-matrix-card {
+  animation: softFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes softFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .landing-soft-reveal-wrapper {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .landing-soft-reveal-wrapper.is-revealed .course-card-enhanced,
+  .landing-soft-reveal-wrapper.is-revealed .ref-feature-card,
+  .landing-soft-reveal-wrapper.is-revealed .testimonial-card,
+  .landing-soft-reveal-wrapper.is-revealed .highlight-matrix-card {
+    animation: none !important;
+  }
+}

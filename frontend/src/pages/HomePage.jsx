@@ -11,45 +11,68 @@ import TestimonialsSection from '../components/public/TestimonialsSection';
 import LandingPlacementSection from '../components/public/LandingPlacementSection';
 import CampusLocationSection from '../components/public/CampusLocationSection';
 import Footer from '../components/public/Footer';
+import AnimatedSection from '../components/public/AnimatedSection';
 
 export default function HomePage() {
   return (
     <div className="public-portal-root">
-      {/* 1. Header & Navigation */}
+      {/* 1. Header & Navigation (Fixed/Sticky) */}
       <Navbar />
 
-      {/* 2. Hero Visual Slider (Auto-sliding Front Banners with Footer Marquee Alert) */}
-      <HeroSlider />
+      {/* 2. Hero Visual Slider (Immediate visible viewport with entrance effect) */}
+      <AnimatedSection delay={50}>
+        <HeroSlider />
+      </AnimatedSection>
 
-      {/* 3. Academic Programs & Courses Offering (B.Com, BBA, B.A. with In-Depth Fee Details) */}
-      <CoursesSection />
+      {/* 3. Academic Programs & Courses Offering (B.Com, BBA, B.A.) */}
+      <AnimatedSection>
+        <CoursesSection />
+      </AnimatedSection>
 
-      {/* 4. WHY IIFCCMS ? (A Community of Possibilities with Campus Photos & Formatted Key Points) */}
-      <WhyChooseSection />
+      {/* 4. WHY IIFCCMS ? (A Community of Possibilities) */}
+      <AnimatedSection>
+        <WhyChooseSection />
+      </AnimatedSection>
 
-      {/* 5. FACULTY MENTORSHIP & LEADERSHIP (Positioned Directly Below Why IIFCCMS) */}
-      <FacultySection />
+      {/* 5. FACULTY MENTORSHIP & LEADERSHIP */}
+      <AnimatedSection>
+        <FacultySection />
+      </AnimatedSection>
 
-      {/* 6. Campus Tour & World-Class Infrastructure (Horizontally Aligned Walkthrough & Highlights) */}
-      <CampusTourSection />
+      {/* 6. Campus Tour & World-Class Infrastructure */}
+      <AnimatedSection>
+        <CampusTourSection />
+      </AnimatedSection>
 
       {/* 7. Campus Highlights (Continuous Photo Slider Matrix) */}
-      <HighlightsSection />
+      <AnimatedSection>
+        <HighlightsSection />
+      </AnimatedSection>
 
-      {/* 8. Official Notice Board & CCSU Weblinks (Notification Section) */}
-      <CombinedNoticesCcsuSection />
+      {/* 8. Official Notice Board & CCSU Weblinks */}
+      <AnimatedSection>
+        <CombinedNoticesCcsuSection />
+      </AnimatedSection>
 
-      {/* 9. TESTIMONIALS (Positioned Just After Notification Section) */}
-      <TestimonialsSection />
+      {/* 9. TESTIMONIALS */}
+      <AnimatedSection>
+        <TestimonialsSection />
+      </AnimatedSection>
 
-      {/* 10. PLACEMENTS (Minimal Career Assistance & Placement Highlights) */}
-      <LandingPlacementSection />
+      {/* 10. PLACEMENTS (Career Assistance & Recruiters) */}
+      <AnimatedSection>
+        <LandingPlacementSection />
+      </AnimatedSection>
 
       {/* 11. Campus Location (Visit Our Greater Noida Campus) */}
-      <CampusLocationSection />
+      <AnimatedSection>
+        <CampusLocationSection />
+      </AnimatedSection>
 
       {/* 12. Clean Footer */}
-      <Footer />
+      <AnimatedSection>
+        <Footer />
+      </AnimatedSection>
     </div>
   );
 }

@@ -3,9 +3,9 @@ import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '../components/public/Navbar';
 import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
-import { 
-  History, Target, Award, Users, Shield, 
-  GraduationCap, ListChecks, Phone, Mail, MapPin, 
+import {
+  History, Target, Award, Users, Shield,
+  GraduationCap, ListChecks, Phone, Mail, MapPin,
   ChevronRight, ExternalLink, BookOpen, CheckCircle2,
   Building2, FileText, HeartHandshake, ShieldCheck, Download
 } from 'lucide-react';
@@ -31,19 +31,19 @@ function PdfDownloadBadge({ label }) {
   };
 
   return (
-    <a 
-      href="#download-pdf" 
-      onClick={handleClick} 
+    <a
+      href="#download-pdf"
+      onClick={handleClick}
       className="official-pdf-badge"
       title={`Download ${label || 'Document'} PDF`}
     >
       <div className="pdf-paper-icon">
         <svg width="24" height="30" viewBox="0 0 24 30" fill="none">
-          <path d="M2 2C2 0.895431 2.89543 0 4 0H16L22 6V28C22 29.1046 21.1046 30 20 30H4C2.89543 30 2 29.1046 2 28V2Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2"/>
-          <path d="M16 0V6H22" fill="#e2e8f0"/>
-          <rect x="4" y="14" width="16" height="11" rx="1.5" fill="#ef4444"/>
+          <path d="M2 2C2 0.895431 2.89543 0 4 0H16L22 6V28C22 29.1046 21.1046 30 20 30H4C2.89543 30 2 29.1046 2 28V2Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
+          <path d="M16 0V6H22" fill="#e2e8f0" />
+          <rect x="4" y="14" width="16" height="11" rx="1.5" fill="#ef4444" />
           <text x="12" y="22.5" fill="#ffffff" fontSize="6.5" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">PDF</text>
-          <path d="M12 5V11M12 11L9.5 8.5M12 11L14.5 8.5" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M12 5V11M12 11L9.5 8.5M12 11L14.5 8.5" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
       {label && <span className="pdf-label-text">{label}</span>}
@@ -103,7 +103,7 @@ export default function AboutPage() {
               <ul className="sidebar-tab-list">
                 {tabs.map((tab) => (
                   <li key={tab.key}>
-                    <button 
+                    <button
                       onClick={() => setTab(tab.key)}
                       className={`sidebar-tab-btn ${currentTab === tab.key ? 'active' : ''}`}
                     >
@@ -130,7 +130,7 @@ export default function AboutPage() {
               <div className="tab-content-card">
                 <div className="content-badge">GENESIS &amp; HERITAGE</div>
                 <h2 className="content-heading">Institutional History</h2>
-                
+
                 {/* Top Golden/Amber Establishment Callout matching reference design */}
                 <div className="history-gold-callout">
                   IIF College of Commerce &amp; Management Studies (IIF CCMS) is affiliated to Chaudhary Charan Singh (CCS) University, Meerut. IIF College of Commerce &amp; Management Studies is founded under a Public Charitable Trust duly registered U/S 12 of Income Tax Act 1961. It is a part of prestigious Indian Institute of Finance Group.
@@ -447,13 +447,7 @@ export default function AboutPage() {
                   The executive governing body guiding institutional policies, statutory compliance, and developmental planning.
                 </p>
 
-                {/* Official Managing Committee Group Photo */}
-                <div style={{ marginBottom: '2.5rem', borderRadius: '14px', overflow: 'hidden', border: '2px solid #cbd5e1', boxShadow: '0 6px 22px rgba(0,0,0,0.08)' }}>
-                  <img src={mcPhoto} alt="IIFCCMS Official Managing Committee" style={{ width: '100%', height: 'auto', display: 'block' }} />
-                  <div style={{ background: '#062a36', color: '#fde047', padding: '0.65rem 1.25rem', fontSize: '0.85rem', fontWeight: 800 }}>
-                    Official Managing Committee &amp; Governing Secretariat of IIFCCMS
-                  </div>
-                </div>
+
 
                 <div className="member-profile-photo-grid">
                   <div className="member-photo-card primary-lead">
