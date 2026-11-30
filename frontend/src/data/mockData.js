@@ -493,7 +493,7 @@ export const INITIAL_HERO_SLIDES = [
     id: 1,
     bgImage: banner1,
     tag: "CAMPUS OVERVIEW",
-    caption: "IIFCCMS • Greater Noida (College Code: 472)",
+    caption: "IIFCCMS • Greater Noida (Affiliated to CCSU Meerut)",
     order: 1,
     isActive: true
   },
@@ -763,10 +763,10 @@ export const INITIAL_ADVISORY_COUNCIL = [
 export const INITIAL_APPROVALS = [
   {
     id: 1,
-    title: "CCSU Meerut College Affiliation Letter (College Code: 472)",
+    title: "CCSU Meerut College Affiliation Letter",
     category: "University Affiliation",
     fileUrl: "#",
-    refCode: "CCSU/AFFIL/472",
+    refCode: "CCSU/AFFIL/REG",
     date: "2024-06-15"
   },
   {
@@ -790,7 +790,7 @@ export const INITIAL_APPROVALS = [
     title: "Govt. of Uttar Pradesh NOC for Higher Education Programs",
     category: "State Government NOC",
     fileUrl: "#",
-    refCode: "UP-GOVT/HE/NOC/472",
+    refCode: "UP-GOVT/HE/NOC/REG",
     date: "2023-08-19"
   }
 ];

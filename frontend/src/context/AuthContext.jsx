@@ -5,23 +5,9 @@ export const DEMO_ACCOUNTS = [
   {
     email: "admin@iifccms.edu.in",
     password: "Admin@2026!Secure",
-    name: "Principal / Executive Secretariat",
+    name: "Administration Login",
     role: "ROLE_SUPER_ADMIN",
-    roleLabel: "Super Administrator"
-  },
-  {
-    email: "academics@iifccms.edu.in",
-    password: "Academic@2026!",
-    name: "Prof. Ritu Saxena (Academic Cell)",
-    role: "ROLE_ACADEMIC_ADMIN",
-    roleLabel: "Academic Administrator"
-  },
-  {
-    email: "admissions@iifccms.edu.in",
-    password: "Admission@2026!",
-    name: "Counseling & Admissions Desk",
-    role: "ROLE_ADMISSION_OFFICER",
-    roleLabel: "Admission Officer"
+    roleLabel: "Administration Login"
   }
 ];
 

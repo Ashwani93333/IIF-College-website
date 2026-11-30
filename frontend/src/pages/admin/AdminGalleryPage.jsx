@@ -10,14 +10,30 @@ export default function AdminGalleryPage() {
     title: "",
     category: "Campus",
     caption: "",
-    imageUrl: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+    imageUrl: "",
     isActive: true
   });
 
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (uploadEvent) => {
+        setForm(prev => ({ ...prev, imageUrl: uploadEvent.target.result }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!form.imageUrl) {
+      alert("Please upload a local image file.");
+      return;
+    }
     addGalleryItem(form);
     setModalOpen(false);
+    setForm({ title: "", category: "Campus", caption: "", imageUrl: "", isActive: true });
   };
 
   return (
@@ -87,8 +103,13 @@ export default function AdminGalleryPage() {
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Image URL *</label>
-                  <input type="text" required className="form-control" value={form.imageUrl} onChange={e => setForm({ ...form, imageUrl: e.target.value })} />
+                  <label>Upload Local Image File *</label>
+                  <input type="file" accept="image/*" required className="form-control" onChange={handleFileUpload} />
+                  {form.imageUrl && (
+                    <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', height: '140px', border: '1px solid #cbd5e1' }}>
+                      <img src={form.imageUrl} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                  )}
                 </div>
                 <div className="form-group">
                   <label>Caption / Notes</label>

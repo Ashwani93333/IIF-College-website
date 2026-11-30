@@ -20,7 +20,7 @@ export default function HeroSlider() {
       id: 1,
       bgImage: banner1,
       tag: "CAMPUS OVERVIEW",
-      caption: "IIFCCMS • Greater Noida (College Code: 472)"
+      caption: "IIFCCMS • Greater Noida (Affiliated to CCSU Meerut)"
     },
     {
       id: 2,

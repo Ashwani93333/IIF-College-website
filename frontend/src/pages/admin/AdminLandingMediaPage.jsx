@@ -70,7 +70,7 @@ export default function AdminLandingMediaPage() {
       setEditingHero(null);
       setHeroForm({
         tag: "CAMPUS OVERVIEW",
-        caption: "IIFCCMS • Greater Noida (College Code: 472)",
+        caption: "IIFCCMS • Greater Noida (Affiliated to CCSU Meerut)",
         bgImage: "",
         order: heroSlides.length + 1,
         isActive: true
@@ -82,7 +82,7 @@ export default function AdminLandingMediaPage() {
   const handleSaveHero = (e) => {
     e.preventDefault();
     if (!heroForm.bgImage) {
-      alert("Please upload or provide an image URL for the banner slide.");
+      alert("Please upload a local image file for the banner slide.");
       return;
     }
     if (editingHero) {
@@ -120,7 +120,7 @@ export default function AdminLandingMediaPage() {
   const handleSaveHighlight = (e) => {
     e.preventDefault();
     if (!highlightForm.photoUrl) {
-      alert("Please upload or provide an image URL for the campus highlight.");
+      alert("Please upload a local image file for the campus highlight.");
       return;
     }
     if (editingHighlight) {
@@ -135,7 +135,7 @@ export default function AdminLandingMediaPage() {
   const handleSaveGallery = (e) => {
     e.preventDefault();
     if (!galleryForm.imageUrl) {
-      alert("Please upload or provide a photo URL.");
+      alert("Please upload a local photo file.");
       return;
     }
     addGalleryItem(galleryForm);
@@ -435,17 +435,6 @@ export default function AdminLandingMediaPage() {
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label>Or Paste Image URL</label>
-                  <input
-                    type="text"
-                    placeholder="https://..."
-                    className="form-control"
-                    value={heroForm.bgImage}
-                    onChange={e => setHeroForm({ ...heroForm, bgImage: e.target.value })}
-                  />
-                </div>
-
                 {heroForm.bgImage && (
                   <div style={{ marginTop: '1rem', borderRadius: '8px', overflow: 'hidden', height: '140px', border: '1px solid #cbd5e1' }}>
                     <img src={heroForm.bgImage} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -523,17 +512,6 @@ export default function AdminLandingMediaPage() {
                   />
                 </div>
 
-                <div className="form-group">
-                  <label>Or Paste Image URL</label>
-                  <input
-                    type="text"
-                    placeholder="https://..."
-                    className="form-control"
-                    value={highlightForm.photoUrl}
-                    onChange={e => setHighlightForm({ ...highlightForm, photoUrl: e.target.value })}
-                  />
-                </div>
-
                 {highlightForm.photoUrl && (
                   <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', height: '140px', border: '1px solid #cbd5e1' }}>
                     <img src={highlightForm.photoUrl} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -604,17 +582,6 @@ export default function AdminLandingMediaPage() {
                     accept="image/*"
                     className="form-control"
                     onChange={e => handleFileChange(e, (dataUrl) => setGalleryForm({ ...galleryForm, imageUrl: dataUrl }))}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Or Paste Image URL</label>
-                  <input
-                    type="text"
-                    placeholder="https://..."
-                    className="form-control"
-                    value={galleryForm.imageUrl}
-                    onChange={e => setGalleryForm({ ...galleryForm, imageUrl: e.target.value })}
                   />
                 </div>
 

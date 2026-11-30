@@ -350,7 +350,7 @@ export default function AdminFacultyPage() {
 
                 {/* Photo Upload & Preview */}
                 <div className="form-group">
-                  <label>Faculty Profile Photo</label>
+                  <label>Upload Faculty Profile Photo</label>
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                     <img 
                       src={form.photoUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"} 
@@ -363,16 +363,11 @@ export default function AdminFacultyPage() {
                         accept="image/*" 
                         onChange={handleFileUpload} 
                         className="form-control"
-                        style={{ marginBottom: '0.4rem', fontSize: '0.82rem' }}
-                      />
-                      <input 
-                        type="text" 
-                        placeholder="Or enter Image URL directly..." 
-                        className="form-control"
-                        value={form.photoUrl}
-                        onChange={e => setForm({ ...form, photoUrl: e.target.value })}
                         style={{ fontSize: '0.82rem' }}
                       />
+                      <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
+                        Select a local JPG, PNG, or WebP image file.
+                      </div>
                     </div>
                   </div>
                 </div>
