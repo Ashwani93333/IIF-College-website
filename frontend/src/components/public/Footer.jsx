@@ -60,7 +60,7 @@ export default function Footer() {
                   IIFCCMS Greater Noida
                 </h4>
                 <span style={{ fontSize: '0.88rem', color: '#dfb235', fontWeight: '700', letterSpacing: '0.5px' }}>
-                  COLLEGE CODE - 472 • AFFILIATED TO CCSU
+                  AFFILIATED TO CCS UNIVERSITY, MEERUT
                 </span>
               </div>
             </div>

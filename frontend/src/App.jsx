@@ -24,8 +24,12 @@ import AdminAdmissionsPage from './pages/admin/AdminAdmissionsPage';
 import AdminNoticesPage from './pages/admin/AdminNoticesPage';
 import AdminCoursesPage from './pages/admin/AdminCoursesPage';
 import AdminFacultyPage from './pages/admin/AdminFacultyPage';
-import AdminGalleryPage from './pages/admin/AdminGalleryPage';
+import AdminLandingMediaPage from './pages/admin/AdminLandingMediaPage';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+import AdminScholarshipsPage from './pages/admin/AdminScholarshipsPage';
+import AdminTestimonialsPage from './pages/admin/AdminTestimonialsPage';
+import AdminGovernancePage from './pages/admin/AdminGovernancePage';
+import AdminCompliancePage from './pages/admin/AdminCompliancePage';
 
 export default function App() {
   return (
@@ -61,10 +65,15 @@ export default function App() {
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
               <Route path="dashboard" element={<AdminDashboardPage />} />
               <Route path="admissions" element={<AdminAdmissionsPage />} />
-              <Route path="notices" element={<AdminNoticesPage />} />
               <Route path="courses" element={<AdminCoursesPage />} />
+              <Route path="scholarships" element={<AdminScholarshipsPage />} />
               <Route path="faculty" element={<AdminFacultyPage />} />
-              <Route path="gallery" element={<AdminGalleryPage />} />
+              <Route path="media" element={<AdminLandingMediaPage />} />
+              <Route path="gallery" element={<AdminLandingMediaPage />} />
+              <Route path="notices" element={<AdminNoticesPage />} />
+              <Route path="testimonials" element={<AdminTestimonialsPage />} />
+              <Route path="governance" element={<AdminGovernancePage />} />
+              <Route path="compliance" element={<AdminCompliancePage />} />
               <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
 

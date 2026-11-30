@@ -218,11 +218,11 @@ export default function ApplicationPrint({ data = null, isDraft = false }) {
             <div>
               <strong>Regular UG Programme(s) :</strong> &nbsp;&nbsp;
               <span style={{ fontWeight: data?.programme === 'BBA' ? 800 : 400 }}>
-                [{data?.programme === 'BBA' ? '✓' : ' '}] 1. Bachelor of Business Administration (BBA) (Code 454)
+                [{data?.programme === 'BBA' ? '✓' : ' '}] 1. Bachelor of Business Administration (BBA)
               </span>
               &nbsp;&nbsp;&nbsp;&nbsp;
               <span style={{ fontWeight: (data?.programme === 'B.Com' || data?.programme === 'BCom') ? 800 : 400 }}>
-                [{data?.programme === 'B.Com' || data?.programme === 'BCom' ? '✓' : ' '}] 2. Bachelor of Commerce (B.Com) (Code 472)
+                [{data?.programme === 'B.Com' || data?.programme === 'BCom' ? '✓' : ' '}] 2. Bachelor of Commerce (B.Com)
               </span>
               &nbsp;&nbsp;&nbsp;&nbsp;
               <span style={{ fontWeight: (data?.programme === 'B.A.' || data?.programme === 'BA') ? 800 : 400 }}>

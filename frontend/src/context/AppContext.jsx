@@ -352,6 +352,11 @@ export function AppProvider({ children }) {
     showToast("Faculty profile added to public directory!");
   };
 
+  const updateFaculty = (id, fields) => {
+    setFaculty(prev => prev.map(f => f.id === id ? { ...f, ...fields } : f));
+    showToast("Faculty profile updated!");
+  };
+
   const deleteFaculty = (id) => {
     setFaculty(prev => prev.filter(f => f.id !== id));
     showToast("Faculty profile removed.", "info");
@@ -365,6 +370,11 @@ export function AppProvider({ children }) {
     };
     setGallery(prev => [item, ...prev]);
     showToast("Campus media image added to gallery!");
+  };
+
+  const updateGalleryItem = (id, fields) => {
+    setGallery(prev => prev.map(g => g.id === id ? { ...g, ...fields } : g));
+    showToast("Campus media image updated!");
   };
 
   const deleteGalleryItem = (id) => {
@@ -679,8 +689,10 @@ export function AppProvider({ children }) {
       submitApplication,
       updateApplicationStatus,
       addFaculty,
+      updateFaculty,
       deleteFaculty,
       addGalleryItem,
+      updateGalleryItem,
       deleteGalleryItem,
       submitInquiry,
       updateInquiryStatus,

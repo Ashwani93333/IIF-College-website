@@ -153,10 +153,6 @@ export default function Navbar() {
       <div className="glb-top-utility-bar">
         <div className="container glb-top-container">
           <div className="glb-top-left">
-            <span className="glb-college-code">
-              COLLEGE CODE - 472
-            </span>
-            <span className="divider">|</span>
             <Link to="/latest-updates?tab=student-activities" className="glb-top-link">Student Corner</Link>
             <span className="divider">|</span>
             <Link to="/about?tab=public-disclosure" className="glb-top-link">Public Disclosure</Link>

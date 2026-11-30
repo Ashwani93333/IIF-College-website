@@ -569,7 +569,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             Online Application &amp; Registration Portal
           </div>
           <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.2rem' }}>
-            BBA (Code 454) &bull; B.Com (Code 472) &bull; B.A. (NEP 2020) &bull; Affiliated to CCS University Meerut
+            BBA &bull; B.Com &bull; B.A. &bull; Affiliated to CCS University Meerut
           </div>
         </div>
 
@@ -797,7 +797,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                     />
                     <div>
                       <strong style={{ fontSize: '0.95rem', color: 'var(--primary-navy-dark, #062a36)' }}>BBA</strong>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Code: 454</div>
+                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Management</div>
                     </div>
                   </label>
 
@@ -820,7 +820,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                     />
                     <div>
                       <strong style={{ fontSize: '0.95rem', color: 'var(--primary-navy-dark, #062a36)' }}>B.Com</strong>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Code: 472</div>
+                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Commerce</div>
                     </div>
                   </label>
 
@@ -2045,7 +2045,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                   </button>
                 </div>
                 <div style={{ fontSize: '0.85rem', color: '#334155' }}>
-                  <div>Programme: <strong>{formData.programme} {formData.programme === 'BBA' ? '(Code 454)' : formData.programme === 'B.Com' ? '(Code 472)' : '(NEP 2020)'}</strong></div>
+                  <div>Programme: <strong>{formData.programme}</strong></div>
                   <div>Session: {formData.academicSession} &bull; Pathway: {formData.writtenExam}</div>
                 </div>
               </div>

@@ -5,7 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { 
   LayoutDashboard, Users, FileText, BookOpen, GraduationCap, 
   Image, Settings, LogOut, ExternalLink, RotateCcw, 
-  ShieldCheck, ChevronRight 
+  ShieldCheck, ChevronRight, Award, MessageSquare, Building2 
 } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -48,19 +48,19 @@ export default function AdminLayout() {
             <li className="admin-nav-item">
               <NavLink to="/admin/admissions" className={({ isActive }) => isActive ? 'active' : ''}>
                 <Users size={18} />
-                <span>Admissions CRM</span>
-              </NavLink>
-            </li>
-            <li className="admin-nav-item">
-              <NavLink to="/admin/notices" className={({ isActive }) => isActive ? 'active' : ''}>
-                <FileText size={18} />
-                <span>Notices &amp; Circulars</span>
+                <span>Admissions CRM (Applications)</span>
               </NavLink>
             </li>
             <li className="admin-nav-item">
               <NavLink to="/admin/courses" className={({ isActive }) => isActive ? 'active' : ''}>
                 <BookOpen size={18} />
-                <span>Courses &amp; Fees</span>
+                <span>Courses &amp; Degree Fees</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/scholarships" className={({ isActive }) => isActive ? 'active' : ''}>
+                <Award size={18} />
+                <span>Fees &amp; Scholarships</span>
               </NavLink>
             </li>
             <li className="admin-nav-item">
@@ -70,9 +70,33 @@ export default function AdminLayout() {
               </NavLink>
             </li>
             <li className="admin-nav-item">
-              <NavLink to="/admin/gallery" className={({ isActive }) => isActive ? 'active' : ''}>
+              <NavLink to="/admin/media" className={({ isActive }) => isActive ? 'active' : ''}>
                 <Image size={18} />
-                <span>Campus Media</span>
+                <span>Highlights &amp; Gallery</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/notices" className={({ isActive }) => isActive ? 'active' : ''}>
+                <FileText size={18} />
+                <span>Notices &amp; Announcements</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/testimonials" className={({ isActive }) => isActive ? 'active' : ''}>
+                <MessageSquare size={18} />
+                <span>Student Testimonials</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/governance" className={({ isActive }) => isActive ? 'active' : ''}>
+                <Building2 size={18} />
+                <span>Governance Bodies</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/compliance" className={({ isActive }) => isActive ? 'active' : ''}>
+                <ShieldCheck size={18} />
+                <span>Approvals &amp; Disclosures</span>
               </NavLink>
             </li>
             <li className="admin-nav-item">

@@ -156,7 +156,7 @@ export default function AboutPage() {
                   {/* Official Affiliation Letter Links */}
                   <div className="history-letter-links">
                     <Link to="/about?tab=affiliation" className="history-letter-link">
-                      CCSU Affiliation Letter &amp; University Code 454
+                      CCSU Affiliation Letter &amp; Approvals
                     </Link>
                     <Link to="/about?tab=charter" className="history-letter-link">
                       Institutional Trust Registration &amp; Charter

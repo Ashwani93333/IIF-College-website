@@ -37,7 +37,7 @@ export default function AboutSection() {
               CCSU Meerut Affiliation & NAAC A++
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6' }}>
-              All degrees are directly awarded by <strong>Chaudhary Charan Singh University (CCSU), Meerut</strong>, accredited with NAAC A++ grade. College Codes: <strong>BBA (454)</strong>, <strong>B.Com (472)</strong>, and <strong>B.A. (478)</strong>.
+              All degrees are directly awarded by <strong>Chaudhary Charan Singh University (CCSU), Meerut</strong>, accredited with NAAC A++ grade.
             </p>
           </div>
 

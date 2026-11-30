@@ -319,26 +319,28 @@ export default function AdmissionsPage() {
                   Degree Programs Yearly Fee Structure
                 </h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
                   {/* BBA Card */}
-                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #062a36', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                      <span style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>MANAGEMENT</span>
-                      <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
-                    </div>
-                    <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Business Administration (BBA)</h4>
-                    <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
-                      3 Years Full Time Regular Program • 6 Semesters<br />
-                      <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Sponsored Category</span>
-                    </p>
-                    
-                    <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
-                      <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
-                      <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
-                        ₹ 80,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
+                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #062a36', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+                        <span style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>MANAGEMENT</span>
+                        <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
                       </div>
-                      <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
-                        Payable as ₹ 40,000 per semester
+                      <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Business Administration (BBA)</h4>
+                      <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
+                        3 Years Full Time Regular Program • 6 Semesters<br />
+                        <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Sponsored Category</span>
+                      </p>
+                      
+                      <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
+                        <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
+                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
+                          ₹ 80,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
+                        </div>
+                        <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
+                          Payable as ₹ 40,000 per semester
+                        </div>
                       </div>
                     </div>
 
@@ -349,30 +351,65 @@ export default function AdmissionsPage() {
                   </div>
 
                   {/* B.Com Card */}
-                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #0d5c75', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                      <span style={{ background: '#fef3c7', color: '#92400e', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>COMMERCE</span>
-                      <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
-                    </div>
-                    <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Commerce (B.Com)</h4>
-                    <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
-                      3 Years Full Time Regular Program • 6 Semesters<br />
-                      <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Sponsored Category</span>
-                    </p>
-                    
-                    <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
-                      <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
-                      <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
-                        ₹ 50,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
+                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #0d5c75', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+                        <span style={{ background: '#fef3c7', color: '#92400e', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>COMMERCE</span>
+                        <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
                       </div>
-                      <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
-                        Payable as ₹ 25,000 per semester
+                      <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Commerce (B.Com)</h4>
+                      <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
+                        3 Years Full Time Regular Program • 6 Semesters<br />
+                        <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Sponsored Category</span>
+                      </p>
+                      
+                      <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
+                        <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
+                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
+                          ₹ 50,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
+                        </div>
+                        <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
+                          Payable as ₹ 25,000 per semester
+                        </div>
                       </div>
                     </div>
 
                     <div style={{ background: '#fefce8', border: '1.5px solid #fef08a', padding: '0.95rem', borderRadius: '6px', fontSize: '0.95rem', color: '#854d0e', lineHeight: 1.55 }}>
                       <strong>BCom++ (With Domestic Tour):</strong><br />
                       1st Year &amp; 3rd Year Additional Fee will be <strong>₹ 30,000/-</strong>
+                    </div>
+                  </div>
+
+                  {/* B.A. Card */}
+                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #7e22ce', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+                        <span style={{ background: '#f3e8ff', color: '#7e22ce', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>HUMANITIES</span>
+                        <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
+                      </div>
+                      <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Arts (B.A.)</h4>
+                      <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
+                        3 Years Full Time Regular Program • 6 Semesters<br />
+                        <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Regular Category</span>
+                      </p>
+                      
+                      <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
+                        <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
+                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
+                          ₹ 35,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
+                        </div>
+                        <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
+                          Payable as ₹ 17,500 per semester
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ background: '#f5f3ff', border: '1.5px solid #ddd6fe', padding: '0.95rem', borderRadius: '6px', fontSize: '0.95rem', color: '#5b21b6', lineHeight: 1.55 }}>
+                      <strong>University Exam &amp; Concession Details:</strong><br />
+                      University Exam &amp; Viva-Voce Fee: <strong>Charged by CCSU Directly</strong><br />
+                      <span style={{ fontSize: '0.88rem', color: '#4c1d95', fontWeight: 700 }}>
+                        Eligible for up to 25% Concession (Net: <strong>₹ 26,250/yr</strong> | ₹ 13,125/sem)
+                      </span>
                     </div>
                   </div>
                 </div>
