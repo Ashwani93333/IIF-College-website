@@ -14773,19 +14773,29 @@ h2.content-heading {
   justify-content: center !important;
 }
 
-/* Apply Online just after the photo, right-aligned inside the photo column */
+/* Apply Online centered cleanly below the postcard photo */
 .course-photo-cta {
+  width: 100% !important;
   display: flex !important;
-  justify-content: flex-end !important;
+  justify-content: center !important;
   align-items: center !important;
-  padding: 0.7rem 0.9rem 0.9rem !important;
+  padding: 1.15rem 1.5rem 1.35rem !important;
   background: transparent !important;
   flex: 0 0 auto !important;
+  box-sizing: border-box !important;
 }
 
 .course-photo-cta .btn-course-apply {
-  padding: 0.55rem 1.15rem !important;
-  font-size: 0.85rem !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  justify-content: center !important;
+  padding: 0.95rem 2rem !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  gap: 0.65rem !important;
+  letter-spacing: 0.3px !important;
+  box-shadow: 0 6px 18px rgba(197, 155, 39, 0.35) !important;
 }
 
 .course-template-photo-wrapper:hover {
@@ -14851,7 +14861,7 @@ h2.content-heading {
 .course-top-row {
   display: flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
   flex-wrap: wrap !important;
   gap: 0.75rem !important;
   margin-bottom: 0.85rem !important;
@@ -14867,8 +14877,8 @@ h2.content-heading {
 
 .course-top-row .course-showcase-pill-row {
   margin: 0 !important;
-  justify-content: flex-end !important;
-  flex: 1 1 auto !important;
+  justify-content: flex-start !important;
+  flex: 0 1 auto !important;
 }
 
 .course-showcase-actions {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  CheckCircle2, TrendingUp, Calculator, BookOpen, Clock, 
+  CheckCircle2, TrendingUp, Calculator, BookOpen, 
   Sparkles, GraduationCap, Briefcase, ShieldCheck 
 } from 'lucide-react';
 
@@ -21,7 +21,6 @@ const COURSES_DATA = [
     title: "Bachelor of Business Administration (BBA)",
     tabLabel: "Bachelor of Business Administration",
     icon: TrendingUp,
-    badgeMeta: "3 Years Full-Time • CCSU Affiliated",
     acClassroom: "100% AC Classrooms",
     approvalBadge: "AICTE Approved Program",
     description: "An intensive, industry-centric undergraduate degree designed to develop managerial acumen, strategic decision-making, and entrepreneurial leadership. Equipped with modern case studies, financial analysis, marketing simulations, and guest sessions by corporate veterans.",
@@ -68,7 +67,6 @@ const COURSES_DATA = [
     title: "Bachelor of Commerce (B.Com)",
     tabLabel: "Bachelor of Commerce",
     icon: Calculator,
-    badgeMeta: "3 Years Full-Time • CCSU Affiliated",
     acClassroom: "100% AC Classrooms",
     description: "The B.Com curriculum blends core accounting principles, GST and corporate taxation laws, auditing standards, and modern banking methodologies. Designed for students aspiring for CA, CS, Banking, and Corporate Financial Secretariat careers.",
     duration: "3 Years (6 Semesters)",
@@ -114,7 +112,6 @@ const COURSES_DATA = [
     title: "Bachelor of Arts (B.A.)",
     tabLabel: "Bachelor of Arts",
     icon: BookOpen,
-    badgeMeta: "3 Years Full-Time • CCSU Affiliated",
     acClassroom: "100% AC Classrooms",
     description: "B.A. at IIFCCMS provides versatile choices in Economics, Political Science, English Literature, and History under CCSU guidelines, fostering critical analysis, civil services preparation, and intellectual breadth.",
     duration: "3 Years (6 Semesters)",
@@ -201,7 +198,10 @@ export default function CoursesSection() {
           {/* Top row: academic details on the left, full postcard photo on the right */}
           <div className="course-showcase-main-grid">
             <div className="course-showcase-left">
-              {/* Top row: AICTE badge (width limited to its content) + meta pills */}
+              {/* Course Heading at the top of the card */}
+              <h3 className="course-showcase-title">{currentCourse.title}</h3>
+
+              {/* Approval badge & classroom pill */}
               <div className="course-top-row">
                 {currentCourse.approvalBadge && (
                   <div className="course-approval-badge-card">
@@ -214,17 +214,11 @@ export default function CoursesSection() {
                 )}
 
                 <div className="course-showcase-pill-row">
-                  <span className="course-showcase-pill meta-pill">
-                    <Clock size={13} /> {currentCourse.badgeMeta}
-                  </span>
                   <span className="course-showcase-pill ac-pill">
                     <Sparkles size={13} /> {currentCourse.acClassroom}
                   </span>
                 </div>
               </div>
-
-              {/* Course Heading */}
-              <h3 className="course-showcase-title">{currentCourse.title}</h3>
 
               {/* Lead Description */}
               <p className="course-showcase-desc">{currentCourse.description}</p>
@@ -288,10 +282,10 @@ export default function CoursesSection() {
                 />
               </div>
 
-              {/* Apply Online sits just below the photo, aligned right */}
+              {/* Apply Online sits centered cleanly below the photo */}
               <div className="course-photo-cta">
                 <Link to="/application-form" className="btn-course-apply">
-                  <GraduationCap size={16} /> Apply Online
+                  <GraduationCap size={20} /> Apply Online
                 </Link>
               </div>
             </div>
