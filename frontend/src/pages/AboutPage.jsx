@@ -3,6 +3,8 @@ import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '../components/public/Navbar';
 import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
+import { useApp } from '../context/AppContext';
+import { INITIAL_ADVISORY_COUNCIL, ADVISORY_PHOTO_MAP } from '../data/mockData';
 import {
   History, Target, Award, Users, Shield,
   GraduationCap, ListChecks, Phone, Mail, MapPin,
@@ -52,8 +54,10 @@ function PdfDownloadBadge({ label }) {
 }
 
 export default function AboutPage() {
+  const { advisoryCouncil } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || 'history';
+  const advisoryMembers = (advisoryCouncil && advisoryCouncil.length > 0) ? advisoryCouncil : INITIAL_ADVISORY_COUNCIL;
 
   const setTab = (tabKey) => {
     setSearchParams({ tab: tabKey });
@@ -640,101 +644,27 @@ export default function AboutPage() {
                 </p>
 
                 <div className="member-profile-photo-grid">
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgConclaveStage} alt="Prof. V. K. Bhalla" />
+                  {advisoryMembers.map((member) => {
+                    const memberPhoto = member.photo || member.photoUrl || ADVISORY_PHOTO_MAP[member.name] || '';
+                    const memberSubtitle = member.subtitle || member.designation || '';
+                    return (
+                      <div key={member.id || member.name} className={`member-photo-card${member.isLead ? ' primary-lead' : ''}`}>
+                        <div className="member-card-header">
+                          <div className="member-avatar-frame">
+                            <img src={memberPhoto} alt={member.name} />
+                          </div>
+                          <div className="member-meta-block">
+                            <span className="member-role-badge">{member.roleBadge || 'Advisory Member'}</span>
+                            <h3 className="member-name">{member.name}</h3>
+                            <p className="member-subtitle">{memberSubtitle}</p>
+                          </div>
+                        </div>
+                        <p className="member-desc">
+                          {member.description}
+                        </p>
                       </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Senior Advisor</span>
-                        <h3 className="member-name">Prof. V. K. Bhalla</h3>
-                        <p className="member-subtitle">Former Professor, Faculty of Management Studies (FMS), University of Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Renowned scholar in international financial management and investment strategy advising on high-level academic standards and management pedagogy.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgChairmanAIMA} alt="Dr. Ashok K. Chauhan" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Eminent Educationist</span>
-                        <h3 className="member-name">Dr. Ashok K. Chauhan</h3>
-                        <p className="member-subtitle">Educationist &amp; Corporate Strategist</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Visionary institution builder providing strategic perspectives on modern educational ecosystems, youth empowerment, and international pedagogy.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgMediaBriefing} alt="Mr. R. C. Bhargava" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Corporate Advisor</span>
-                        <h3 className="member-name">Mr. R. C. Bhargava</h3>
-                        <p className="member-subtitle">Senior Industry Leader &amp; Corporate Advisor</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      National industry doyen mentoring students and management on industrial resilience, corporate ethics, and visionary leadership.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgAcademicHall} alt="Prof. Shyam S. Lodha" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">International Advisor</span>
-                        <h3 className="member-name">Prof. Shyam S. Lodha</h3>
-                        <p className="member-subtitle">Professor of Marketing, Southern Connecticut State University, USA</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      International marketing strategist guiding global curriculum benchmarking, exchange programs, and overseas research networks.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgChHeritage2} alt="Prof. M. C. Kapoor" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Commerce Mentor</span>
-                        <h3 className="member-name">Prof. M. C. Kapoor</h3>
-                        <p className="member-subtitle">Former Dean, Faculty of Commerce &amp; Business, University of Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Senior pioneer in commerce education guiding undergraduate accounting, commerce research, and pedagogical rigor.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgChHistory} alt="Dr. R. S. Nigam" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Economics Advisor</span>
-                        <h3 className="member-name">Dr. R. S. Nigam</h3>
-                        <p className="member-subtitle">Former Director, Delhi School of Economics (DSE), University of Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Celebrated economist steering macroeconomic analysis, public finance foundations, and doctoral level academic excellence.
-                    </p>
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
             )}

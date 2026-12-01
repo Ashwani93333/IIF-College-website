@@ -38,28 +38,28 @@ export default function Footer() {
                 alt="IIFCCMS Official College Logo"
                 style={{
                   height: '56px',
-                  width: 'auto',
-                  maxWidth: '65px',
+                  width: '56px',
                   objectFit: 'contain',
-                  display: 'block'
+                  display: 'block',
+                  flexShrink: 0
                 }}
               />
               <img
                 src={ccsuLogo}
                 alt="CCS University Official Logo"
                 style={{
-                  height: '48px',
-                  width: 'auto',
-                  maxWidth: '55px',
+                  height: '56px',
+                  width: '56px',
                   objectFit: 'contain',
-                  display: 'block'
+                  display: 'block',
+                  flexShrink: 0
                 }}
               />
               <div>
-                <h4 style={{ margin: 0, padding: 0, fontSize: '1.2rem', color: '#ffffff', letterSpacing: '0.3px', fontWeight: 800 }}>
+                <h4 style={{ marginTop: 0, marginBottom: '0.6rem' }}>
                   IIFCCMS Greater Noida
                 </h4>
-                <span style={{ fontSize: '0.88rem', color: '#dfb235', fontWeight: '700', letterSpacing: '0.5px' }}>
+                <span style={{ display: 'block', fontSize: '0.88rem', color: '#dfb235', fontWeight: '700', letterSpacing: '0.5px' }}>
                   AFFILIATED TO CCS UNIVERSITY, MEERUT
                 </span>
               </div>
@@ -304,8 +304,6 @@ export default function Footer() {
                   <a href="tel:+919811971002" className="footer-contact-link">+91 98119 71002</a>
                   {' | '}
                   <a href="tel:+919811537057" className="footer-contact-link">+91 98115 37057</a>
-                  <br />
-                  <span style={{ fontSize: '0.98rem', color: '#ffffff', fontWeight: 600 }}>EPABX: 0120-2323683, 2323687</span>
                 </div>
               </div>
 

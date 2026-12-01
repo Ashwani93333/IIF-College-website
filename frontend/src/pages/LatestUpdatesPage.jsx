@@ -16,7 +16,8 @@ import {
 
 export default function LatestUpdatesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const currentTab = searchParams.get('tab') || 'conference-2022';
+  const rawTab = searchParams.get('tab') || 'conference';
+  const currentTab = rawTab === 'conference-2022' ? 'conference' : rawTab;
   const [selectedActivityPhoto, setSelectedActivityPhoto] = useState(null);
 
   // Close photo lightbox on Escape
@@ -40,7 +41,7 @@ export default function LatestUpdatesPage() {
   };
 
   const tabs = [
-    { key: 'conference-2022', label: 'Conference', icon: <Calendar size={17} /> },
+    { key: 'conference', label: 'Conference', icon: <Calendar size={17} /> },
     { key: 'student-activities', label: 'Student Activities', icon: <Users size={17} /> },
     { key: 'media-presence', label: 'Media Presence', icon: <Tv size={17} /> },
     { key: 'news-notifications', label: 'News & Notifications', icon: <Bell size={17} /> }
@@ -94,15 +95,15 @@ export default function LatestUpdatesPage() {
 
           {/* Right Main Content */}
           <main className="page-main-content">
-            {/* 1. Conference 2022 */}
-            {currentTab === 'conference-2022' && (
+            {/* 1. Conference */}
+            {currentTab === 'conference' && (
               <div className="tab-content-card">
                 <div className="content-badge">ACADEMIC SUMMITS</div>
-                <h2 className="content-heading">International Conference 2022 Proceedings</h2>
+                <h2 className="content-heading">International Conference Proceedings</h2>
 
                 {/* Photo Banner */}
                 <div className="tab-lead-photo-banner">
-                  <img src={imgChConference} alt="International Conference 2022" />
+                  <img src={imgChConference} alt="International Conference" />
                   <div className="tab-lead-photo-caption">
                     <Calendar size={16} />
                     <span>International Research Conference on Financial Sector Reforms &amp; Sustainable Growth</span>
@@ -111,7 +112,7 @@ export default function LatestUpdatesPage() {
 
                 <div className="rich-text-content">
                   <p>
-                    IIF College of Commerce and Management Studies convened the landmark <strong>International Research Conference 2022 on "Financial Sector Reforms, Corporate Governance &amp; Sustainable Economic Growth"</strong>.
+                    IIF College of Commerce and Management Studies convened the landmark <strong>International Research Conference on "Financial Sector Reforms, Corporate Governance &amp; Sustainable Economic Growth"</strong>.
                   </p>
                   <p>
                     The conference welcomed over 250 delegates from across 18 countries, including senior economists from the Ministry of Finance, Reserve Bank of India, World Bank, and faculty from premier institutes like IIMs and IITs.

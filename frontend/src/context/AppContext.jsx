@@ -97,8 +97,19 @@ export function AppProvider({ children }) {
 
   // 13. Advisory Council (Item 9)
   const [advisoryCouncil, setAdvisoryCouncil] = useState(() => {
-    const saved = localStorage.getItem('iifccms_advisory_council');
-    return saved ? JSON.parse(saved) : INITIAL_ADVISORY_COUNCIL;
+    try {
+      const saved = localStorage.getItem('iifccms_advisory_council');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        const hasLegacyDefault = Array.isArray(parsed) && parsed.some(m => m.name === "Dr. B. L. Maheshwari");
+        if (!hasLegacyDefault && Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Fallback to INITIAL_ADVISORY_COUNCIL
+    }
+    return INITIAL_ADVISORY_COUNCIL;
   });
 
   // 14. Approvals & Affiliations (Item 10)

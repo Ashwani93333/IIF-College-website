@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  CheckCircle2, ArrowRight, TrendingUp, Calculator, 
-  BookOpen, Clock, Sparkles, GraduationCap 
+  CheckCircle2, TrendingUp, Calculator, BookOpen, Clock, 
+  Sparkles, GraduationCap, Briefcase, ShieldCheck 
 } from 'lucide-react';
 
 import { postCardBba, postCardBcom, postCardBa } from '../../assets/assetImages';
@@ -23,6 +23,7 @@ const COURSES_DATA = [
     icon: TrendingUp,
     badgeMeta: "3 Years Full-Time • CCSU Affiliated",
     acClassroom: "100% AC Classrooms",
+    approvalBadge: "AICTE Approved Program",
     description: "An intensive, industry-centric undergraduate degree designed to develop managerial acumen, strategic decision-making, and entrepreneurial leadership. Equipped with modern case studies, financial analysis, marketing simulations, and guest sessions by corporate veterans.",
     duration: "3 Years (6 Semesters)",
     annualFee: 80000,
@@ -46,6 +47,18 @@ const COURSES_DATA = [
       "Guaranteed Government University Degree from NAAC A++ CCS University.",
       "Dedicated Corporate Training, Resume Building & Campus Placement drives.",
       "Regular Personality Development & Civil Services mentorship cells."
+    ],
+    opportunities: [
+      {
+        icon: GraduationCap,
+        title: "For Further Studies",
+        items: ["MBA / PGDM from Premier IIMs & Ivy Institutes", "IAS / IES / IPS (Civil Services)", "CA / CS / CMA / CFA"]
+      },
+      {
+        icon: Briefcase,
+        title: "Employment in Industry or Government",
+        items: ["Accountants, Managers & Marketing Executives", "Family Business Leadership", "Entrepreneurs & Startup Founders", "Banks, Financial Institutions & Government"]
+      }
     ]
   },
   {
@@ -80,6 +93,18 @@ const COURSES_DATA = [
       "Direct access to IIF Central Library with 55,000+ volumes & financial databases.",
       "Internship opportunities with premier accounting & consulting firms.",
       "Seminars on stock markets, financial modeling, and corporate valuation."
+    ],
+    opportunities: [
+      {
+        icon: GraduationCap,
+        title: "For Further Studies",
+        items: ["M.Com from Ivy Institutes", "IAS / IES / IPS (Civil Services)", "Chartered Accountancy (CA) / CS / CMA"]
+      },
+      {
+        icon: Briefcase,
+        title: "Employment in Industry or Government",
+        items: ["Accountants, Managers & Marketing Executives", "Family Business", "Entrepreneurs", "Banks, Financial Institutions & Government"]
+      }
     ]
   },
   {
@@ -114,6 +139,18 @@ const COURSES_DATA = [
       "Focus on creative writing, debate, analytical thinking, and presentation skills.",
       "Renowned faculty mentors from Delhi University and central research institutes.",
       "Comprehensive library access with research archives and competitive exam resources."
+    ],
+    opportunities: [
+      {
+        icon: GraduationCap,
+        title: "For Further Studies",
+        items: ["MA from Ivy Institutes & Central Universities", "IAS / IES / IPS (Civil Services)", "Law (LL.B.) & Public Policy Research"]
+      },
+      {
+        icon: Briefcase,
+        title: "Employment in Industry or Government",
+        items: ["Accountants, Managers & Marketing Executives", "Family Business", "Entrepreneurs", "Banks, Financial Institutions & Government"]
+      }
     ]
   }
 ];
@@ -159,81 +196,107 @@ export default function CoursesSection() {
           </div>
         </div>
 
-        {/* Master Course Showcase Split Card */}
+        {/* Master Course Showcase Card */}
         <div className="course-showcase-card">
-          {/* Left Column: Academic Specs, Description & Subjects */}
-          <div className="course-showcase-left">
-            {/* Top Pill Badges */}
-            <div className="course-showcase-pill-row">
-              <span className="course-showcase-pill meta-pill">
-                <Clock size={13} /> {currentCourse.badgeMeta}
-              </span>
-              <span className="course-showcase-pill ac-pill">
-                <Sparkles size={13} /> {currentCourse.acClassroom}
-              </span>
-            </div>
+          {/* Top row: academic details on the left, full postcard photo on the right */}
+          <div className="course-showcase-main-grid">
+            <div className="course-showcase-left">
+              {/* Top row: AICTE badge (width limited to its content) + meta pills */}
+              <div className="course-top-row">
+                {currentCourse.approvalBadge && (
+                  <div className="course-approval-badge-card">
+                    <span className="approval-icon"><ShieldCheck size={20} /></span>
+                    <span className="approval-copy">
+                      <strong>{currentCourse.approvalBadge}</strong>
+                      <small>Government-recognized technical program</small>
+                    </span>
+                  </div>
+                )}
 
-            {/* Course Heading */}
-            <h3 className="course-showcase-title">{currentCourse.title}</h3>
-
-            {/* Lead Description */}
-            <p className="course-showcase-desc">{currentCourse.description}</p>
-
-            {/* Key Academic Specs 2x2 Box */}
-            <div className="course-specs-grid-box">
-              <div className="spec-grid-item">
-                <span className="spec-grid-label">COURSE DURATION</span>
-                <span className="spec-grid-val">{currentCourse.duration}</span>
-              </div>
-              <div className="spec-grid-item">
-                <span className="spec-grid-label">ANNUAL TUITION FEE</span>
-                <span className="spec-grid-val fee-val">
-                  ₹ {currentCourse.annualFee.toLocaleString()}/- per year
-                </span>
-              </div>
-              <div className="spec-grid-item">
-                <span className="spec-grid-label">ELIGIBILITY CRITERIA</span>
-                <span className="spec-grid-val">{currentCourse.eligibility}</span>
-              </div>
-              <div className="spec-grid-item">
-                <span className="spec-grid-label">AWARDING UNIVERSITY</span>
-                <span className="spec-grid-val">{currentCourse.university}</span>
-              </div>
-            </div>
-
-            {/* Curriculum Subjects Cloud */}
-            <div className="course-curriculum-block">
-              <h4 className="curriculum-heading">Key Curriculum Subjects &amp; Modules</h4>
-              <div className="curriculum-tag-cloud">
-                {currentCourse.subjects.map((sub, i) => (
-                  <span key={i} className="curriculum-tag">
-                    <GraduationCap size={13} className="tag-ico" /> {sub}
+                <div className="course-showcase-pill-row">
+                  <span className="course-showcase-pill meta-pill">
+                    <Clock size={13} /> {currentCourse.badgeMeta}
                   </span>
-                ))}
+                  <span className="course-showcase-pill ac-pill">
+                    <Sparkles size={13} /> {currentCourse.acClassroom}
+                  </span>
+                </div>
+              </div>
+
+              {/* Course Heading */}
+              <h3 className="course-showcase-title">{currentCourse.title}</h3>
+
+              {/* Lead Description */}
+              <p className="course-showcase-desc">{currentCourse.description}</p>
+
+              {/* Key Academic Specs 2x2 Box */}
+              <div className="course-specs-grid-box">
+                <div className="spec-grid-item">
+                  <span className="spec-grid-label">COURSE DURATION</span>
+                  <span className="spec-grid-val">{currentCourse.duration}</span>
+                </div>
+                <div className="spec-grid-item">
+                  <span className="spec-grid-label">ANNUAL TUITION FEE</span>
+                  <span className="spec-grid-val fee-val">
+                    ₹ {currentCourse.annualFee.toLocaleString()}/- per year
+                  </span>
+                </div>
+                <div className="spec-grid-item">
+                  <span className="spec-grid-label">ELIGIBILITY CRITERIA</span>
+                  <span className="spec-grid-val">{currentCourse.eligibility}</span>
+                </div>
+                <div className="spec-grid-item">
+                  <span className="spec-grid-label">AWARDING UNIVERSITY</span>
+                  <span className="spec-grid-val">{currentCourse.university}</span>
+                </div>
+              </div>
+
+              {/* Opportunities After Course — placed where the Apply button used to be */}
+              <div className="course-opportunities-block">
+                <h4 className="opportunities-heading">Opportunities After {currentCourse.shortName}</h4>
+                <div className="opportunity-single-card">
+                  <div className="opportunities-grid">
+                    {currentCourse.opportunities.map((path, i) => {
+                      const PathIcon = path.icon;
+                      return (
+                        <div key={i} className="opportunity-group">
+                          <div className="opportunity-head">
+                            <PathIcon size={17} /> {path.title}
+                          </div>
+                          <ul>
+                            {path.items.map((item, j) => (
+                              <li key={j}>
+                                <CheckCircle2 size={14} /> <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Interactive CTAs */}
-            <div className="course-showcase-actions">
-              <Link 
-                to="/application-form"
-                className="btn-course-apply"
-              >
-                <GraduationCap size={16} /> Apply Online
-              </Link>
+            {/* Full postcard photo, shown completely (no cropping) */}
+            <div className="course-showcase-right">
+              <div className="course-template-photo-wrapper">
+                <img 
+                  src={COURSE_PHOTOS[currentCourse.key]} 
+                  alt={`${currentCourse.title} Information Template`}
+                  className="course-template-full-img"
+                />
+              </div>
+
+              {/* Apply Online sits just below the photo, aligned right */}
+              <div className="course-photo-cta">
+                <Link to="/application-form" className="btn-course-apply">
+                  <GraduationCap size={16} /> Apply Online
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Only Course Postcard Photo */}
-          <div className="course-showcase-right">
-            <div className="course-template-photo-wrapper">
-              <img 
-                src={COURSE_PHOTOS[currentCourse.key]} 
-                alt={`${currentCourse.title} Information Template`}
-                className="course-template-full-img"
-              />
-            </div>
-          </div>
         </div>
       </div>
     </section>

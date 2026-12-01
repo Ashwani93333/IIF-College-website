@@ -36,7 +36,19 @@ import {
   media3,
   media4,
   media5,
-  media7
+  media7,
+  advSankarshanBasu,
+  advGianlucaMattarocci,
+  advNitinVora,
+  advChozhaNaachiar,
+  advSumanJyotiKhaitan,
+  advHKSingh,
+  advRakeshChitkara,
+  advNamitaRajput,
+  advNitiNandiniChatnani,
+  advKankipatiSrinivasaRao,
+  advRahulShakya,
+  advAmitanshuVijayvargiya
 } from '../assets/assetImages';
 
 export const INITIAL_SETTINGS = {
@@ -728,34 +740,142 @@ export const INITIAL_MANAGING_COMMITTEE = [
 ];
 
 // 13. Advisory Council (Admin Point 9)
+export const ADVISORY_PHOTO_MAP = {
+  "Prof. Sankarshan Basu": advSankarshanBasu,
+  "Prof. Gianluca Mattarocci": advGianlucaMattarocci,
+  "Dr. Nitin Vora": advNitinVora,
+  "Mr. Chozha Naachiar Rajasekar": advChozhaNaachiar,
+  "Mr. Suman Jyoti Khaitan": advSumanJyotiKhaitan,
+  "Prof. H. K. Singh": advHKSingh,
+  "Mr. Rakesh K Chitkara": advRakeshChitkara,
+  "Prof. Namita Rajput": advNamitaRajput,
+  "Prof Namita Rajput": advNamitaRajput,
+  "Dr. Niti Nandini Chatnani": advNitiNandiniChatnani,
+  "Dr. Kankipati Srinivasa Rao": advKankipatiSrinivasaRao,
+  "Mr. Rahul Shakya": advRahulShakya,
+  "Mr. Amitanshu Vijayvargiya": advAmitanshuVijayvargiya
+};
+
 export const INITIAL_ADVISORY_COUNCIL = [
   {
     id: 1,
-    name: "Dr. B. L. Maheshwari",
-    designation: "Senior Academic Counselor",
-    photo: facChairman,
-    description: "Eminent management scholar and former Director of Center for Organization Development, Hyderabad."
+    name: "Prof. Sankarshan Basu",
+    roleBadge: "Academic Advisor",
+    designation: "Professor, IIM Bangalore",
+    subtitle: "Professor, IIM Bangalore",
+    photo: advSankarshanBasu,
+    description: "Distinguished Professor of Finance and Accounting at IIM Bangalore, guiding quantitative finance curriculum, risk management pedagogy, and global academic research standards.",
+    displayOrder: 1
   },
   {
     id: 2,
-    name: "Shri T. N. Pandey",
-    designation: "Former Chairman, CBDT",
-    photo: facRkAgarwal,
-    description: "Former Chairman of Central Board of Direct Taxes, providing expert guidance on fiscal law and taxation curricula."
+    name: "Prof. Gianluca Mattarocci",
+    roleBadge: "International Advisor",
+    designation: "Associate Professor of Economics of Financial Intermediaries, University of Rome Tor Vergata",
+    subtitle: "Associate Professor of Economics of Financial Intermediaries, University of Rome Tor Vergata",
+    photo: advGianlucaMattarocci,
+    description: "Renowned European scholar in banking, real estate finance, and financial intermediation advising on international curriculum benchmarking and cross-border academic collaborations.",
+    displayOrder: 2
   },
   {
     id: 3,
-    name: "Prof. M. Rammohan Rao",
-    designation: "Distinguished Academic Advisor",
-    photo: facUmangGupta,
-    description: "Former Director of IIM Bangalore and Dean Emeritus of Indian School of Business (ISB), Hyderabad."
+    name: "Dr. Nitin Vora",
+    roleBadge: "Institutional Leader",
+    designation: "Dean, GMERS Medical College Sola Ahmedabad and President, Gujarat Medical Council",
+    subtitle: "Dean, GMERS Medical College Sola Ahmedabad and President, Gujarat Medical Council",
+    photo: advNitinVora,
+    description: "Eminent educationist and healthcare administrator contributing strategic perspectives on institutional governance, ethics, and public sector leadership.",
+    displayOrder: 3
   },
   {
     id: 4,
-    name: "Dr. D. V. Kapoor",
-    designation: "Corporate Strategy Advisor",
-    photo: facPadmaMishra,
-    description: "Founding Chairman of NTPC, leading industrialist advising campus innovation and corporate linkages."
+    name: "Mr. Chozha Naachiar Rajasekar",
+    roleBadge: "Industry & Trade Advisor",
+    designation: "President, The Tamil Chamber of Commerce",
+    subtitle: "President, The Tamil Chamber of Commerce",
+    photo: advChozhaNaachiar,
+    description: "Veteran chamber leader mentoring commerce and business students on trade policy, entrepreneurship development, and national industry-academia linkages.",
+    displayOrder: 4
+  },
+  {
+    id: 5,
+    name: "Mr. Suman Jyoti Khaitan",
+    roleBadge: "Legal & Policy Advisor",
+    designation: "Advocate, Founder & CEO Khaitan & Partners",
+    subtitle: "Advocate, Founder & CEO Khaitan & Partners",
+    photo: advSumanJyotiKhaitan,
+    description: "Senior corporate and regulatory legal strategist advising on business law curricula, corporate governance frameworks, and statutory compliance standards.",
+    displayOrder: 5
+  },
+  {
+    id: 6,
+    name: "Prof. H. K. Singh",
+    roleBadge: "Commerce Advisor",
+    designation: "Professor, Faculty of Commerce, Banaras Hindu University (BHU)",
+    subtitle: "Professor, Faculty of Commerce, Banaras Hindu University (BHU)",
+    photo: advHKSingh,
+    description: "Acclaimed commerce educator steering academic rigor in corporate accounting, managerial economics, and NEP 2020 undergraduate curriculum design.",
+    displayOrder: 6
+  },
+  {
+    id: 7,
+    name: "Mr. Rakesh K Chitkara",
+    roleBadge: "Corporate Affairs Advisor",
+    designation: "Senior Director Global Government Affairs South Asia Abbott Healthcare Pvt. Ltd.",
+    subtitle: "Senior Director Global Government Affairs South Asia Abbott Healthcare Pvt. Ltd.",
+    photo: advRakeshChitkara,
+    description: "Seasoned corporate affairs leader bridging regulatory policy, multinational leadership practices, and industry readiness programs for management graduates.",
+    displayOrder: 7
+  },
+  {
+    id: 8,
+    name: "Prof. Namita Rajput",
+    roleBadge: "Academic & Social Advisor",
+    designation: "Sri Aurobindo College, University of Delhi; President - UNHAD Foundation",
+    subtitle: "Sri Aurobindo College, University of Delhi; President - UNHAD Foundation",
+    photo: advNamitaRajput,
+    description: "Distinguished academician and social impact leader advancing commerce research, women leadership initiatives, and socially responsible management education.",
+    displayOrder: 8
+  },
+  {
+    id: 9,
+    name: "Dr. Niti Nandini Chatnani",
+    roleBadge: "Finance & Alumni Advisor",
+    designation: "Professor (Finance) & Head Division of Alumni Affairs, Indian Institute of Foreign Trade, New Delhi",
+    subtitle: "Professor (Finance) & Head Division of Alumni Affairs, Indian Institute of Foreign Trade, New Delhi",
+    photo: advNitiNandiniChatnani,
+    description: "Specialist in international finance, commodity derivatives, and alumni engagement guiding global trade perspectives and institutional alumni networks.",
+    displayOrder: 9
+  },
+  {
+    id: 10,
+    name: "Dr. Kankipati Srinivasa Rao",
+    roleBadge: "Commerce & PG Advisor",
+    designation: "Ph.D., Associate Professor of Commerce, Vivek Vardhini College of Arts, Commerce, Science & PG Studies (OSMANIA UNIVERSITY)",
+    subtitle: "Ph.D., Associate Professor of Commerce, Vivek Vardhini College of Arts, Commerce, Science & PG Studies (OSMANIA UNIVERSITY)",
+    photo: advKankipatiSrinivasaRao,
+    description: "Dedicated commerce scholar advising on multidisciplinary undergraduate and postgraduate pedagogy, research mentoring, and academic quality assurance.",
+    displayOrder: 10
+  },
+  {
+    id: 11,
+    name: "Mr. Rahul Shakya",
+    roleBadge: "Alumni Advisor",
+    designation: "Assistant Manager, KPMG & IIF Alumni",
+    subtitle: "Assistant Manager, KPMG & IIF Alumni",
+    photo: advRahulShakya,
+    description: "Accomplished IIF alumnus bringing Big Four audit, advisory, and financial consulting insights to guide student career readiness and industry placements.",
+    displayOrder: 11
+  },
+  {
+    id: 12,
+    name: "Mr. Amitanshu Vijayvargiya",
+    roleBadge: "Alumni Advisor",
+    designation: "Delivery Lead, Acuity Knowledge Partners & IIF Alumni",
+    subtitle: "Delivery Lead, Acuity Knowledge Partners & IIF Alumni",
+    photo: advAmitanshuVijayvargiya,
+    description: "Seasoned investment research and financial analytics professional mentoring students on global capital markets, financial modeling, and corporate expectations.",
+    displayOrder: 12
   }
 ];
 

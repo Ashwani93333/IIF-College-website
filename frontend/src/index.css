@@ -4060,7 +4060,7 @@ h2.content-heading {
 }
 
 .brand-hindi-name {
-  font-size: 0.95rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: #0d5c75;
   letter-spacing: 0;
@@ -4072,13 +4072,14 @@ h2.content-heading {
 .brand-trust-meta {
   display: block;
   background: transparent;
-  color: #334155;
-  font-size: 0.82rem;
-  font-weight: 600;
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
   padding: 0;
   border: none;
   border-radius: 0;
-  margin-top: 0.1rem;
+  margin-top: 0.15rem;
   box-shadow: none;
   width: auto;
   white-space: normal;
@@ -4956,6 +4957,8 @@ h2.content-heading {
 
 @media (max-width: 768px) {
   .glb-brand-title { font-size: 1.15rem; }
+  .brand-hindi-name { font-size: 1.02rem; }
+  .brand-trust-meta { font-size: 0.9rem; }
   .hero-fullscreen-slider { height: 75vh; min-height: 520px; }
   .slider-heading { font-size: 1.9rem; line-height: 1.2; }
   .spotlight-name { font-size: 1.15rem; }
@@ -14579,5 +14582,380 @@ h2.content-heading {
 
   .why-description-text-card {
     height: 100% !important;
+  }
+}
+
+/* ==========================================================================
+   LANDING COURSE CARD — AICTE BADGE + POST-COURSE OPPORTUNITIES
+   Authoritative block: appended last to supersede legacy course-card styles.
+   ========================================================================== */
+
+/* AICTE approval card (BBA only, pinned to the top of the showcase card) */
+.course-approval-badge-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.7rem !important;
+  margin: 0 0 0.9rem !important;
+  padding: 0.6rem 0.85rem !important;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%) !important;
+  border: 1px solid #a7f3d0 !important;
+  border-left: 4px solid #059669 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.08) !important;
+}
+
+.course-approval-badge-card .approval-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: #059669;
+  color: #ffffff;
+}
+
+.course-approval-badge-card .approval-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.course-approval-badge-card .approval-copy strong {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #065f46;
+  line-height: 1.25;
+}
+
+.course-approval-badge-card .approval-copy small {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #047857;
+  line-height: 1.3;
+}
+
+/* Opportunities block (replaces the old curriculum cloud) */
+.course-opportunities-block {
+  margin-bottom: 1.25rem !important;
+}
+
+.opportunities-heading {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: #062a36 !important;
+  margin: 0 0 0.65rem !important;
+  line-height: 1.3 !important;
+}
+
+.opportunities-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.75rem !important;
+}
+
+.opportunity-card {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 0.8rem !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.opportunity-card:hover {
+  background: #ffffff !important;
+  border-color: rgba(197, 155, 39, 0.55) !important;
+  box-shadow: 0 8px 20px rgba(6, 42, 54, 0.09) !important;
+  transform: translateY(-3px);
+}
+
+.opportunity-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0d5c75;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.opportunity-head svg {
+  color: var(--accent-gold-dark, #9e7b1c);
+  flex: 0 0 auto;
+}
+
+.opportunity-card ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.opportunity-card li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.35rem;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.opportunity-card li svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #059669;
+}
+
+@media (max-width: 1200px) {
+  .opportunities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .opportunities-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Master card: top split row (details + photo), then full-width opportunities */
+.course-showcase-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+.course-showcase-main-grid {
+  display: grid !important;
+  grid-template-columns: 1.35fr 1fr !important;
+  align-items: stretch !important;
+}
+
+.course-opportunities-block {
+  margin: 0 !important;
+  padding: 1.5rem 2.25rem 1.75rem !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.course-showcase-right {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.course-template-photo-wrapper {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+/* Apply Online just after the photo, right-aligned inside the photo column */
+.course-photo-cta {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  padding: 0.7rem 0.9rem 0.9rem !important;
+  background: transparent !important;
+  flex: 0 0 auto !important;
+}
+
+.course-photo-cta .btn-course-apply {
+  padding: 0.55rem 1.15rem !important;
+  font-size: 0.85rem !important;
+}
+
+.course-template-photo-wrapper:hover {
+  transform: none !important;
+}
+
+.course-template-photo-wrapper:hover .course-template-full-img {
+  transform: none !important;
+}
+
+.course-template-full-img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 992px) {
+  .course-showcase-main-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .course-opportunities-block {
+    padding: 1.25rem 1.5rem 1.5rem !important;
+  }
+  .course-showcase-right {
+    min-height: 420px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  .course-template-photo-wrapper,
+  .course-template-full-img {
+    min-height: 420px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .course-showcase-right,
+  .course-template-photo-wrapper,
+  .course-template-full-img {
+    min-height: 340px !important;
+  }
+}
+
+/* Apply Online pinned to the very top of the course card */
+.course-top-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin-bottom: 0.85rem !important;
+}
+
+/* Opportunities now sits inside the left column, at the old button position */
+.course-showcase-left .course-opportunities-block {
+  margin: 1.1rem 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Top row: AICTE badge sized to its content, pills aligned on the same line */
+.course-top-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 0.75rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+.course-top-row .course-approval-badge-card {
+  align-self: flex-start !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+.course-top-row .course-showcase-pill-row {
+  margin: 0 !important;
+  justify-content: flex-end !important;
+  flex: 1 1 auto !important;
+}
+
+.course-showcase-actions {
+  margin-top: auto !important;
+  padding-top: 0.5rem !important;
+}
+
+/* One unified opportunities card (details follow the active course tab) */
+.opportunity-single-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 1.1rem 1.25rem !important;
+  box-shadow: 0 4px 14px rgba(6, 42, 54, 0.05) !important;
+}
+
+.opportunity-single-card .opportunities-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.1rem !important;
+}
+
+.opportunity-group + .opportunity-group {
+  border-left: 1px solid #e2e8f0 !important;
+  padding-left: 1.1rem !important;
+}
+
+.opportunity-group .opportunity-head {
+  margin-bottom: 0.55rem !important;
+}
+
+.opportunity-group ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.opportunity-group li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.35rem;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.opportunity-group li svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #059669;
+}
+
+/* Keep the postcard aligned squarely with the top row */
+.course-showcase-right {
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 1200px) {
+  .opportunity-single-card .opportunities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .opportunity-group + .opportunity-group {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+  .opportunity-group:nth-child(2) {
+    border-left: 1px solid #e2e8f0 !important;
+    padding-left: 1.1rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .opportunity-single-card .opportunities-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .opportunity-group + .opportunity-group,
+  .opportunity-group:nth-child(2) {
+    border-left: none !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding-left: 0 !important;
+    padding-top: 0.85rem !important;
   }
 }

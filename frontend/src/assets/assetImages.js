@@ -117,6 +117,20 @@ import student20 from './web photographs/STUDENTS/20.jpg';
 import student25 from './web photographs/STUDENTS/25.jpg';
 import student28 from './web photographs/STUDENTS/28.jpg';
 
+// Advisory Council Official Photographs
+import advSankarshanBasu from './web photographs/advisory council/SB.jpg';
+import advGianlucaMattarocci from './web photographs/advisory council/GM.jpg';
+import advNitinVora from './web photographs/advisory council/VV.jpg';
+import advChozhaNaachiar from './web photographs/advisory council/CN.jpg';
+import advSumanJyotiKhaitan from './web photographs/advisory council/SJK.jpg';
+import advHKSingh from './web photographs/advisory council/HKS.jpg';
+import advRakeshChitkara from './web photographs/advisory council/RC.jpg';
+import advNamitaRajput from './web photographs/advisory council/NR.jpg';
+import advNitiNandiniChatnani from './web photographs/advisory council/NN.jpg';
+import advKankipatiSrinivasaRao from './web photographs/advisory council/KS.jpg';
+import advRahulShakya from './web photographs/advisory council/RS.jpg';
+import advAmitanshuVijayvargiya from './web photographs/advisory council/AK.jpg';
+
 export {
   iif1, iif2, iif3, iif4,
   imgCh1, imgCh2, imgCh3,
@@ -142,5 +156,8 @@ export {
   library1, library2, library3,
   banner1, banner2, banner3, banner4, bannerPresidentVisit,
   bannerBuilding, bannerMainBuilding, bannerInst1, bannerInst2, bannerBldg1,
-  student1, student3, student5, student7, student10, student12, student15, student20, student25, student28
+  student1, student3, student5, student7, student10, student12, student15, student20, student25, student28,
+  advSankarshanBasu, advGianlucaMattarocci, advNitinVora, advChozhaNaachiar,
+  advSumanJyotiKhaitan, advHKSingh, advRakeshChitkara, advNamitaRajput,
+  advNitiNandiniChatnani, advKankipatiSrinivasaRao, advRahulShakya, advAmitanshuVijayvargiya
 };

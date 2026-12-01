@@ -116,7 +116,7 @@ export default function Navbar() {
       label: "LATEST UPDATES",
       path: "/latest-updates",
       items: [
-        { label: "Conference 2022", tab: "conference-2022" },
+        { label: "Conference", tab: "conference" },
         { label: "Student Activities", tab: "student-activities" },
         { label: "Media Presence", tab: "media-presence" },
         { label: "News and Notifications", tab: "news-notifications" }
