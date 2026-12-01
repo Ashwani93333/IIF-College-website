@@ -1,13 +1,13 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
-// Demo Credentials Configuration
+// Static demo credentials (no backend connection)
 export const DEMO_ACCOUNTS = [
   {
     email: "admin@iifccms.edu.in",
-    password: "Admin@2026!Secure",
-    name: "Administration Login",
+    password: "Admin@IIFCCMS2026!",
+    name: "IIFCCMS System Administrator",
     role: "ROLE_SUPER_ADMIN",
-    roleLabel: "Administration Login"
+    roleLabel: "Super Administrator"
   }
 ];
 
@@ -24,11 +24,17 @@ export function AuthProvider({ children }) {
   });
 
   const [authError, setAuthError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const login = (email, password) => {
+  const login = async (usernameOrEmail, password) => {
     setAuthError("");
+    setIsLoading(true);
+
+    // Authenticate against static demo accounts only
     const matched = DEMO_ACCOUNTS.find(
-      acc => acc.email.toLowerCase() === email.trim().toLowerCase() && acc.password === password
+      acc => (acc.email.toLowerCase() === usernameOrEmail.trim().toLowerCase() ||
+              acc.email.split('@')[0] === usernameOrEmail.trim().toLowerCase()) && 
+              acc.password === password
     );
 
     if (matched) {
@@ -41,10 +47,12 @@ export function AuthProvider({ children }) {
       };
       setCurrentUser(userData);
       localStorage.setItem('iifccms_auth_user', JSON.stringify(userData));
+      setIsLoading(false);
       return { success: true };
     } else {
-      const err = "Invalid credentials. Please verify your email & password, or use the one-click demo login buttons below.";
+      const err = "Invalid credentials. Please verify your email / username & password, or use the one-click demo login buttons below.";
       setAuthError(err);
+      setIsLoading(false);
       return { success: false, error: err };
     }
   };
@@ -56,17 +64,20 @@ export function AuthProvider({ children }) {
 
   const hasRole = (requiredRoles) => {
     if (!currentUser) return false;
-    if (currentUser.role === 'ROLE_SUPER_ADMIN') return true;
-    if (Array.isArray(requiredRoles)) {
-      return requiredRoles.includes(currentUser.role);
+    if (currentUser.role === 'ROLE_SUPER_ADMIN' || (currentUser.roles && currentUser.roles.includes('ROLE_SUPER_ADMIN'))) {
+      return true;
     }
-    return currentUser.role === requiredRoles;
+    if (Array.isArray(requiredRoles)) {
+      return requiredRoles.some(r => r === currentUser.role || (currentUser.roles && currentUser.roles.includes(r)));
+    }
+    return currentUser.role === requiredRoles || (currentUser.roles && currentUser.roles.includes(requiredRoles));
   };
 
   return (
     <AuthContext.Provider value={{
       currentUser,
       isAuthenticated: !!currentUser,
+      isLoading,
       login,
       logout,
       hasRole,

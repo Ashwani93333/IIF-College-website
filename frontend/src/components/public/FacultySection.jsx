@@ -1,7 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useApp } from '../../context/AppContext';
-import { ArrowUpRight, Award, GraduationCap } from 'lucide-react';
 import {
   facChairman,
   facManjuAgarwal,
@@ -13,9 +11,12 @@ import {
 } from '../../assets/assetImages';
 
 export default function FacultySection() {
-  const { faculty: appFaculty } = useApp();
   const scrollRef = useRef(null);
+  const groupRef = useRef(null);
+  const loopRef = useRef(0);
+  const pausedRef = useRef(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   // Core Faculty Members with authentic photos from web photographs
   const defaultFacultyList = [
@@ -77,32 +78,107 @@ export default function FacultySection() {
     }
   ];
 
-  const facultyList = (appFaculty && appFaculty.length > 0)
-    ? appFaculty
-    : defaultFacultyList;
+  // Authentic faculty portraits are imported from
+  // assets/web photographs/faculty photos so the landing page never falls back
+  // to stale or external image URLs.
+  const facultyList = defaultFacultyList;
 
-  // Seamless continuous auto-scroll from right to left
+  // Honour the user's reduced-motion preference
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => setReduceMotion(mq.matches);
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else mq.addListener(apply);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', apply);
+      else mq.removeListener(apply);
+    };
+  }, []);
 
-    let animId;
-    const speed = 0.85; // Smooth slow moving speed
+  useEffect(() => {
+    pausedRef.current = isPaused;
+  }, [isPaused]);
 
-    const step = () => {
-      if (!isPaused && el) {
-        el.scrollLeft += speed;
-        // Seamless loop when first set of duplicated cards passes
-        if (el.scrollLeft >= el.scrollWidth / 2) {
-          el.scrollLeft = 0;
-        }
-      }
-      animId = requestAnimationFrame(step);
+  // Measure one full set (group width + inter-group gap) once and on resize
+  // so the seamless loop point stays exact without per-frame layout reads.
+  useEffect(() => {
+    const group = groupRef.current;
+    if (!group) return undefined;
+    const track = group.parentElement;
+
+    const measure = () => {
+      const gap = track
+        ? parseFloat(getComputedStyle(track).columnGap) || 0
+        : 0;
+      loopRef.current = group.offsetWidth + gap;
     };
 
-    animId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animId);
-  }, [isPaused]);
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro) ro.observe(group);
+    window.addEventListener('resize', measure);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  // Continuous, slow right-to-left movement with a seamless loop.
+  // Uses native horizontal scroll so touch devices can swipe naturally.
+  useEffect(() => {
+    const viewport = scrollRef.current;
+    if (!viewport || reduceMotion) return undefined;
+
+    let rafId;
+    let last = performance.now();
+    const speed = 30; // px per second — slow, editorial pace
+
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      if (!pausedRef.current) {
+        viewport.scrollLeft += speed * dt;
+        const loop = loopRef.current;
+        if (loop > 0 && viewport.scrollLeft >= loop) {
+          viewport.scrollLeft -= loop;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [reduceMotion]);
+
+  const renderCard = (item) => (
+    <article
+      key={item.id}
+      className="faculty-auto-card"
+      title={`${item.name} - ${item.designation}`}
+    >
+      <div className="faculty-card-photo-box">
+        <img
+          src={item.photoUrl}
+          alt={item.name}
+          className="faculty-card-photo-img"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="faculty-card-info">
+        <span className="faculty-card-category">{item.department}</span>
+        <h3 className="faculty-card-name">{item.name}</h3>
+        <p className="faculty-card-role">{item.designation}</p>
+      </div>
+
+      <div className="faculty-card-badge-row">
+        <span className="faculty-card-cred-badge">{item.credential}</span>
+      </div>
+    </article>
+  );
 
   return (
     <section className="section faculty-auto-slider-section" id="faculty" style={{ background: '#eaffef' }}>
@@ -121,46 +197,27 @@ export default function FacultySection() {
         </div>
 
         {/* Auto-sliding Track Container */}
-        <div 
+        <div
           className="faculty-carousel-viewport"
           ref={scrollRef}
+          role="region"
+          aria-label="Faculty members carousel"
+          tabIndex={0}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
           <div className="faculty-cards-sliding-track">
-            {/* Duplicated list for infinite seamless right-to-left scrolling */}
-            {[...facultyList, ...facultyList].map((item, idx) => (
-              <div 
-                key={`${item.id}-${idx}`}
-                className="faculty-auto-card"
-                title={`${item.name} - ${item.designation}`}
-              >
-                {/* Photo Container with Elegant Backdrop */}
-                <div className="faculty-card-photo-box">
-                  <img 
-                    src={item.photoUrl} 
-                    alt={item.name} 
-                    className="faculty-card-photo-img"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Faculty Information */}
-                <div className="faculty-card-info">
-                  <h3 className="faculty-card-name">{item.name}</h3>
-                  <p className="faculty-card-role">{item.designation}</p>
-                </div>
-
-                {/* Bottom Credential Tag */}
-                <div className="faculty-card-badge-row">
-                  <span className="faculty-card-cred-badge">
-                    {item.credential}
-                  </span>
-                </div>
-              </div>
-            ))}
+            {/* Two identical groups create a seamless infinite loop */}
+            <div className="faculty-slide-group" ref={groupRef}>
+              {facultyList.map(renderCard)}
+            </div>
+            <div className="faculty-slide-group" aria-hidden="true">
+              {facultyList.map(renderCard)}
+            </div>
           </div>
         </div>
       </div>

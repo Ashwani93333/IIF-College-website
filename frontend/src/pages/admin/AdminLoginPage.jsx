@@ -6,22 +6,27 @@ import { Lock, Mail, ShieldCheck, ArrowRight, UserCheck, KeyRound } from 'lucide
 export default function AdminLoginPage() {
   const { login, authError, setAuthError, demoAccounts } = useAuth();
   const [email, setEmail] = useState("admin@iifccms.edu.in");
-  const [password, setPassword] = useState("Admin@2026!Secure");
+  const [password, setPassword] = useState("Admin@IIFCCMS2026!");
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const res = login(email, password);
+    setSubmitting(true);
+    const res = await login(email, password);
+    setSubmitting(false);
     if (res.success) {
       navigate('/admin/dashboard');
     }
   };
 
-  const handleQuickFill = (account) => {
+  const handleQuickFill = async (account) => {
     setEmail(account.email);
     setPassword(account.password);
     setAuthError("");
-    const res = login(account.email, account.password);
+    setSubmitting(true);
+    const res = await login(account.email, account.password);
+    setSubmitting(false);
     if (res.success) {
       navigate('/admin/dashboard');
     }
@@ -87,11 +92,11 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Quick-Fill Demo Logins Section */}
+          {/* Quick-Fill Super Admin Login Section */}
           <div style={{ marginTop: '2rem', borderTop: '1px dashed var(--border-light)', paddingTop: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', fontWeight: '800', color: 'var(--primary-navy)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               <KeyRound size={15} color="var(--accent-gold-dark)" />
-              1-Click Demo Login Credentials:
+              Super Administrator Access:
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>

@@ -4029,9 +4029,9 @@ h2.content-heading {
 }
 
 .brand-crest-img {
-  height: 75px;
+  height: 84px;
   width: auto;
-  max-width: 85px;
+  max-width: 92px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
@@ -4059,34 +4059,41 @@ h2.content-heading {
   margin-bottom: 0.15rem;
 }
 
-.brand-motto-ribbon {
-  display: inline-flex;
-  align-items: center;
-  background: linear-gradient(135deg, #b45309, #d97706);
-  color: #ffffff;
-  font-size: 0.72rem;
+.brand-hindi-name {
+  font-size: 0.95rem;
   font-weight: 800;
-  padding: 0.18rem 0.65rem;
-  border-radius: var(--radius-sm);
-  letter-spacing: 0.8px;
+  color: #0d5c75;
+  letter-spacing: 0;
+  line-height: 1.35;
   margin: 0;
-  width: fit-content;
+  font-family: var(--font-heading);
 }
 
 .brand-trust-meta {
-  display: inline-flex;
-  align-items: center;
-  background: #fde047;
-  color: #062a36;
+  display: block;
+  background: transparent;
+  color: #334155;
   font-size: 0.82rem;
-  font-weight: 800;
-  padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  border: 1.5px solid #eab308;
-  margin-top: 0.2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  width: fit-content;
+  font-weight: 600;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  margin-top: 0.1rem;
+  box-shadow: none;
+  width: auto;
   white-space: normal;
+}
+
+.glb-badge-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.glb-badge-link:hover {
+  border-color: #c59b27;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
 }
 
 .glb-header-right-badges {
@@ -4115,8 +4122,8 @@ h2.content-heading {
 
 .glb-badge-item .badge-icon-box {
   width: auto;
-  min-width: 42px;
-  height: 42px;
+  min-width: 77px;
+  height: 84px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12059,6 +12066,78 @@ h2.content-heading {
   background-repeat: no-repeat;
 }
 
+/* Minimal photo-description text on the left of each banner */
+.hero-slide-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 54, 0.62) 0%,
+    rgba(6, 42, 54, 0.32) 38%,
+    rgba(6, 42, 54, 0) 64%
+  );
+}
+
+.hero-slide-content {
+  position: absolute;
+  top: 50%;
+  left: 8.5rem;
+  transform: translateY(-50%);
+  z-index: 2;
+  max-width: min(620px, 52%);
+  pointer-events: none;
+}
+
+.hero-slide-tag {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding-left: 0.65rem;
+  border-left: 4px solid #dfb235;
+  color: #fde047;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-slide-caption {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.3px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 1024px) {
+  .hero-slide-content {
+    left: 5.5rem;
+    max-width: min(520px, 64%);
+  }
+  .hero-slide-caption {
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-slide-content {
+    left: 3.5rem;
+    max-width: calc(100% - 5rem);
+  }
+  .hero-slide-caption {
+    font-size: 1.35rem;
+    line-height: 1.22;
+  }
+  .hero-slide-tag {
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+  }
+}
+
 /* Minimal Frosted Glass Footer Strip */
 .slider-minimal-bottom-bar {
   position: absolute;
@@ -14136,5 +14215,369 @@ h2.content-heading {
   .landing-soft-reveal-wrapper.is-revealed .testimonial-card,
   .landing-soft-reveal-wrapper.is-revealed .highlight-matrix-card {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   PREMIUM CONTINUOUS CAROUSELS — FACULTY & TESTIMONIALS
+   Slow right-to-left editorial showcase built on the site's navy/gold palette.
+   Authoritative block: intentionally placed last to supersede legacy rules.
+   ========================================================================== */
+
+.faculty-auto-slider-section,
+.testimonials-auto-slider-section {
+  padding: 4.5rem 0 3.75rem !important;
+  overflow: hidden;
+  position: relative;
+  background-color: #eaffef !important;
+}
+
+/* --- Viewport ------------------------------------------------------------- */
+.faculty-carousel-viewport,
+.testimonials-carousel-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1.1rem 0.35rem 1.6rem;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+
+.faculty-carousel-viewport::-webkit-scrollbar,
+.testimonials-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.faculty-carousel-viewport:active,
+.testimonials-carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.faculty-carousel-viewport:focus-visible,
+.testimonials-carousel-viewport:focus-visible {
+  outline: 2px solid var(--accent-gold, #c59b27);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg, 16px);
+}
+
+/* --- Track & duplicated groups ------------------------------------------- */
+.faculty-cards-sliding-track,
+.testimonials-cards-sliding-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  width: max-content;
+}
+
+.faculty-slide-group,
+.testimonial-slide-group {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex: 0 0 auto;
+}
+
+/* --- Card shell ----------------------------------------------------------- */
+.faculty-auto-card,
+.testimonial-auto-card {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid rgba(6, 42, 54, 0.08);
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(6, 42, 54, 0.07);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease,
+              background-color 0.35s ease,
+              border-color 0.35s ease;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Hover: theme navy fill + gold accent (as per previous behaviour) */
+.faculty-auto-card:hover,
+.testimonial-auto-card:hover {
+  background: var(--primary-navy-dark, #062a36) !important;
+  border-color: var(--accent-gold-light, #dfb235) !important;
+  box-shadow: 0 22px 46px rgba(6, 42, 54, 0.3) !important;
+  transform: translateY(-6px);
+}
+
+/* --- Photo ---------------------------------------------------------------- */
+.faculty-card-photo-box,
+.testimonial-card-photo-box {
+  position: relative;
+  width: 100% !important;
+  height: 258px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #0d5c75 0%, #062a36 100%);
+}
+
+.faculty-card-photo-img,
+.testimonial-card-photo-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 16% !important;
+  display: block !important;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faculty-auto-card:hover .faculty-card-photo-img,
+.testimonial-auto-card:hover .testimonial-card-photo-img {
+  transform: scale(1.06);
+}
+
+/* --- Info block ----------------------------------------------------------- */
+.faculty-card-info,
+.testimonial-card-info {
+  padding: 1.15rem 1.3rem 0.45rem !important;
+  margin: 0 !important;
+  text-align: center;
+  flex-grow: 0;
+}
+
+.faculty-card-category,
+.testimonial-card-category {
+  display: inline-block;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-gold-dark, #9e7b1c);
+  background: rgba(223, 178, 53, 0.12);
+  border: 1px solid rgba(223, 178, 53, 0.32);
+  border-radius: var(--radius-full, 9999px);
+  padding: 0.24rem 0.62rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.faculty-auto-card:hover .faculty-card-category,
+.testimonial-auto-card:hover .testimonial-card-category {
+  background: rgba(223, 178, 53, 0.2);
+  color: #fde047;
+  border-color: rgba(223, 178, 53, 0.5);
+}
+
+.faculty-card-name,
+.testimonial-card-name {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: 1.12rem !important;
+  font-weight: 700 !important;
+  color: var(--primary-navy-dark, #062a36) !important;
+  margin: 0 0 0.28rem !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.2px;
+  transition: color 0.3s ease;
+}
+
+.faculty-auto-card:hover .faculty-card-name,
+.testimonial-auto-card:hover .testimonial-card-name {
+  color: #ffffff !important;
+}
+
+.faculty-card-role,
+.testimonial-card-role {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  margin: 0 !important;
+  line-height: 1.45 !important;
+  transition: color 0.3s ease;
+}
+
+.faculty-auto-card:hover .faculty-card-role,
+.testimonial-auto-card:hover .testimonial-card-role {
+  color: var(--accent-gold-light, #dfb235) !important;
+}
+
+/* --- Testimonial quote ---------------------------------------------------- */
+.testimonial-card-quote-box {
+  padding: 0.3rem 1.3rem 1.3rem !important;
+  margin: 0 !important;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.public-portal-root .testimonial-auto-card .testimonial-quote-text,
+.public-portal-root .testimonial-auto-card .testimonial-card-quote-box p {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+  line-height: 1.55 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.public-portal-root .testimonial-auto-card:hover .testimonial-quote-text,
+.public-portal-root .testimonial-auto-card:hover .testimonial-card-quote-box p {
+  color: #e2e8f0 !important;
+}
+
+/* --- Bottom credential badge --------------------------------------------- */
+.faculty-card-badge-row,
+.testimonial-card-badge-row {
+  margin-top: auto;
+  padding: 0.8rem 1.3rem 1.2rem !important;
+  border-top: 1px solid rgba(6, 42, 54, 0.08) !important;
+  transition: border-color 0.3s ease;
+}
+
+.faculty-auto-card:hover .faculty-card-badge-row,
+.testimonial-auto-card:hover .testimonial-card-badge-row {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.faculty-card-cred-badge,
+.testimonial-card-cred-badge {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.7rem !important;
+  font-weight: 700;
+  color: var(--primary-navy, #0d5c75);
+  background: #f4f8f6;
+  border: 1px solid rgba(6, 42, 54, 0.08);
+  border-radius: 8px;
+  padding: 0.42rem 0.6rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.faculty-auto-card:hover .faculty-card-cred-badge,
+.testimonial-auto-card:hover .testimonial-card-cred-badge {
+  background: rgba(223, 178, 53, 0.16) !important;
+  color: #fde047 !important;
+  border-color: rgba(223, 178, 53, 0.42) !important;
+}
+
+/* --- Responsive sizing ---------------------------------------------------- */
+@media (max-width: 1200px) {
+  .faculty-auto-card,
+  .testimonial-auto-card {
+    width: 282px !important;
+    min-width: 282px !important;
+    max-width: 282px !important;
+  }
+  .faculty-card-photo-box,
+  .testimonial-card-photo-box {
+    height: 240px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .faculty-card-photo-box,
+  .testimonial-card-photo-box {
+    height: 220px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .faculty-auto-slider-section,
+  .testimonials-auto-slider-section {
+    padding: 3.25rem 0 2.75rem !important;
+  }
+  .faculty-cards-sliding-track,
+  .testimonials-cards-sliding-track,
+  .faculty-slide-group,
+  .testimonial-slide-group {
+    gap: 1.1rem;
+  }
+  .faculty-auto-card,
+  .testimonial-auto-card {
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+  }
+  .faculty-card-photo-box,
+  .testimonial-card-photo-box {
+    height: 205px !important;
+  }
+  .faculty-card-name,
+  .testimonial-card-name {
+    font-size: 1.02rem !important;
+  }
+  .faculty-card-info,
+  .testimonial-card-info {
+    padding: 1rem 1.1rem 0.4rem !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .faculty-auto-card,
+  .testimonial-auto-card {
+    width: 78vw !important;
+    min-width: 78vw !important;
+    max-width: 300px !important;
+  }
+  .faculty-card-photo-box,
+  .testimonial-card-photo-box {
+    height: 210px !important;
+  }
+  .faculty-card-category,
+  .testimonial-card-category {
+    font-size: 0.6rem;
+  }
+  .faculty-card-cred-badge,
+  .testimonial-card-cred-badge {
+    font-size: 0.66rem !important;
+  }
+}
+
+/* ==========================================================================
+   WHY IIFCCMS — EQUAL-HEIGHT TWO-COLUMN ALIGNMENT
+   The left photo stack and the right institutional-advantages card share the
+   same top and bottom edges. The banner photo grows to absorb slack so the
+   two square photos stay perfectly square.
+   ========================================================================== */
+@media (min-width: 992px) {
+  .why-iifccms-split-grid {
+    align-items: stretch !important;
+  }
+
+  .why-photos-pure-stack {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .why-photo-banner-card {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 290px !important;
+  }
+
+  .why-photos-square-grid {
+    flex: 0 0 auto !important;
+  }
+
+  .why-description-text-card {
+    height: 100% !important;
   }
 }

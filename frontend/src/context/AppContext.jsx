@@ -268,7 +268,7 @@ export function AppProvider({ children }) {
   }, [scholarships]);
 
   // Notice Actions
-  const addNotice = (newNotice) => {
+  const addNotice = async (newNotice) => {
     const notice = {
       ...newNotice,
       id: Date.now(),
@@ -281,34 +281,39 @@ export function AppProvider({ children }) {
     return notice;
   };
 
-  const updateNotice = (id, updatedFields) => {
+  const updateNotice = async (id, updatedFields) => {
     setNotices(prev => prev.map(n => n.id === id ? { ...n, ...updatedFields } : n));
     showToast("Notice updated successfully!");
   };
 
-  const deleteNotice = (id) => {
+  const deleteNotice = async (id) => {
     setNotices(prev => prev.filter(n => n.id !== id));
     showToast("Notice circular removed from system.", "info");
   };
 
   const toggleNoticePin = (id) => {
-    setNotices(prev => prev.map(n => n.id === id ? { ...n, isPinned: !n.isPinned } : n));
+    setNotices(prev => prev.map(n => {
+      if (n.id === id) {
+        return { ...n, isPinned: !n.isPinned };
+      }
+      return n;
+    }));
     showToast("Notice priority pinned status toggled!");
   };
 
   // Course Actions
-  const updateCourse = (id, updatedFields) => {
+  const updateCourse = async (id, updatedFields) => {
     setCourses(prev => prev.map(c => c.id === id ? { ...c, ...updatedFields } : c));
     showToast("Course details and fee structure updated!");
   };
 
-  const toggleCourseAdmission = (id) => {
+  const toggleCourseAdmission = async (id) => {
     setCourses(prev => prev.map(c => c.id === id ? { ...c, isAdmissionsOpen: !c.isAdmissionsOpen } : c));
     showToast("Course admission status updated!");
   };
 
   // Admission Actions
-  const submitApplication = (formData) => {
+  const submitApplication = async (formData) => {
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const newAppId = `IIFCCMS-2026-${randomSuffix}`;
     const now = new Date();
@@ -328,7 +333,7 @@ export function AppProvider({ children }) {
     return newApp;
   };
 
-  const updateApplicationStatus = (id, newStatus, counselorNotes) => {
+  const updateApplicationStatus = async (id, newStatus, counselorNotes) => {
     setApplications(prev => prev.map(app => {
       if (app.id === id) {
         return {
@@ -343,7 +348,7 @@ export function AppProvider({ children }) {
   };
 
   // Faculty Actions
-  const addFaculty = (facultyMember) => {
+  const addFaculty = async (facultyMember) => {
     const item = {
       ...facultyMember,
       id: Date.now()
@@ -352,12 +357,12 @@ export function AppProvider({ children }) {
     showToast("Faculty profile added to public directory!");
   };
 
-  const updateFaculty = (id, fields) => {
+  const updateFaculty = async (id, fields) => {
     setFaculty(prev => prev.map(f => f.id === id ? { ...f, ...fields } : f));
     showToast("Faculty profile updated!");
   };
 
-  const deleteFaculty = (id) => {
+  const deleteFaculty = async (id) => {
     setFaculty(prev => prev.filter(f => f.id !== id));
     showToast("Faculty profile removed.", "info");
   };
@@ -383,7 +388,7 @@ export function AppProvider({ children }) {
   };
 
   // Inquiries Actions
-  const submitInquiry = (inquiryData) => {
+  const submitInquiry = async (inquiryData) => {
     const now = new Date();
     const submittedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const newInquiry = {
@@ -397,7 +402,7 @@ export function AppProvider({ children }) {
     return newInquiry;
   };
 
-  const updateInquiryStatus = (id, status) => {
+  const updateInquiryStatus = async (id, status) => {
     setInquiries(prev => prev.map(inq => inq.id === id ? { ...inq, status } : inq));
     showToast(`Inquiry marked as ${status}`);
   };
@@ -443,7 +448,7 @@ export function AppProvider({ children }) {
   };
 
   // Testimonials Actions (Item 6)
-  const addTestimonial = (t) => {
+  const addTestimonial = async (t) => {
     const item = { ...t, id: Date.now() };
     setTestimonials(prev => [item, ...prev]);
     showToast("Testimonial added successfully!");
@@ -454,56 +459,56 @@ export function AppProvider({ children }) {
     showToast("Testimonial updated!");
   };
 
-  const deleteTestimonial = (id) => {
+  const deleteTestimonial = async (id) => {
     setTestimonials(prev => prev.filter(t => t.id !== id));
     showToast("Testimonial removed.", "info");
   };
 
   // Governance Actions (Items 7, 8, 9)
-  const addGovernor = (g) => {
+  const addGovernor = async (g) => {
     const item = { ...g, id: Date.now() };
     setGovernors(prev => [...prev, item]);
     showToast("Governor profile added!");
   };
 
-  const updateGovernor = (id, fields) => {
+  const updateGovernor = async (id, fields) => {
     setGovernors(prev => prev.map(g => g.id === id ? { ...g, ...fields } : g));
     showToast("Governor profile updated!");
   };
 
-  const deleteGovernor = (id) => {
+  const deleteGovernor = async (id) => {
     setGovernors(prev => prev.filter(g => g.id !== id));
     showToast("Governor profile removed.", "info");
   };
 
-  const addCommitteeMember = (m) => {
+  const addCommitteeMember = async (m) => {
     const item = { ...m, id: Date.now() };
     setManagingCommittee(prev => [...prev, item]);
     showToast("Managing Committee member added!");
   };
 
-  const updateCommitteeMember = (id, fields) => {
+  const updateCommitteeMember = async (id, fields) => {
     setManagingCommittee(prev => prev.map(m => m.id === id ? { ...m, ...fields } : m));
     showToast("Managing Committee member updated!");
   };
 
-  const deleteCommitteeMember = (id) => {
+  const deleteCommitteeMember = async (id) => {
     setManagingCommittee(prev => prev.filter(m => m.id !== id));
     showToast("Committee member removed.", "info");
   };
 
-  const addAdvisoryMember = (a) => {
+  const addAdvisoryMember = async (a) => {
     const item = { ...a, id: Date.now() };
     setAdvisoryCouncil(prev => [...prev, item]);
     showToast("Advisory Council member added!");
   };
 
-  const updateAdvisoryMember = (id, fields) => {
+  const updateAdvisoryMember = async (id, fields) => {
     setAdvisoryCouncil(prev => prev.map(a => a.id === id ? { ...a, ...fields } : a));
     showToast("Advisory Council member updated!");
   };
 
-  const deleteAdvisoryMember = (id) => {
+  const deleteAdvisoryMember = async (id) => {
     setAdvisoryCouncil(prev => prev.filter(a => a.id !== id));
     showToast("Advisory member removed.", "info");
   };

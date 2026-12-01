@@ -106,14 +106,6 @@ export default function Navbar() {
       ]
     },
     {
-      label: "CCS UNIVERSITY WEBLINKS",
-      path: "/ccsu-weblinks",
-      items: [
-        { label: "About CCS University", tab: "about-ccsu" },
-        { label: "University Web Links & Portals", tab: "weblinks" }
-      ]
-    },
-    {
       label: "PLACEMENTS",
       path: "/placements",
       items: [
@@ -128,6 +120,14 @@ export default function Navbar() {
         { label: "Student Activities", tab: "student-activities" },
         { label: "Media Presence", tab: "media-presence" },
         { label: "News and Notifications", tab: "news-notifications" }
+      ]
+    },
+    {
+      label: "CCS UNIVERSITY WEBLINKS",
+      path: "/ccsu-weblinks",
+      items: [
+        { label: "About CCS University", tab: "about-ccsu" },
+        { label: "University Web Links & Portals", tab: "weblinks" }
       ]
     }
   ];
@@ -192,9 +192,9 @@ export default function Navbar() {
               alt="IIFCCMS Official College Logo"
               className="brand-crest-img"
               style={{
-                height: '75px',
+                height: '84px',
                 width: 'auto',
-                maxWidth: '85px',
+                maxWidth: '92px',
                 objectFit: 'contain',
                 display: 'block',
                 flexShrink: 0
@@ -202,24 +202,31 @@ export default function Navbar() {
             />
             <div className="brand-title-group">
               <h1 className="glb-brand-title">IIF College of Commerce &amp; Management Studies</h1>
-              <div className="brand-motto-ribbon">
-                <span>FOUNDATION OF LEADERSHIP &amp; COMMERCE EXCELLENCE</span>
+              <div className="brand-hindi-name" lang="hi">
+                आई.आई.एफ. वाणिज्य एवं प्रबंधन अध्ययन महाविद्यालय
               </div>
               <div className="brand-trust-meta">
-                Affiliated to Chaudhary Charan Singh University, Meerut (UGC Category-1 NACC A++)
+                Affiliated to Chaudhary Charan Singh University, Meerut (UGC Category-1 NAAC A++).
               </div>
             </div>
           </Link>
 
           <div className="glb-header-right-badges">
-            <div className="glb-badge-item">
+            <a
+              href="https://www.ccsuniversity.ac.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glb-badge-item glb-badge-link"
+              title="Visit Chaudhary Charan Singh University Meerut Official Website"
+            >
               <div className="badge-icon-box">
                 <img
                   src={ccsuLogo}
                   alt="Chaudhary Charan Singh University Meerut Official Logo"
                   style={{
-                    height: '42px',
+                    height: '84px',
                     width: 'auto',
+                    maxWidth: '92px',
                     objectFit: 'contain',
                     display: 'block'
                   }}
@@ -229,7 +236,7 @@ export default function Navbar() {
                 <span className="sup">Govt. University Degree</span>
                 <span className="main">CCSU MEERUT • NAAC A++</span>
               </div>
-            </div>
+            </a>
 
             {/* Direct Application Link */}
             <Link

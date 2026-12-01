@@ -1,8 +1,5 @@
 import React from 'react';
-import { 
-  CheckCircle2, Award, BookOpen, Building2, 
-  GraduationCap, Users, ShieldCheck, Sparkles, Compass 
-} from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 import campusPhotoBanner from '../../assets/front-banners/IIF1.jpeg';
 import photoClassroom from '../../assets/web photographs/Campus highlights/Infrastructure/Classrooms.jfif';
@@ -11,12 +8,16 @@ import photoComputerCentre from '../../assets/web photographs/Campus highlights/
 export default function WhyChooseSection() {
   const whyPoints = [
     {
-      title: "35+ Years Academic Heritage & Research Pedigree",
+      title: "40+ Years Academic Heritage & Research Pedigree",
       desc: "Carrying forward the distinguished educational legacy of the Indian Institute of Finance (Estd. 1987), known globally for rigorous economic research, publication of Finance India, and producing ethical corporate leaders."
     },
     {
       title: "Prestigious University Affiliation (CCSU Meerut - NAAC A++)",
       desc: "All degree programs (B.Com, BBA, B.A.) are formally affiliated with Chaudhary Charan Singh University, Meerut, ensuring recognized university degrees with NEP 2020 multidisciplinary curriculum."
+    },
+    {
+      title: "100% Placement, Corporate Exposure & Industry-Level Learning",
+      desc: "A dedicated placement cell, strong corporate linkages, live industry projects, and active media presence ensure every scholar gains real-world exposure, professional mentorship, and career-ready skills."
     }
   ];
 

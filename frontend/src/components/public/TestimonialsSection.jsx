@@ -1,16 +1,18 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { useApp } from '../../context/AppContext';
 import {
   student1, student3, student5, student7,
-  student10, student12, student15, student20
+  student10, student12, student15
 } from '../../assets/assetImages';
 
 export default function TestimonialsSection() {
-  const { testimonials: appTestimonials } = useApp();
   const scrollRef = useRef(null);
+  const groupRef = useRef(null);
+  const loopRef = useRef(0);
+  const pausedRef = useRef(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  // 7 Authentic Testimonials with IIFCCMS Branding & Student Photographs
+  // Authentic testimonials with IIFCCMS branding & student photographs
   const defaultTestimonials = [
     {
       id: 1,
@@ -77,32 +79,107 @@ export default function TestimonialsSection() {
     }
   ];
 
-  const testimonials = (appTestimonials && appTestimonials.length > 0)
-    ? appTestimonials
-    : defaultTestimonials;
+  // Authentic student portraits are imported from
+  // assets/web photographs/STUDENTS so the landing page never falls back
+  // to stale or external image URLs.
+  const testimonials = defaultTestimonials;
 
-  // Seamless continuous auto-scroll moving right to left (matching Faculty Section)
+  // Honour the user's reduced-motion preference
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => setReduceMotion(mq.matches);
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else mq.addListener(apply);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', apply);
+      else mq.removeListener(apply);
+    };
+  }, []);
 
-    let animId;
-    const speed = 0.85; // Smooth slow moving speed
+  useEffect(() => {
+    pausedRef.current = isPaused;
+  }, [isPaused]);
 
-    const step = () => {
-      if (!isPaused && el) {
-        el.scrollLeft += speed;
-        // Seamless loop when the first set of duplicated cards passes
-        if (el.scrollLeft >= el.scrollWidth / 2) {
-          el.scrollLeft = 0;
-        }
-      }
-      animId = requestAnimationFrame(step);
+  // Measure one full set (group width + inter-group gap) once and on resize
+  // so the seamless loop point stays exact without per-frame layout reads.
+  useEffect(() => {
+    const group = groupRef.current;
+    if (!group) return undefined;
+    const track = group.parentElement;
+
+    const measure = () => {
+      const gap = track
+        ? parseFloat(getComputedStyle(track).columnGap) || 0
+        : 0;
+      loopRef.current = group.offsetWidth + gap;
     };
 
-    animId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animId);
-  }, [isPaused]);
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro) ro.observe(group);
+    window.addEventListener('resize', measure);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  // Continuous, slow right-to-left movement with a seamless loop.
+  // Uses native horizontal scroll so touch devices can swipe naturally.
+  useEffect(() => {
+    const viewport = scrollRef.current;
+    if (!viewport || reduceMotion) return undefined;
+
+    let rafId;
+    let last = performance.now();
+    const speed = 30; // px per second — slow, editorial pace
+
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      if (!pausedRef.current) {
+        viewport.scrollLeft += speed * dt;
+        const loop = loopRef.current;
+        if (loop > 0 && viewport.scrollLeft >= loop) {
+          viewport.scrollLeft -= loop;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [reduceMotion]);
+
+  const renderCard = (item) => (
+    <article
+      key={item.id}
+      className="testimonial-auto-card"
+      title={`${item.name} - ${item.designation}`}
+    >
+      <div className="testimonial-card-photo-box">
+        <img
+          src={item.photo}
+          alt={item.name}
+          className="testimonial-card-photo-img"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="testimonial-card-info">
+        <span className="testimonial-card-category">{item.category}</span>
+        <h3 className="testimonial-card-name">{item.name}</h3>
+        <p className="testimonial-card-role">{item.designation}</p>
+      </div>
+
+      <div className="testimonial-card-quote-box">
+        <p className="testimonial-quote-text">"{item.quote}"</p>
+      </div>
+    </article>
+  );
 
   return (
     <section className="section testimonials-auto-slider-section" id="testimonials" style={{ background: '#eaffef' }}>
@@ -121,50 +198,24 @@ export default function TestimonialsSection() {
         <div
           className="testimonials-carousel-viewport"
           ref={scrollRef}
+          role="region"
+          aria-label="Testimonials carousel"
+          tabIndex={0}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
           <div className="testimonials-cards-sliding-track">
-            {/* Duplicated list for infinite seamless right-to-left scrolling */}
-            {[...testimonials, ...testimonials].map((item, idx) => (
-              <div
-                key={`${item.id}-${idx}`}
-                className="testimonial-auto-card"
-                title={`${item.name} - ${item.designation}`}
-              >
-                {/* Photo Container with Backdrop matching Faculty Card Design */}
-                <div className="testimonial-card-photo-box">
-                  <img
-                    src={item.photo}
-                    alt={item.name}
-                    className="testimonial-card-photo-img"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Person Information */}
-                <div className="testimonial-card-info">
-                  <h3 className="testimonial-card-name">{item.name}</h3>
-                  <p className="testimonial-card-role">{item.designation}</p>
-                </div>
-
-                {/* Quote Body Snippet */}
-                <div className="testimonial-card-quote-box">
-                  <p className="testimonial-quote-text">
-                    "{item.quote}"
-                  </p>
-                </div>
-
-                {/* Bottom Credential Tag */}
-                <div className="testimonial-card-badge-row">
-                  <span className="testimonial-card-cred-badge">
-                    {item.tag}
-                  </span>
-                </div>
-              </div>
-            ))}
+            {/* Two identical groups create a seamless infinite loop */}
+            <div className="testimonial-slide-group" ref={groupRef}>
+              {testimonials.map(renderCard)}
+            </div>
+            <div className="testimonial-slide-group" aria-hidden="true">
+              {testimonials.map(renderCard)}
+            </div>
           </div>
         </div>
       </div>

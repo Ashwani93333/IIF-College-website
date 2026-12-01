@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { student1 } from '../../assets/assetImages';
 import { 
   MessageSquare, Plus, Trash2, Edit3, Star, 
   CheckCircle2, User, Upload, ExternalLink 
@@ -18,7 +19,7 @@ export default function AdminTestimonialsPage() {
     role: "Management Scholar",
     quote: "",
     rating: 5,
-    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    photoUrl: student1,
     videoUrl: "",
     isActive: true
   });
@@ -32,7 +33,7 @@ export default function AdminTestimonialsPage() {
       role: "Management Scholar",
       quote: "",
       rating: 5,
-      photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      photoUrl: student1,
       videoUrl: "",
       isActive: true
     });
@@ -102,7 +103,7 @@ export default function AdminTestimonialsPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.85rem' }}>
                 <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                   <img 
-                    src={t.photoUrl || t.photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"} 
+                    src={t.photoUrl || t.photo || student1} 
                     alt={t.name} 
                     style={{ width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #dfb235' }}
                   />
@@ -266,7 +267,7 @@ export default function AdminTestimonialsPage() {
                   <label>Upload Student Photo</label>
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                     <img 
-                      src={form.photoUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"} 
+                      src={form.photoUrl || student1} 
                       alt="Preview" 
                       style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #cbd5e1' }}
                     />

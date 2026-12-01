@@ -1,25 +1,41 @@
 package com.iifccms.portal.controller;
 
+import com.iifccms.portal.dto.AuthResponse;
+import com.iifccms.portal.dto.LoginRequest;
+import com.iifccms.portal.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.Map;
 
-/**
- * Authentication Controller (Hollow Backend Skeleton).
- * Demo credentials handled in frontend state during current phase.
- */
 @RestController
 @RequestMapping("/auth")
 @CrossOrigin(origins = "*")
+@RequiredArgsConstructor
 public class AuthController {
 
+    private final AuthService authService;
+
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
+        AuthResponse response = authService.login(loginRequest);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<AuthResponse> getCurrentUser() {
+        AuthResponse user = authService.getCurrentUser();
+        return ResponseEntity.ok(user);
+    }
+
+    @GetMapping("/status")
+    public ResponseEntity<?> getStatus() {
         return ResponseEntity.ok(Map.of(
-            "accessToken", "demo-jwt-token-hollow",
-            "tokenType", "Bearer",
-            "username", credentials.getOrDefault("username", "admin@iifccms.edu.in"),
-            "role", "ROLE_SUPER_ADMIN"
+            "status", "UP",
+            "service", "IIFCCMS Authentication Service",
+            "security", "Spring Security 6 with Stateless JWT"
         ));
     }
 }

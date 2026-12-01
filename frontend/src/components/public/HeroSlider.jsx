@@ -90,14 +90,20 @@ export default function HeroSlider() {
       onTouchEnd={handleTouchEnd}
       id="hero"
     >
-      {/* Slides Container - 100% Clear Pictures Without Heavy Text Overlays */}
+      {/* Slides Container - Full-bleed Photos with Minimal Left-Side Captions */}
       <div className="slider-track" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
         {slides.map((slide) => (
           <div 
             key={slide.id} 
             className="slider-slide clear-photo-slide" 
             style={{ backgroundImage: `url(${slide.bgImage})` }}
-          />
+          >
+            <div className="hero-slide-shade" />
+            <div className="hero-slide-content">
+              {slide.tag && <span className="hero-slide-tag">{slide.tag}</span>}
+              {slide.caption && <p className="hero-slide-caption">{slide.caption}</p>}
+            </div>
+          </div>
         ))}
       </div>
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { facChairman } from '../../assets/assetImages';
 import { 
   Plus, Trash2, Edit3, Mail, GraduationCap, Phone, 
   Upload, Search, Filter, CheckCircle2, User, BookOpen 
@@ -23,7 +24,7 @@ export default function AdminFacultyPage() {
     phone: "",
     specialization: "Corporate Governance & Financial Accounting",
     bio: "",
-    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    photoUrl: facChairman,
     isActive: true
   });
 
@@ -39,7 +40,7 @@ export default function AdminFacultyPage() {
       phone: "",
       specialization: "Corporate Governance & Financial Accounting",
       bio: "",
-      photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      photoUrl: facChairman,
       isActive: true
     });
     setModalOpen(true);
@@ -163,7 +164,7 @@ export default function AdminFacultyPage() {
             <div>
               <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
                 <img 
-                  src={f.photoUrl || f.photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"} 
+                  src={f.photoUrl || f.photo || facChairman} 
                   alt={f.name} 
                   style={{ width: '85px', height: '95px', borderRadius: '6px', objectFit: 'cover', flexShrink: 0, border: '1.5px solid #cbd5e1' }}
                 />
@@ -353,7 +354,7 @@ export default function AdminFacultyPage() {
                   <label>Upload Faculty Profile Photo</label>
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                     <img 
-                      src={form.photoUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"} 
+                      src={form.photoUrl || facChairman} 
                       alt="Preview" 
                       style={{ width: '70px', height: '70px', borderRadius: '6px', objectFit: 'cover', border: '1.5px solid #cbd5e1' }}
                     />
