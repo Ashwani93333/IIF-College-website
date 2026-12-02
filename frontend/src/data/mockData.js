@@ -72,7 +72,7 @@ export const INITIAL_COURSES = [
     code: "BBA",
     title: "Bachelor of Business Administration (BBA)",
     degree: "Undergraduate (3 Years / 6 Semesters)",
-    collegeCode: "",
+    collegeCode: "472/454",
     dept: "MANAGEMENT",
     tourFee: 50000,
     tourNote: "BBA++ (With Domestic Tour): 1st Year & 3rd Year Additional Fee will be ₹ 50,000/-",
@@ -124,7 +124,7 @@ export const INITIAL_COURSES = [
     code: "B.Com",
     title: "Bachelor of Commerce (B.Com)",
     degree: "Undergraduate (3 Years / 6 Semesters)",
-    collegeCode: "",
+    collegeCode: "472/454",
     dept: "COMMERCE",
     tourFee: 30000,
     tourNote: "BCom++ (With Domestic Tour): 1st Year & 3rd Year Additional Fee will be ₹ 30,000/-",
@@ -162,7 +162,7 @@ export const INITIAL_COURSES = [
     code: "B.A.",
     title: "Bachelor of Arts (B.A.)",
     degree: "Undergraduate (3 Years / 6 Semesters)",
-    collegeCode: "",
+    collegeCode: "472/454",
     dept: "HUMANITIES",
     tourFee: 0,
     tourNote: "Examination & Viva Fee Charged by CCSU Directly. Eligible for up to 25% Concession.",
@@ -505,7 +505,7 @@ export const INITIAL_HERO_SLIDES = [
     id: 1,
     bgImage: banner1,
     tag: "CAMPUS OVERVIEW",
-    caption: "IIFCCMS • Greater Noida (Affiliated to CCSU Meerut)",
+    caption: "IIFCCMS • Greater Noida (College Code: 472/454)",
     order: 1,
     isActive: true
   },
@@ -883,10 +883,10 @@ export const INITIAL_ADVISORY_COUNCIL = [
 export const INITIAL_APPROVALS = [
   {
     id: 1,
-    title: "CCSU Meerut College Affiliation Letter",
+    title: "CCSU Meerut College Affiliation Letter (College Code: 472/454)",
     category: "University Affiliation",
     fileUrl: "#",
-    refCode: "CCSU/AFFIL/REG",
+    refCode: "CCSU/AFFIL/472-454",
     date: "2024-06-15"
   },
   {
@@ -910,7 +910,7 @@ export const INITIAL_APPROVALS = [
     title: "Govt. of Uttar Pradesh NOC for Higher Education Programs",
     category: "State Government NOC",
     fileUrl: "#",
-    refCode: "UP-GOVT/HE/NOC/REG",
+    refCode: "UP-GOVT/HE/NOC/472-454",
     date: "2023-08-19"
   }
 ];

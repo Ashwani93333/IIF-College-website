@@ -20,7 +20,7 @@ export default function HeroSlider() {
       id: 1,
       bgImage: banner1,
       tag: "CAMPUS OVERVIEW",
-      caption: "IIFCCMS • Greater Noida (Affiliated to CCSU Meerut)"
+      caption: "IIFCCMS • Greater Noida (College Code: 472/454)"
     },
     {
       id: 2,
@@ -52,11 +52,11 @@ export default function HeroSlider() {
     ? heroSlides.filter(s => s.isActive !== false)
     : defaultSlides;
 
-  // Auto-scroll slides every 2 seconds continuously (even when mouse cursor is on photos)
+  // Auto-scroll slides every 3 seconds continuously (even when mouse cursor is on photos)
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide(prev => (prev + 1) % slides.length);
-    }, 2000);
+    }, 3000);
     return () => clearInterval(interval);
   }, [slides.length]);
 
@@ -100,8 +100,24 @@ export default function HeroSlider() {
           >
             <div className="hero-slide-shade" />
             <div className="hero-slide-content">
-              {slide.tag && <span className="hero-slide-tag">{slide.tag}</span>}
-              {slide.caption && <p className="hero-slide-caption">{slide.caption}</p>}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                {slide.tag && <span className="hero-slide-tag">{slide.tag}</span>}
+                <span
+                  className="hero-slide-tag"
+                  style={{
+                    background: '#062a36',
+                    color: '#fde047',
+                    border: '1px solid rgba(253, 224, 71, 0.45)'
+                  }}
+                >
+                  COLLEGE CODE: 472/454
+                </span>
+              </div>
+              {slide.caption && (
+                <p className="hero-slide-caption">
+                  {slide.caption.replace(/College Code:\s*472(?!\/454)/gi, 'College Code: 472/454')}
+                </p>
+              )}
             </div>
           </div>
         ))}

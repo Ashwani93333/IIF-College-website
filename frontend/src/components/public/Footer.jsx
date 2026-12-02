@@ -60,7 +60,7 @@ export default function Footer() {
                   IIFCCMS Greater Noida
                 </h4>
                 <span style={{ display: 'block', fontSize: '0.88rem', color: '#dfb235', fontWeight: '700', letterSpacing: '0.5px' }}>
-                  AFFILIATED TO CCS UNIVERSITY, MEERUT
+                  COLLEGE CODE - 472/454 • AFFILIATED TO CCSU
                 </span>
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function Footer() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
               <span className="footer-badge">
                 <Award size={14} color="#fde047" />
-                <span style={{ color: '#ffffff' }}>CCSU Meerut Affiliated</span>
+                <span style={{ color: '#ffffff' }}>CCSU College Code: 472/454</span>
               </span>
               <span className="footer-badge">
                 <ShieldCheck size={14} color="#fde047" />
@@ -363,7 +363,7 @@ export default function Footer() {
           <div className="footer-bottom-copy">
             <div>&copy; 2026 IIFCCMS Greater Noida. All Rights Reserved.</div>
             <div style={{ fontSize: '0.98rem', color: '#ffffff', marginTop: '0.35rem', fontWeight: 600 }}>
-              Affiliated to CCS University, Meerut (NAAC A++ Accredited)
+              Affiliated to CCS University, Meerut (College Code: 472/454)
             </div>
           </div>
         </div>

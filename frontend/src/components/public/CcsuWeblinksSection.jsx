@@ -28,7 +28,7 @@ export default function CcsuWeblinksSection() {
       badge: "Syllabus & Ordinances"
     },
     {
-      title: "CCSU Verification Registry",
+      title: "College Code 472/454 Verification Registry",
       desc: "Official affiliation record of IIF College of Commerce and Management Studies.",
       url: "https://www.ccsuniversity.ac.in",
       badge: "Institutional Affiliation"
@@ -52,7 +52,7 @@ export default function CcsuWeblinksSection() {
           </h2>
           <p style={{ maxWidth: '800px', margin: '0 auto', color: 'var(--text-muted)' }}>
             Direct access to official examination portals, syllabi, online degree verification, 
-            and Chaudhary Charan Singh University, Meerut statutory resources for IIFCCMS.
+            and Chaudhary Charan Singh University, Meerut statutory resources for College Code 472/454.
           </p>
         </div>
 

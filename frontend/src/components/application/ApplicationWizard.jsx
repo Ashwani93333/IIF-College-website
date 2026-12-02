@@ -569,7 +569,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             Online Application &amp; Registration Portal
           </div>
           <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.2rem' }}>
-            BBA &bull; B.Com &bull; B.A. &bull; Affiliated to CCS University Meerut
+            BBA &bull; B.Com &bull; B.A. &bull; Affiliated to CCS University Meerut (College Code: 472/454)
           </div>
         </div>
 

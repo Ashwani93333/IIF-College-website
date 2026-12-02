@@ -70,7 +70,7 @@ export default function AdminLandingMediaPage() {
       setEditingHero(null);
       setHeroForm({
         tag: "CAMPUS OVERVIEW",
-        caption: "IIFCCMS • Greater Noida (Affiliated to CCSU Meerut)",
+        caption: "IIFCCMS • Greater Noida (College Code: 472/454)",
         bgImage: "",
         order: heroSlides.length + 1,
         isActive: true

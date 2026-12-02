@@ -160,7 +160,7 @@ export default function AboutPage() {
                   {/* Official Affiliation Letter Links */}
                   <div className="history-letter-links">
                     <Link to="/about?tab=affiliation" className="history-letter-link">
-                      CCSU Affiliation Letter &amp; Approvals
+                      CCSU Affiliation Letter &amp; College Code 472/454
                     </Link>
                   </div>
 
@@ -168,12 +168,10 @@ export default function AboutPage() {
                   <div className="history-credentials-block">
                     <h4 className="history-credentials-title">Further enhancing its academic credentials:</h4>
                     <ul className="history-credentials-list">
-                      <li>IIFCCMS has a strong base in research and publications with over three and a half decades of experience through its sister concern - Indian Institute of Finance.
-
-Institutional Trust Registration & Charter</li>
+                      <li>IIFCCMS has a strong base in research and publications with over three and a half decades of experience through its sister concern - Indian Institute of Finance.</li>
                       <li>Published more than 150 volumes of <em>Finance India</em>, a prestigious quarterly journal of finance, more than 40 books, and organized over 150 seminars and conferences.</li>
                       <li>Curricula fully structured as per the National Education Policy (NEP 2020) and affiliated to Chaudhary Charan Singh University, Meerut.</li>
-                      <li>The college is dedicated to the sacred memory of Late Jyoti Sarup Agarwal, an upright person, who stood for values and principles in life, was a great philanthropist and a social worker.</li>
+                      <li>The college is dedicated to the sacred memory of Late. Shri Jyoti Sarup Agarwal, an upright person, who stood for values and principles in life, was a great philanthropist and a social worker.</li>
                       <li>Focus on Total Personality Development with corporate internships, industry seminar exposure, and comprehensive career mentorship.</li>
                     </ul>
 

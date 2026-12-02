@@ -329,6 +329,10 @@ export default function CombinedNoticesCcsuSection() {
       url: "https://www.ccsuniversity.ac.in/admission"
     },
     {
+      title: "CCSU Exam Form Portal",
+      url: "https://ccsuniversityweb.in/ExamForm/ExamFormLinks.aspx"
+    },
+    {
       title: "Online University Results Portal",
       url: "https://www.ccsuniversity.ac.in"
     }

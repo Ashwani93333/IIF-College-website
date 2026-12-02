@@ -96,7 +96,7 @@ export default function AdminLoginModal({ isOpen, onClose }) {
             IIF College of Commerce and Management Studies
           </p>
           <div className="admin-modal-badge">
-            <span>IIFCCMS • SECURE STAFF PORTAL</span>
+            <span>COLLEGE CODE - 472/454 • SECURE STAFF PORTAL</span>
           </div>
         </div>
 

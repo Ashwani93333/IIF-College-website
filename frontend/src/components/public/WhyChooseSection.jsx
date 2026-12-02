@@ -13,7 +13,7 @@ export default function WhyChooseSection() {
     },
     {
       title: "Prestigious University Affiliation (CCSU Meerut - NAAC A++)",
-      desc: "All degree programs (B.Com, BBA, B.A.) are formally affiliated with Chaudhary Charan Singh University, Meerut, ensuring recognized university degrees with NEP 2020 multidisciplinary curriculum."
+      desc: "All degree programs (B.Com, BBA, B.A.) are formally affiliated with Chaudhary Charan Singh University, Meerut (College Code: 472/454), ensuring recognized university degrees with NEP 2020 multidisciplinary curriculum."
     },
     {
       title: "100% Placement, Corporate Exposure & Industry-Level Learning",
