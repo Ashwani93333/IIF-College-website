@@ -675,7 +675,7 @@ export default function AboutPage() {
                 {/* Photo Split Layout with Yellow Background Card */}
                 <div className="tab-photo-split-block" style={{ alignItems: 'stretch', marginBottom: '2rem' }}>
                   <div className="tab-photo-frame" style={{ minHeight: '280px' }}>
-                    <img src={imgPgPrincipalDesk} alt="Prof. (Dr.) Saurabh Agarwal, Principal IIFCCMS" />
+                    <img src={imgPgPrincipalDesk} alt="Principal, IIFCCMS" />
                     <div className="tab-photo-badge">PRINCIPAL &amp; PROFESSOR</div>
                   </div>
                   <div className="tab-split-content" style={{
@@ -688,17 +688,6 @@ export default function AboutPage() {
                     flexDirection: 'column',
                     justifyContent: 'center'
                   }}>
-                    <div className="leadership-profile-header" style={{ marginBottom: '1rem', borderBottom: '2px solid rgba(0, 0, 0, 0.15)', paddingBottom: '0.85rem' }}>
-                      <div className="profile-text">
-                        <h3 className="profile-name" style={{ color: '#000000', fontWeight: 900, fontSize: '1.5rem', margin: '0 0 0.4rem' }}>
-                          Prof. (Dr.) Saurabh Agarwal
-                        </h3>
-                        <p className="profile-designation" style={{ color: '#000000', fontWeight: 800, fontSize: '1.08rem', margin: 0, lineHeight: 1.55 }}>
-                          Principal &amp; Professor of Management, IIF CCMS<br />
-                          Ph.D., M.Com, MBA (Finance)
-                        </p>
-                      </div>
-                    </div>
                     <p style={{ fontSize: '1.12rem', color: '#000000', fontWeight: 700, lineHeight: 1.75, margin: 0 }}>
                       &ldquo; Welcome to IIF College of Commerce and Management Studies (IIF CCMS), Greater Noida. Our institution stands on the bedrock of academic integrity, intellectual curiosity, and professional readiness. &rdquo;
                     </p>
@@ -715,10 +704,6 @@ export default function AboutPage() {
                   <p>
                     We invite aspiring scholars, parents, and recruiters to explore our campus, engage with our seasoned faculty, and become active partners in our journey towards academic excellence.
                   </p>
-                  <div style={{ marginTop: '1.5rem', fontStyle: 'italic', color: '#0d5c75' }}>
-                    <strong>Prof. (Dr.) Saurabh Agarwal</strong><br />
-                    Principal, IIFCCMS
-                  </div>
                 </div>
               </div>
             )}

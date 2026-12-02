@@ -96,7 +96,25 @@ export default function AdminLayout() {
             <li className="admin-nav-item">
               <NavLink to="/admin/compliance" className={({ isActive }) => isActive ? 'active' : ''}>
                 <ShieldCheck size={18} />
-                <span>Approvals &amp; Disclosures</span>
+                <span>Approvals, Disclosures &amp; Social</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/facilities" className={({ isActive }) => isActive ? 'active' : ''}>
+                <BookOpen size={18} />
+                <span>Classrooms, Library &amp; Labs</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/campus-updates" className={({ isActive }) => isActive ? 'active' : ''}>
+                <FileText size={18} />
+                <span>Conferences, Events &amp; Media</span>
+              </NavLink>
+            </li>
+            <li className="admin-nav-item">
+              <NavLink to="/admin/weblinks" className={({ isActive }) => isActive ? 'active' : ''}>
+                <ExternalLink size={18} />
+                <span>CCSU Weblinks</span>
               </NavLink>
             </li>
             <li className="admin-nav-item">

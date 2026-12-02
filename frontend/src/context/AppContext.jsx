@@ -142,6 +142,155 @@ export function AppProvider({ children }) {
     return saved ? JSON.parse(saved) : INITIAL_SCHOLARSHIPS;
   });
 
+  // 19. Principal's Desk (Item 4)
+  const [principalDesk, setPrincipalDesk] = useState(() => {
+    const saved = localStorage.getItem('iifccms_principal_desk');
+    return saved ? JSON.parse(saved) : {
+      badgeText: "PRINCIPAL & PROFESSOR",
+      headline: "Principal's Desk",
+      photoUrl: "",
+      quote: "Welcome to IIF College of Commerce and Management Studies (IIF CCMS), Greater Noida. Our institution stands on the bedrock of academic integrity, intellectual curiosity, and professional readiness.",
+      bodyContent: "Affiliated to Chaudhary Charan Singh University, Meerut (accredited NAAC A++), our programs in Commerce, Management, and Arts are structured to equip students with both theoretical depth and functional expertise.\n\nUnder the visionary guidelines of the National Education Policy (NEP 2020), we emphasize interdisciplinary learning, continuous internal assessment, research exposure, and active personality development.",
+      active: true
+    };
+  });
+
+  // 20. Facilities: Smart Classrooms, Library, Computer Centre (Items 11, 12, 13)
+  const [facilityItems, setFacilityItems] = useState(() => {
+    const saved = localStorage.getItem('iifccms_facility_items');
+    return saved ? JSON.parse(saved) : [
+      {
+        id: 1,
+        sectionType: "CLASSROOM",
+        title: "Digital Smart Lecterns & AV Recording",
+        badge: "LEARNING SPACES",
+        description: "Equipped with interactive pen displays, sound reinforcement systems, and lecture capture for hybrid learning.",
+        statValue: "",
+        statLabel: "",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 2,
+        sectionType: "CLASSROOM",
+        title: "Amphitheater Seating for Case Discussions",
+        badge: "LEARNING SPACES",
+        description: "Tiered horseshoe layouts promoting active peer debates, financial model walk-throughs, and group presentations.",
+        statValue: "",
+        statLabel: "",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 3,
+        sectionType: "LIBRARY",
+        title: "Books in Finance & Accounting",
+        badge: "KNOWLEDGE RESOURCE CENTER",
+        description: "The Knowledge Center is housed in over 15,000 sq feet space (extendable to 30,000 sq. feet space) on one single floor.",
+        statValue: "55,000+",
+        statLabel: "Books in Finance & Accounting",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 4,
+        sectionType: "LIBRARY",
+        title: "Journals Subscribed (250+ Abroad)",
+        badge: "KNOWLEDGE RESOURCE CENTER",
+        description: "IIF library acts as a depository library of UNCTAD, WIDER, IMF and over 20 countries' central banks.",
+        statValue: "1,000+",
+        statLabel: "Journals Subscribed (250+ Abroad)",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 5,
+        sectionType: "COMPUTER_CENTRE",
+        title: "IBM Servers & Pentium Workstations",
+        badge: "HIGH PERFORMANCE COMPUTING",
+        description: "Dedicated computing lab with 20 nodes, student laptops, and high-spec peripherals for accounting simulations.",
+        statValue: "",
+        statLabel: "",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 6,
+        sectionType: "COMPUTER_CENTRE",
+        title: "24-Hour Leased Line Connectivity",
+        badge: "HIGH PERFORMANCE COMPUTING",
+        description: "Uninterrupted internet bandwidth powering online research databases, DELNET, and statistical software.",
+        statValue: "",
+        statLabel: "",
+        photoUrl: "",
+        active: true
+      }
+    ];
+  });
+
+  // 21. Campus Updates: Conference, Student Activities, Media Presence (Items 16, 17, 18)
+  const [campusUpdates, setCampusUpdates] = useState(() => {
+    const saved = localStorage.getItem('iifccms_campus_updates');
+    return saved ? JSON.parse(saved) : [
+      {
+        id: 1,
+        updateType: "CONFERENCE",
+        title: "International Research Conference on Financial Sector Reforms & Sustainable Growth",
+        category: "ACADEMIC SUMMITS",
+        subtitle: "250+ delegates from 18 countries including RBI, World Bank, IIMs, and IITs",
+        description: "Presentation of 86 peer-reviewed technical research papers in financial engineering and green finance, plus special issue publication in Finance India.",
+        eventDate: "2026-03-15",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 2,
+        updateType: "STUDENT_ACTIVITY",
+        title: "Annual Cultural Fest & Talent Showcase",
+        category: "CULTURAL CELEBRATION",
+        subtitle: "Student Council Cultural Program",
+        description: "Vibrant musical performances, dramatic enactments, and inter-collegiate dance competitions organized by the Student Council.",
+        eventDate: "2026-02-20",
+        photoUrl: "",
+        active: true
+      },
+      {
+        id: 3,
+        updateType: "MEDIA_COVERAGE",
+        title: "Economic Policy Press Coverage",
+        category: "PRESS & BROADCAST",
+        subtitle: "Faculty views in premier financial dailies",
+        description: "Highlights of IIF CCMS intellectual contributions, faculty interviews on national television, and press coverage.",
+        eventDate: "2026-01-18",
+        photoUrl: "",
+        active: true
+      }
+    ];
+  });
+
+  // 22. CCS University Weblinks (Item 20)
+  const [weblinks, setWeblinks] = useState(() => {
+    const saved = localStorage.getItem('iifccms_weblinks');
+    return saved ? JSON.parse(saved) : [
+      { id: 1, title: "CCSU Official Webpage", url: "https://www.ccsuniversity.ac.in/", badge: "Main University Desk", description: "Central statutory web portal of Chaudhary Charan Singh University, Meerut.", active: true },
+      { id: 2, title: "CCSU Admission Weblink", url: "https://ccsuadmission.in/", badge: "Admissions & Registration", description: "University enrollment portal for undergraduate and postgraduate registrations.", active: true },
+      { id: 3, title: "CCSU Exam Form Portal", url: "https://ccsuniversityweb.in/ExamForm/ExamFormLinks.aspx", badge: "Examinations", description: "Direct portal for semester examination form submission.", active: true },
+      { id: 4, title: "University Result Portal", url: "https://result.ccsuniversity.ac.in/", badge: "Results & Grade Cards", description: "Direct verification of official semester exam results, marks sheets, and transcripts.", active: true },
+      { id: 5, title: "UGC NEP 2020 Portal", url: "https://education-policy.ccsuniversity.ac.in/ccsuniversity.ac.in/ccsu/education-policy.html", badge: "NEP Curricula & Syllabi", description: "National Education Policy guidelines, ordinances, credit structures, and semester syllabi.", active: true }
+    ];
+  });
+
+  // 23. Institutional Fee Particulars (Item 10)
+  const [feeParticulars, setFeeParticulars] = useState(() => {
+    const saved = localStorage.getItem('iifccms_fee_particulars');
+    return saved ? JSON.parse(saved) : [
+      { id: 1, itemNo: 1, particularName: "Application Form Fee", amount: 1000, categoryLabel: "At IIF & CCSU Portal as applicable", active: true },
+      { id: 2, itemNo: 2, particularName: "Admission Fee", amount: 5000, categoryLabel: "Non-Refundable", active: true },
+      { id: 3, itemNo: 3, particularName: "Security Deposit", amount: 10000, categoryLabel: "Refundable", active: true },
+      { id: 4, itemNo: 4, particularName: "Alumni Fee", amount: 10000, categoryLabel: "One Time", active: true }
+    ];
+  });
+
   // 8. Accessibility Font Size Scaling System (A+, A, A-)
   const [fontSizeIndex, setFontSizeIndex] = useState(() => {
     const saved = localStorage.getItem('iifccms_font_level');
@@ -277,6 +426,26 @@ export function AppProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('iifccms_scholarships', JSON.stringify(scholarships));
   }, [scholarships]);
+
+  useEffect(() => {
+    localStorage.setItem('iifccms_principal_desk', JSON.stringify(principalDesk));
+  }, [principalDesk]);
+
+  useEffect(() => {
+    localStorage.setItem('iifccms_facility_items', JSON.stringify(facilityItems));
+  }, [facilityItems]);
+
+  useEffect(() => {
+    localStorage.setItem('iifccms_campus_updates', JSON.stringify(campusUpdates));
+  }, [campusUpdates]);
+
+  useEffect(() => {
+    localStorage.setItem('iifccms_weblinks', JSON.stringify(weblinks));
+  }, [weblinks]);
+
+  useEffect(() => {
+    localStorage.setItem('iifccms_fee_particulars', JSON.stringify(feeParticulars));
+  }, [feeParticulars]);
 
   // Notice Actions
   const addNotice = async (newNotice) => {
@@ -619,6 +788,76 @@ export function AppProvider({ children }) {
     showToast(`Curriculum subjects for Semester ${semesterNumber} updated!`);
   };
 
+  // Principal's Desk Actions (Item 4)
+  const updatePrincipalDesk = (fields) => {
+    setPrincipalDesk(prev => ({ ...prev, ...fields }));
+    showToast("Principal's Desk updated!");
+  };
+
+  // Facilities Actions (Items 11, 12, 13: Classrooms, Library, Computer Centre)
+  const addFacilityItem = (item) => {
+    setFacilityItems(prev => [...prev, { ...item, id: Date.now() }]);
+    showToast("Facility item added!");
+  };
+
+  const updateFacilityItem = (id, fields) => {
+    setFacilityItems(prev => prev.map(f => f.id === id ? { ...f, ...fields } : f));
+    showToast("Facility item updated!");
+  };
+
+  const deleteFacilityItem = (id) => {
+    setFacilityItems(prev => prev.filter(f => f.id !== id));
+    showToast("Facility item removed.", "info");
+  };
+
+  // Campus Updates Actions (Items 16, 17, 18: Conference, Student Activities, Media Presence)
+  const addCampusUpdate = (item) => {
+    setCampusUpdates(prev => [{ ...item, id: Date.now() }, ...prev]);
+    showToast("Campus update published!");
+  };
+
+  const updateCampusUpdate = (id, fields) => {
+    setCampusUpdates(prev => prev.map(u => u.id === id ? { ...u, ...fields } : u));
+    showToast("Campus update modified!");
+  };
+
+  const deleteCampusUpdate = (id) => {
+    setCampusUpdates(prev => prev.filter(u => u.id !== id));
+    showToast("Campus update removed.", "info");
+  };
+
+  // University Weblinks Actions (Item 20)
+  const addWeblink = (link) => {
+    setWeblinks(prev => [...prev, { ...link, id: Date.now() }]);
+    showToast("University weblink added!");
+  };
+
+  const updateWeblink = (id, fields) => {
+    setWeblinks(prev => prev.map(w => w.id === id ? { ...w, ...fields } : w));
+    showToast("University weblink updated!");
+  };
+
+  const deleteWeblink = (id) => {
+    setWeblinks(prev => prev.filter(w => w.id !== id));
+    showToast("University weblink removed.", "info");
+  };
+
+  // Fee Particulars Actions (Item 10)
+  const addFeeParticular = (fee) => {
+    setFeeParticulars(prev => [...prev, { ...fee, id: Date.now() }]);
+    showToast("Fee particular added!");
+  };
+
+  const updateFeeParticular = (id, fields) => {
+    setFeeParticulars(prev => prev.map(f => f.id === id ? { ...f, ...fields } : f));
+    showToast("Fee particular updated!");
+  };
+
+  const deleteFeeParticular = (id) => {
+    setFeeParticulars(prev => prev.filter(f => f.id !== id));
+    showToast("Fee particular removed.", "info");
+  };
+
   // Reset to initial demo data
   const resetToFactoryDefaults = () => {
     setSettings(INITIAL_SETTINGS);
@@ -662,6 +901,24 @@ export function AppProvider({ children }) {
       socialInitiatives,
       downloadAssets,
       scholarships,
+      principalDesk,
+      facilityItems,
+      campusUpdates,
+      weblinks,
+      feeParticulars,
+      updatePrincipalDesk,
+      addFacilityItem,
+      updateFacilityItem,
+      deleteFacilityItem,
+      addCampusUpdate,
+      updateCampusUpdate,
+      deleteCampusUpdate,
+      addWeblink,
+      updateWeblink,
+      deleteWeblink,
+      addFeeParticular,
+      updateFeeParticular,
+      deleteFeeParticular,
       addHeroSlide,
       updateHeroSlide,
       deleteHeroSlide,

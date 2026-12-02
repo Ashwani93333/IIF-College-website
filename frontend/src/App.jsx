@@ -30,6 +30,9 @@ import AdminScholarshipsPage from './pages/admin/AdminScholarshipsPage';
 import AdminTestimonialsPage from './pages/admin/AdminTestimonialsPage';
 import AdminGovernancePage from './pages/admin/AdminGovernancePage';
 import AdminCompliancePage from './pages/admin/AdminCompliancePage';
+import AdminFacilitiesPage from './pages/admin/AdminFacilitiesPage';
+import AdminCampusUpdatesPage from './pages/admin/AdminCampusUpdatesPage';
+import AdminWeblinksPage from './pages/admin/AdminWeblinksPage';
 
 export default function App() {
   return (
@@ -74,6 +77,9 @@ export default function App() {
               <Route path="testimonials" element={<AdminTestimonialsPage />} />
               <Route path="governance" element={<AdminGovernancePage />} />
               <Route path="compliance" element={<AdminCompliancePage />} />
+              <Route path="facilities" element={<AdminFacilitiesPage />} />
+              <Route path="campus-updates" element={<AdminCampusUpdatesPage />} />
+              <Route path="weblinks" element={<AdminWeblinksPage />} />
               <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
 

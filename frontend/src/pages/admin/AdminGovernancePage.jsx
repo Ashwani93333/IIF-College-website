@@ -9,10 +9,18 @@ export default function AdminGovernancePage() {
   const { 
     governors, addGovernor, updateGovernor, deleteGovernor,
     managingCommittee, addCommitteeMember, updateCommitteeMember, deleteCommitteeMember,
-    advisoryCouncil, addAdvisoryMember, updateAdvisoryMember, deleteAdvisoryMember
+    advisoryCouncil, addAdvisoryMember, updateAdvisoryMember, deleteAdvisoryMember,
+    principalDesk, updatePrincipalDesk
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState('governors'); // 'governors' | 'committee' | 'advisory'
+  const [activeTab, setActiveTab] = useState('governors'); // 'governors' | 'committee' | 'advisory' | 'principal'
+  const [principalForm, setPrincipalForm] = useState(principalDesk || {
+    badgeText: "PRINCIPAL & PROFESSOR",
+    headline: "Principal's Desk",
+    photoUrl: "",
+    quote: "",
+    bodyContent: ""
+  });
 
   // Modal States
   const [modalOpen, setModalOpen] = useState(false);
@@ -91,9 +99,11 @@ export default function AdminGovernancePage() {
           </p>
         </div>
 
-        <button onClick={handleOpenAdd} className="btn-primary-gold" style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}>
-          <Plus size={16} /> Add Member to {activeTab === 'governors' ? 'Board' : activeTab === 'committee' ? 'Committee' : 'Council'}
-        </button>
+        {activeTab !== 'principal' && (
+          <button onClick={handleOpenAdd} className="btn-primary-gold" style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}>
+            <Plus size={16} /> Add Member to {activeTab === 'governors' ? 'Board' : activeTab === 'committee' ? 'Committee' : 'Council'}
+          </button>
+        )}
       </div>
 
       {/* Navigation Tabs */}
@@ -111,7 +121,7 @@ export default function AdminGovernancePage() {
             cursor: 'pointer'
           }}
         >
-          7. Board of Governors ({governors?.length || 0})
+          1. Board of Governors ({governors?.length || 0})
         </button>
 
         <button
@@ -127,7 +137,7 @@ export default function AdminGovernancePage() {
             cursor: 'pointer'
           }}
         >
-          8. Managing Committee ({managingCommittee?.length || 0})
+          2. Managing Committee ({managingCommittee?.length || 0})
         </button>
 
         <button
@@ -143,11 +153,112 @@ export default function AdminGovernancePage() {
             cursor: 'pointer'
           }}
         >
-          9. Advisory Council ({advisoryCouncil?.length || 0})
+          3. Advisory Council ({advisoryCouncil?.length || 0})
+        </button>
+
+        <button
+          onClick={() => setActiveTab('principal')}
+          style={{
+            padding: '0.75rem 1.25rem',
+            fontWeight: 800,
+            fontSize: '0.9rem',
+            border: 'none',
+            borderBottom: activeTab === 'principal' ? '3px solid #dfb235' : '3px solid transparent',
+            color: activeTab === 'principal' ? '#062a36' : '#64748b',
+            background: 'none',
+            cursor: 'pointer'
+          }}
+        >
+          4. Principal&apos;s Desk
         </button>
       </div>
 
-      {/* Members Grid */}
+      {/* Principal's Desk Form */}
+      {activeTab === 'principal' ? (
+        <div className="data-card" style={{ padding: '1.75rem', maxWidth: '820px' }}>
+          <h3 style={{ fontSize: '1.25rem', color: 'var(--primary-navy)', marginBottom: '1rem' }}>
+            Principal&apos;s Desk Content &amp; Photograph
+          </h3>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              updatePrincipalDesk(principalForm);
+            }}
+          >
+            <div className="form-grid-2">
+              <div className="form-group">
+                <label>Badge Label</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={principalForm.badgeText}
+                  onChange={(e) => setPrincipalForm({ ...principalForm, badgeText: e.target.value })}
+                />
+              </div>
+              <div className="form-group">
+                <label>Section Headline</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={principalForm.headline}
+                  onChange={(e) => setPrincipalForm({ ...principalForm, headline: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Upload Principal&apos;s Desk Photograph</label>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                {principalForm.photoUrl && (
+                  <img
+                    src={principalForm.photoUrl}
+                    alt="Principal Preview"
+                    style={{ width: '90px', height: '90px', borderRadius: '8px', objectFit: 'cover', border: '1.5px solid #cbd5e1' }}
+                  />
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="form-control"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = (ev) => setPrincipalForm((prev) => ({ ...prev, photoUrl: ev.target.result }));
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Welcome Quote (Yellow Highlight Card)</label>
+              <textarea
+                rows={3}
+                className="form-control"
+                value={principalForm.quote}
+                onChange={(e) => setPrincipalForm({ ...principalForm, quote: e.target.value })}
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Institutional Message Body</label>
+              <textarea
+                rows={6}
+                className="form-control"
+                value={principalForm.bodyContent}
+                onChange={(e) => setPrincipalForm({ ...principalForm, bodyContent: e.target.value })}
+              />
+            </div>
+
+            <button type="submit" className="btn-primary-gold" style={{ fontSize: '0.9rem', padding: '0.65rem 1.35rem' }}>
+              <CheckCircle2 size={16} /> Save Principal&apos;s Desk
+            </button>
+          </form>
+        </div>
+      ) : (
+      /* Members Grid */
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
         {currentList.map(item => (
           <div key={item.id} className="data-card" style={{ padding: '1.35rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
@@ -212,6 +323,7 @@ export default function AdminGovernancePage() {
           </div>
         ))}
       </div>
+      )}
 
       {/* Modal */}
       {modalOpen && (

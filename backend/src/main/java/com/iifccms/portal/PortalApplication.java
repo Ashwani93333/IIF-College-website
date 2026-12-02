@@ -1,9 +1,9 @@
 package com.iifccms.portal;
 
-import com.iifccms.portal.entity.Role;
-import com.iifccms.portal.entity.User;
-import com.iifccms.portal.repository.RoleRepository;
-import com.iifccms.portal.repository.UserRepository;
+import com.iifccms.portal.entity.auth.Role;
+import com.iifccms.portal.entity.auth.User;
+import com.iifccms.portal.repository.auth.RoleRepository;
+import com.iifccms.portal.repository.auth.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

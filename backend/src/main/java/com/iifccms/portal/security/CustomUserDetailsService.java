@@ -1,7 +1,7 @@
 package com.iifccms.portal.security;
 
-import com.iifccms.portal.entity.User;
-import com.iifccms.portal.repository.UserRepository;
+import com.iifccms.portal.entity.auth.User;
+import com.iifccms.portal.repository.auth.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
