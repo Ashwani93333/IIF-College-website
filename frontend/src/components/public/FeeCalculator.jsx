@@ -104,7 +104,7 @@ export default function FeeCalculator({ onSelectScholarship }) {
       {/* Left: Interactive Controls */}
       <div className="calc-inputs-pane" style={{ padding: '2.25rem', background: '#ffffff' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
-          <Sparkles size={24} style={{ color: '#c59b27' }} />
+          <Sparkles size={24} style={{ color: '#f5c349' }} />
           <h3 style={{ fontSize: '1.45rem', margin: 0, color: '#000000', fontWeight: 900 }}>
             Estimate Your Concession
           </h3>
@@ -130,7 +130,7 @@ export default function FeeCalculator({ onSelectScholarship }) {
         </div>
 
         {/* Selected Course Quick Meta Card */}
-        <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderLeft: `5px solid #062a36`, borderRadius: '6px', padding: '1rem 1.25rem', marginBottom: '1.75rem' }}>
+        <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderLeft: `5px solid #592106`, borderRadius: '6px', padding: '1rem 1.25rem', marginBottom: '1.75rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
             <span style={{ background: selectedProg.deptBg, color: selectedProg.deptColor, fontSize: '0.78rem', fontWeight: 800, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
               {selectedProg.dept}
@@ -163,7 +163,7 @@ export default function FeeCalculator({ onSelectScholarship }) {
             <label style={{ fontSize: '1.08rem', fontWeight: 800, color: '#000000', margin: 0 }}>
               Your 10+2 Aggregate Percentage:
             </label>
-            <span style={{ background: '#062a36', color: '#ffffff', fontSize: '1.15rem', fontWeight: 900, padding: '0.3rem 0.85rem', borderRadius: '6px' }}>
+            <span style={{ background: '#592106', color: '#ffffff', fontSize: '1.15rem', fontWeight: 900, padding: '0.3rem 0.85rem', borderRadius: '6px' }}>
               {percentage}%
             </span>
           </div>
@@ -176,7 +176,7 @@ export default function FeeCalculator({ onSelectScholarship }) {
             value={percentage} 
             onChange={e => setPercentage(Number(e.target.value))}
             className="percentage-range-slider"
-            style={{ width: '100%', height: '8px', cursor: 'pointer', accentColor: '#c59b27' }}
+            style={{ width: '100%', height: '8px', cursor: 'pointer', accentColor: '#f5c349' }}
           />
           <div className="slider-val-display" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', color: '#000000', fontWeight: 800, marginTop: '0.45rem' }}>
             <span>50% (Eligibility)</span>
@@ -199,7 +199,7 @@ export default function FeeCalculator({ onSelectScholarship }) {
       </div>
 
       {/* Right: Transparent Fee Breakdown */}
-      <div className="calc-results-pane" style={{ padding: '2.25rem', background: 'linear-gradient(135deg, #062a36 0%, #031820 100%)', color: '#ffffff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <div className="calc-results-pane" style={{ padding: '2.25rem', background: 'linear-gradient(135deg, #592106 0%, #031820 100%)', color: '#ffffff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontSize: '0.88rem', textTransform: 'uppercase', letterSpacing: '1.2px', color: '#fbbf24', fontWeight: 900, marginBottom: '0.5rem' }}>
             Net Payable Calculation

@@ -85,7 +85,21 @@ export const INITIAL_COURSES = [
     syllabusUrl: "#",
     tagline: "Premier Management Education with Corporate Internship Tracks",
     description: "The BBA program at IIFCCMS is meticulously designed under CCSU Meerut guidelines and aligned with NEP 2020. Students develop managerial acumen, financial modeling skills, entrepreneurial leadership, and practical case-study problem solving on our 6.47-acre campus.",
-    careerScope: ["Corporate Management Trainee", "Financial Analyst", "Business Development Executive", "Digital Marketing Specialist", "Higher Studies (MBA / PGDM)"],
+    careerScope: [
+      {
+        title: "For Further Studies",
+        items: ["MBA / PGDM from Premier IIMs & Top B-Schools", "Civil Services (IAS / PCS / IES)", "CA / CS / CMA / CFA"]
+      },
+      {
+        title: "Employment in Industry or Government",
+        items: [
+          "Management Trainee & Business Operations",
+          "Marketing, HR & Digital Marketing Executive",
+          "Banking, Financial Services & Consulting",
+          "Entrepreneurship & Family Business Leadership"
+        ]
+      }
+    ],
     semesters: [
       {
         sem: 1,
@@ -128,6 +142,7 @@ export const INITIAL_COURSES = [
     dept: "COMMERCE",
     tourFee: 30000,
     tourNote: "BCom++ (With Domestic Tour): 1st Year & 3rd Year Additional Fee will be ₹ 30,000/-",
+    eligibility: "50% for General (45% for SC/ST/OBC) in 12th Class. Final Year Students can Apply.",
     annualFee: 50000,
     perSemesterFee: 25000,
     examFee: 4000,
@@ -135,7 +150,21 @@ export const INITIAL_COURSES = [
     syllabusUrl: "#",
     tagline: "Rigorous Accounting, Taxation & Corporate Finance Foundation",
     description: "The B.Com curriculum blends core accounting principles, GST and taxation laws, corporate reporting, and modern banking methodologies. Designed for students aspiring for CA, CS, Banking, and Corporate Financial Secretariat careers.",
-    careerScope: ["Accountant & Tax Consultant", "Banking Associate", "Financial Audit Assistant", "Stock Market / Investment Analyst", "CA/CS Professional Foundation"],
+    careerScope: [
+      {
+        title: "For Further Studies",
+        items: ["M.Com / MBA (Finance) from Top Institutes", "Chartered Accountancy (CA) / CS / CMA", "CFA / Banking & Civil Services Exams"]
+      },
+      {
+        title: "Employment in Industry or Government",
+        items: [
+          "Accountant, Auditor & GST / Tax Consultant",
+          "Banking Associate & Financial Analyst",
+          "Corporate Secretariat & Compliance Roles",
+          "Stock Market, Wealth & Investment Advisory"
+        ]
+      }
+    ],
     semesters: [
       {
         sem: 1,
@@ -166,6 +195,7 @@ export const INITIAL_COURSES = [
     dept: "HUMANITIES",
     tourFee: 0,
     tourNote: "Examination & Viva Fee Charged by CCSU Directly. Eligible for up to 25% Concession.",
+    eligibility: "45% for General (40% for SC/ST/OBC) in 12th Class. Final Year Students can Apply.",
     seatIntake: 120,
     annualFee: 35000,
     perSemesterFee: 17500,
@@ -174,7 +204,21 @@ export const INITIAL_COURSES = [
     syllabusUrl: "#",
     tagline: "Broad-Based Humanities, Civil Services & Social Science Foundation",
     description: "B.A. at IIFCCMS provides versatile choices in Economics, Political Science, English Literature, and History under CCSU guidelines, fostering critical analysis, civil services preparation, and intellectual breadth.",
-    careerScope: ["Civil Services & Public Administration", "Content Writing & Journalism", "Public Relations Officer", "Social Work & Policy Research", "Higher Academics (M.A. / B.Ed)"],
+    careerScope: [
+      {
+        title: "For Further Studies",
+        items: ["M.A. from Central Universities & Top Institutes", "Law (LL.B.) & Public Policy Programs", "B.Ed., Journalism & Civil Services (UPSC / PCS)"]
+      },
+      {
+        title: "Employment in Industry or Government",
+        items: [
+          "Civil Services & Public Administration",
+          "Content Writing, Editing & Journalism",
+          "Public Relations & Corporate Communications",
+          "Social Work, NGOs & Policy Research"
+        ]
+      }
+    ],
     semesters: [
       {
         sem: 1,

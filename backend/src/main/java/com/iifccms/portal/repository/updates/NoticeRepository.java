@@ -12,8 +12,18 @@ import java.util.Optional;
 @Repository
 public interface NoticeRepository extends JpaRepository<Notice, Long> {
     Optional<Notice> findBySlug(String slug);
+
     List<Notice> findByActiveTrueOrderByPinnedDescPublishDateDesc();
+
     List<Notice> findByActiveTrueAndPinnedTrueOrderByPublishDateDesc();
+
+    List<Notice> findByActiveTrueAndCategoryNameOrderByPinnedDescPublishDateDesc(String categoryName);
+
+    List<Notice> findByCategoryNameOrderByPinnedDescPublishDateDesc(String categoryName);
+
+    List<Notice> findAllByOrderByPinnedDescPublishDateDesc();
+
     Page<Notice> findByActiveTrueAndCategoryName(String categoryName, Pageable pageable);
+
     Page<Notice> findByActiveTrue(Pageable pageable);
 }

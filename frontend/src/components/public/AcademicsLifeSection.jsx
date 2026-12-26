@@ -62,7 +62,7 @@ export default function AcademicsLifeSection() {
                   transition: 'all 0.2s'
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = '#0d5c75';
+                  e.currentTarget.style.borderColor = '#472510';
                   e.currentTarget.style.background = '#f0f9ff';
                   e.currentTarget.style.boxShadow = '0 6px 16px rgba(13, 92, 117, 0.08)';
                 }}
@@ -74,7 +74,7 @@ export default function AcademicsLifeSection() {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                    <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', background: '#0d5c75', color: '#fde047', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', background: '#472510', color: '#fde047', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Icon size={22} />
                     </div>
                     <span style={{ fontSize: '0.7rem', fontWeight: '800', background: '#e0f2fe', color: '#0369a1', padding: '0.2rem 0.55rem', borderRadius: 'var(--radius-sm)' }}>
@@ -82,7 +82,7 @@ export default function AcademicsLifeSection() {
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.15rem', color: '#062a36', fontWeight: '800', marginBottom: '0.6rem' }}>
+                  <h3 style={{ fontSize: '1.15rem', color: '#592106', fontWeight: '800', marginBottom: '0.6rem' }}>
                     {item.title}
                   </h3>
 
@@ -92,7 +92,7 @@ export default function AcademicsLifeSection() {
                 </div>
 
                 <div style={{ borderTop: '1px dashed #cbd5e1', paddingTop: '0.85rem', marginTop: '1.25rem' }}>
-                  <a href="#admissions" style={{ fontSize: '0.82rem', fontWeight: '700', color: '#0d5c75', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <a href="#admissions" style={{ fontSize: '0.82rem', fontWeight: '700', color: '#472510', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                     Explore Details <ArrowRight size={13} />
                   </a>
                 </div>
@@ -104,7 +104,7 @@ export default function AcademicsLifeSection() {
         {/* 3D Campus Walkthrough Banner (Matching Screenshot's Virtual Tour CTA) */}
         <div 
           style={{
-            background: 'linear-gradient(135deg, #062a36 0%, #0d5c75 60%, #156d8a 100%)',
+            background: 'linear-gradient(135deg, #592106 0%, #472510 60%, #742600 100%)',
             color: '#ffffff',
             borderRadius: 'var(--radius-lg)',
             padding: '3rem 2.5rem',

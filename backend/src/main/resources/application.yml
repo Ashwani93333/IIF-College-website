@@ -8,8 +8,8 @@ spring:
     name: iifccms-college-portal-backend
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/iifccms_db}
-    username: ${SPRING_DATASOURCE_USERNAME:iif_admin}
-    password: ${SPRING_DATASOURCE_PASSWORD:postgres_secure_password}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:Ashwani93333}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 15
@@ -17,6 +17,25 @@ spring:
       idle-timeout: 30000
       max-lifetime: 2000000
       connection-timeout: 30000
+  # SMTP service used for admission acknowledgement and administration alerts.
+  # Configure MAIL_USERNAME / MAIL_PASSWORD (Gmail App Password recommended).
+  # Note: Gmail app passwords are 16 chars; spaces are ignored by Gmail but we trim them in code too.
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:ashwanikumar93333@gmail.com}
+    password: ${MAIL_PASSWORD:yovrbjhfqcklilne}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+    default-encoding: UTF-8
   jpa:
     hibernate:
       ddl-auto: update
@@ -33,10 +52,25 @@ spring:
       max-request-size: 10MB
 
 jwt:
-  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
-  access-token-expiration-ms: 86400000 # 24 Hours
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F4njfskjfns13F4428472B4B6250645367566B5970}
+  access-token-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:28800000} # 8 Hours
   refresh-token-expiration-ms: 604800000 # 7 Days
 
 app:
+  admin:
+    # Initial administrator identity. Used only to create / migrate the admin
+    # account at startup; override in production with the environment variables.
+    username: ${ADMIN_LOGIN_USERNAME:admin}
+    email: ${ADMIN_LOGIN_EMAIL:adminiifccms2016@gmail.com}
+    initial-password: ${ADMIN_INITIAL_PASSWORD:admin@123}
   cors:
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173}
+  mail:
+    # Set MAIL_ENABLED=false to pause outgoing admission notifications.
+    enabled: ${MAIL_ENABLED:true}
+    # Sender identity shown in the candidate / administration inbox.
+    # Defaults to the authenticated SMTP username when left blank.
+    from: ${MAIL_FROM:}
+    from-name: ${MAIL_FROM_NAME:IIF College Admissions}
+    # Receives the internal new-application alert with the filled form PDF.
+    admin-address: ${ADMIN_EMAIL:ashwanikumar93333@gmail.com}

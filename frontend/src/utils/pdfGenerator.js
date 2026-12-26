@@ -22,7 +22,7 @@ export async function downloadPdf(element, filename = 'IIF_Application_Form.pdf'
   }
 
   const opt = {
-    margin: [8, 8, 8, 8], // mm margins
+    margin: [6, 8, 6, 8], // mm margins (285mm printable height per A4 page)
     filename,
     image: { type: 'jpeg', quality: 0.98 },
     html2canvas: {
@@ -39,7 +39,7 @@ export async function downloadPdf(element, filename = 'IIF_Application_Form.pdf'
       orientation: 'portrait'
     },
     pagebreak: {
-      mode: ['css', 'legacy'],
+      mode: ['css'],
       before: '.print-page-break'
     }
   };
@@ -62,7 +62,7 @@ export async function generatePdfBlob(element, filename = 'IIF_Application_Form.
   }
 
   const opt = {
-    margin: [8, 8, 8, 8],
+    margin: [6, 8, 6, 8],
     filename,
     image: { type: 'jpeg', quality: 0.98 },
     html2canvas: {
@@ -79,7 +79,7 @@ export async function generatePdfBlob(element, filename = 'IIF_Application_Form.
       orientation: 'portrait'
     },
     pagebreak: {
-      mode: ['css', 'legacy'],
+      mode: ['css'],
       before: '.print-page-break'
     }
   };

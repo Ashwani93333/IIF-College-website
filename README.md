@@ -61,10 +61,25 @@ The administrative panel features secure role-based access:
 | **Academic Administrator** | `ROLE_ACADEMIC_ADMIN` | Direct control over courses, syllabus structures, exam circulars, official notices, and faculty directories. |
 | **Admission Officer** | `ROLE_ADMISSION_OFFICER` | Reviewing incoming student applications, verifying 12th marks, updating admission statuses, logging counselor remarks, and exporting leads. |
 
-### Default Administrative Accounts (Demo / Initial Setup)
-- **Super Administrator:** `admin@iifccms.edu.in` | `Admin@2026!Secure`
-- **Academic Cell:** `academics@iifccms.edu.in` | `Academic@2026!`
-- **Admissions Desk:** `admissions@iifccms.edu.in` | `Admission@2026!`
+### Administrative Accounts (Initial Setup)
+The initial `admin` account is created or repaired the first time the backend
+starts. It is fully configurable and can be overridden per environment:
+
+- `ADMIN_LOGIN_USERNAME` — account username (default `admin`).
+- `ADMIN_LOGIN_EMAIL` — sign-in email (default `admin@gmail.com`).
+- `ADMIN_INITIAL_PASSWORD` — administrator password (development default `Admin@123`).
+
+> ⚠️ **Development default credentials:** `admin@gmail.com` / `Admin@123`.
+> Change `ADMIN_INITIAL_PASSWORD` (and `ADMIN_LOGIN_EMAIL`) before deploying to
+> any public environment. The old published password `Admin@IIFCCMS2026!` is
+> rejected and automatically rotated if ever detected.
+
+- After a successful sign-in the portal issues a short-lived JWT; every
+  `/admin/**` endpoint requires a valid token with an administrative role.
+- Repeated failed logins temporarily lock the account (5 attempts → 15 minutes).
+
+Additional staff accounts (Academic Administrator, Admission Officer) are created
+by a Super Administrator inside the panel — never seeded in source control.
 
 ---
 
@@ -108,6 +123,27 @@ cd backend
 # SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/iifccms_db
 # SPRING_DATASOURCE_USERNAME=postgres
 # SPRING_DATASOURCE_PASSWORD=your_password
+
+# Security secrets (strongly recommended for any non-local deployment):
+# ADMIN_INITIAL_PASSWORD=choose-a-strong-admin-password  # initial/rotated admin password
+# JWT_SECRET=base64-32-bytes-or-longer-random-string     # token signing key
+# JWT_ACCESS_EXPIRATION_MS=28800000                      # 8 hours (default)
+# If JWT_SECRET is missing (or left at the public default) the server generates
+# an ephemeral signing key at startup, so existing sessions end on restart.
+
+# Configure SMTP for application acknowledgement + administration alert emails:
+# MAIL_HOST=smtp.gmail.com            # SMTP server (default: smtp.gmail.com)
+# MAIL_PORT=587                       # SMTP port (default: 587, STARTTLS)
+# MAIL_USERNAME=your_smtp_username    # Sender / SMTP login (required to enable mail)
+# MAIL_PASSWORD=your_app_password     # SMTP password or Gmail App Password
+# MAIL_FROM=admissions@iifccms.edu.in # Optional explicit From address
+# MAIL_FROM_NAME=IIF College Admissions
+# ADMIN_EMAIL=admission@iifccms.edu.in # Receives the internal new-application alert
+# MAIL_ENABLED=true                   # Set false to pause outgoing notifications
+
+# On each successful public application submission the backend sends:
+#   - a confirmation email to the candidate (with the filled application form PDF attached)
+#   - a notification email to the admissions inbox (with the same filled PDF attached)
 
 # Build and run with Maven / Java 21
 mvn clean install

@@ -5,6 +5,7 @@ import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
 import CampusTourSection from '../components/public/CampusTourSection';
 import GallerySection from '../components/public/GallerySection';
+import { useApp } from '../context/AppContext';
 import { 
   Tv, Monitor, BookOpen, Cpu, Building2, 
   Image, CheckCircle2, ChevronRight, Award, Globe, Building 
@@ -18,8 +19,13 @@ import {
 } from '../assets/assetImages';
 
 export default function FacilitiesPage() {
+  const { facilityItems } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || 'campus-tour';
+
+  const classroomItems = (facilityItems || []).filter(f => f.sectionType === 'CLASSROOM');
+  const libraryItems = (facilityItems || []).filter(f => f.sectionType === 'LIBRARY');
+  const computerItems = (facilityItems || []).filter(f => f.sectionType === 'COMPUTER_CENTRE');
 
   const setTab = (tabKey) => {
     setSearchParams({ tab: tabKey });
@@ -101,29 +107,25 @@ export default function FacilitiesPage() {
                 </p>
 
                 <div className="facility-highlight-grid">
-                  <div className="fac-card">
-                    <img 
-                      src={infraClassroom} 
-                      alt="Smart Air-Conditioned Classrooms" 
-                      className="fac-img"
-                    />
-                    <div className="fac-body">
-                      <h4>Digital Smart Lecterns &amp; AV Recording</h4>
-                      <p>Equipped with interactive pen displays, sound reinforcement systems, and lecture capture for hybrid learning.</p>
+                  {classroomItems.length === 0 ? (
+                    <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No classroom highlights have been added yet.
                     </div>
-                  </div>
-
-                  <div className="fac-card">
-                    <img 
-                      src={imgPgLectureHall} 
-                      alt="Tiered Seminar Room" 
-                      className="fac-img"
-                    />
-                    <div className="fac-body">
-                      <h4>Amphitheater Seating for Case Discussions</h4>
-                      <p>Tiered horseshoe layouts promoting active peer debates, financial model walk-throughs, and group presentations.</p>
+                  ) : classroomItems.map((item, idx) => (
+                    <div key={item.id || idx} className="fac-card">
+                      {item.photoUrl && (
+                        <img
+                          src={item.photoUrl}
+                          alt={item.title}
+                          className="fac-img"
+                        />
+                      )}
+                      <div className="fac-body">
+                        <h4>{item.title}</h4>
+                        <p>{item.description}</p>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -151,36 +153,29 @@ export default function FacilitiesPage() {
                   </div>
 
                   <div className="library-stats-pills" style={{ marginTop: '2rem' }}>
-                    <div className="lib-pill">
-                      <span className="num">55,000+</span>
-                      <span className="lbl">Books in Finance &amp; Accounting</span>
-                    </div>
-                    <div className="lib-pill">
-                      <span className="num">1,000+</span>
-                      <span className="lbl">Journals Subscribed (250+ Abroad)</span>
-                    </div>
-                    <div className="lib-pill">
-                      <span className="num">354</span>
-                      <span className="lbl">IIF CCMS Library Books for B.Com &amp; BBA</span>
-                    </div>
+                    {libraryItems.filter(i => i.statValue).map((item, idx) => (
+                      <div key={item.id || idx} className="lib-pill">
+                        <span className="num">{item.statValue}</span>
+                        <span className="lbl">{item.statLabel || item.title}</span>
+                      </div>
+                    ))}
                   </div>
 
-                  <p style={{ marginTop: '1.5rem' }}>
-                    <strong>IIF CCMS Library</strong> has <strong>354 books</strong> dedicated to the core subjects of the B.Com. and BBA degree programs.
-                  </p>
+                  {libraryItems.length === 0 && (
+                    <div style={{ marginTop: '1.5rem', padding: '1.5rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No library highlights or photos have been added yet.
+                    </div>
+                  )}
 
-                  {/* Authentic Library Photo Gallery */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
-                    <div style={{ borderRadius: '10px', overflow: 'hidden', height: '170px', border: '1px solid #cbd5e1' }}>
-                      <img src={library1} alt="IIF Library Stacks" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  {libraryItems.some(i => i.photoUrl) && (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
+                      {libraryItems.filter(i => i.photoUrl).map((item, idx) => (
+                        <div key={item.id || idx} style={{ borderRadius: '10px', overflow: 'hidden', height: '170px', border: '1px solid #cbd5e1' }}>
+                          <img src={item.photoUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        </div>
+                      ))}
                     </div>
-                    <div style={{ borderRadius: '10px', overflow: 'hidden', height: '170px', border: '1px solid #cbd5e1' }}>
-                      <img src={library2} alt="IIF Library Reading Area" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    </div>
-                    <div style={{ borderRadius: '10px', overflow: 'hidden', height: '170px', border: '1px solid #cbd5e1' }}>
-                      <img src={library3} alt="IIF Library Resource Section" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    </div>
-                  </div>
+                  )}
                 </div>
               </div>
             )}
@@ -201,29 +196,25 @@ export default function FacilitiesPage() {
                   </p>
 
                   <div className="facility-highlight-grid" style={{ marginTop: '2rem' }}>
-                    <div className="fac-card">
-                      <img 
-                        src={infraComputerCentre} 
-                        alt="Computer Lab Workstations" 
-                        className="fac-img"
-                      />
-                      <div className="fac-body">
-                        <h4>IBM Servers &amp; Pentium Workstations</h4>
-                        <p>Dedicated computing lab with 20 nodes, student laptops, and high-spec peripherals for accounting simulations.</p>
+                    {computerItems.length === 0 ? (
+                      <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                        No computer centre highlights have been added yet.
                       </div>
-                    </div>
-
-                    <div className="fac-card">
-                      <img 
-                        src={imgCh1} 
-                        alt="24 Hours Leased Line" 
-                        className="fac-img"
-                      />
-                      <div className="fac-body">
-                        <h4>24-Hour Leased Line Connectivity</h4>
-                        <p>Uninterrupted internet bandwidth powering online research databases, DELNET, and statistical software.</p>
+                    ) : computerItems.map((item, idx) => (
+                      <div key={item.id || idx} className="fac-card">
+                        {item.photoUrl && (
+                          <img
+                            src={item.photoUrl}
+                            alt={item.title}
+                            className="fac-img"
+                          />
+                        )}
+                        <div className="fac-body">
+                          <h4>{item.title}</h4>
+                          <p>{item.description}</p>
+                        </div>
                       </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>

@@ -48,6 +48,9 @@ public class FacultyService {
         existing.setFullName(updated.getFullName());
         existing.setDesignation(updated.getDesignation());
         existing.setQualifications(updated.getQualifications());
+        existing.setSpecialization(updated.getSpecialization());
+        existing.setExperience(updated.getExperience());
+        existing.setPhone(updated.getPhone());
         existing.setEmail(updated.getEmail());
         existing.setBio(updated.getBio());
         existing.setPhotoUrl(updated.getPhotoUrl());

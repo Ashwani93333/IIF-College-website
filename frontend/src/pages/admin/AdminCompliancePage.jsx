@@ -9,7 +9,7 @@ export default function AdminCompliancePage() {
   const { 
     approvals, addApproval, updateApproval, deleteApproval,
     publicDisclosures, addPublicDisclosure, updatePublicDisclosure, deletePublicDisclosure,
-    socialInitiatives, addSocialInitiative, updateSocialInitiative, deleteSocialInitiative
+    socialInitiatives, addSocialInitiative, updateSocialInitiative, deleteSocialInitiative, uploadFile
   } = useApp();
 
   const [activeTab, setActiveTab] = useState('approvals'); // 'approvals' | 'disclosures' | 'social'
@@ -100,8 +100,8 @@ export default function AdminCompliancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'approvals' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'approvals' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'approvals' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'approvals' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -116,8 +116,8 @@ export default function AdminCompliancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'disclosures' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'disclosures' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'disclosures' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'disclosures' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -132,8 +132,8 @@ export default function AdminCompliancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'social' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'social' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'social' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'social' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -148,7 +148,7 @@ export default function AdminCompliancePage() {
             <div key={si.id} className="data-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 {si.photoUrl && (
-                  <div style={{ height: '170px', overflow: 'hidden', background: '#062a36' }}>
+                  <div style={{ height: '170px', overflow: 'hidden', background: '#592106' }}>
                     <img src={si.photoUrl} alt={si.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                 )}
@@ -195,7 +195,7 @@ export default function AdminCompliancePage() {
               {currentList.map(item => (
                 <tr key={item.id}>
                   <td>
-                    <span className="code-tag" style={{ background: '#f8fafc', border: '1px solid #cbd5e1', color: '#062a36', fontWeight: 800 }}>
+                    <span className="code-tag" style={{ background: '#f8fafc', border: '1px solid #cbd5e1', color: '#592106', fontWeight: 800 }}>
                       {item.refCode || "DOC-REF"}
                     </span>
                   </td>
@@ -217,7 +217,7 @@ export default function AdminCompliancePage() {
                       href={item.fileUrl || "#"}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ fontSize: '0.8rem', color: '#0d5c75', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                      style={{ fontSize: '0.8rem', color: '#472510', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                     >
                       <Download size={13} /> View File
                     </a>
@@ -298,12 +298,11 @@ export default function AdminCompliancePage() {
                         type="file" 
                         accept="image/*" 
                         className="form-control"
-                        onChange={e => {
+                        onChange={async e => {
                           const file = e.target.files?.[0];
                           if (file) {
-                            const reader = new FileReader();
-                            reader.onload = ev => setForm(prev => ({ ...prev, photoUrl: ev.target.result }));
-                            reader.readAsDataURL(file);
+                            const url = await uploadFile(file, 'social');
+                            setForm(prev => ({ ...prev, photoUrl: url }));
                           }
                         }}
                       />
@@ -383,12 +382,11 @@ export default function AdminCompliancePage() {
                     type="file" 
                     accept=".pdf,image/*" 
                     className="form-control"
-                    onChange={e => {
+                    onChange={async e => {
                       const file = e.target.files?.[0];
                       if (file) {
-                        const reader = new FileReader();
-                        reader.onload = ev => setForm(prev => ({ ...prev, fileUrl: ev.target.result }));
-                        reader.readAsDataURL(file);
+                        const url = await uploadFile(file, 'documents');
+                        setForm(prev => ({ ...prev, fileUrl: url }));
                       }
                     }}
                   />

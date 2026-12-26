@@ -105,7 +105,7 @@ export default function HeroSlider() {
                 <span
                   className="hero-slide-tag"
                   style={{
-                    background: '#062a36',
+                    background: '#592106',
                     color: '#fde047',
                     border: '1px solid rgba(253, 224, 71, 0.45)'
                   }}

@@ -8,18 +8,19 @@ import {
 } from 'lucide-react';
 
 export default function AdminDashboardPage() {
-  const { applications, notices, courses, faculty, gallery, highlights, testimonials, scholarships } = useApp();
+  const { applications, notices, courses, faculty, gallery, testimonials, scholarships, dashboardStats } = useApp();
 
-  const totalApplications = applications.length;
+  const totalApplications = dashboardStats?.totalApplications ?? applications.length;
   const underScrutinyCount = applications.filter(a => a.twelfthPercentage >= 60).length;
-  const activeNotices = notices.filter(n => n.isActive).length;
+  const activeNotices = dashboardStats?.totalNotices ?? notices.filter(n => n.isActive).length;
+  const totalCourses = dashboardStats?.activeCourses ?? courses.length;
 
   const quickNavItems = [
     { label: "Admissions CRM", count: `${totalApplications} Applications`, link: "/admin/admissions", icon: <Users size={20} />, bg: "#e0f2fe", color: "#0369a1", desc: "Item 21: Full candidate application dossiers" },
-    { label: "Degree Courses & Fees", count: `${courses.length} Programs`, link: "/admin/courses", icon: <BookOpen size={20} />, bg: "#fef3c7", color: "#d97706", desc: "Item 13: BBA, B.Com, B.A. (NEP 2020) fee structures" },
+    { label: "Degree Courses & Fees", count: `${totalCourses} Programs`, link: "/admin/courses", icon: <BookOpen size={20} />, bg: "#fef3c7", color: "#d97706", desc: "Item 13: BBA, B.Com, B.A. (NEP 2020) fee structures" },
     { label: "Fees & Scholarships", count: `${scholarships.length} Schemes`, link: "/admin/scholarships", icon: <Award size={20} />, bg: "#dcfce7", color: "#15803d", desc: "Items 17 & 18: Up to 25% fee waiver slabs" },
     { label: "Faculty Mentorship", count: `${faculty.length} Mentors`, link: "/admin/faculty", icon: <GraduationCap size={20} />, bg: "#f3e8ff", color: "#7e22ce", desc: "Items 3 & 20: Ivy pedigree & leadership profiles" },
-    { label: "Campus Highlights & Media", count: `${highlights.length + gallery.length} Media Assets`, link: "/admin/media", icon: <Image size={20} />, bg: "#fee2e2", color: "#dc2626", desc: "Items 4 & 19: Highlights matrix & photo gallery" },
+    { label: "Campus Highlights & Media", count: `${gallery.length} Media Assets`, link: "/admin/media", icon: <Image size={20} />, bg: "#fee2e2", color: "#dc2626", desc: "Items 4 & 19: Shared category-wise highlights and photo gallery" },
     { label: "Official Circulars", count: `${activeNotices} Active`, link: "/admin/notices", icon: <FileText size={20} />, bg: "#f1f5f9", color: "#475569", desc: "Item 5: Board notices & exam notifications" },
     { label: "Student Testimonials", count: `${testimonials.length} Stories`, link: "/admin/testimonials", icon: <MessageSquare size={20} />, bg: "#e0e7ff", color: "#4338ca", desc: "Item 6: Authentic quotes & placement reviews" },
     { label: "Governance Bodies", count: "3 Councils", link: "/admin/governance", icon: <Building2 size={20} />, bg: "#ccfbf1", color: "#0f766e", desc: "Items 7, 8, 9: Governors, Committee & Council" },
@@ -64,7 +65,7 @@ export default function AdminDashboardPage() {
 
         <div className="kpi-card">
           <div>
-            <div className="kpi-num" style={{ color: '#0369a1' }}>{courses.length}</div>
+            <div className="kpi-num" style={{ color: '#0369a1' }}>{totalCourses}</div>
             <div className="kpi-title">Undergraduate Degree Programs</div>
           </div>
           <div className="kpi-icon-wrapper" style={{ background: '#fef3c7', color: '#d97706' }}>
@@ -125,18 +126,18 @@ export default function AdminDashboardPage() {
                   <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: item.bg, color: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {item.icon}
                   </div>
-                  <span style={{ fontSize: '0.78rem', background: '#ffffff', border: '1px solid #cbd5e1', color: '#062a36', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: 800 }}>
+                  <span style={{ fontSize: '0.78rem', background: '#ffffff', border: '1px solid #cbd5e1', color: '#592106', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: 800 }}>
                     {item.count}
                   </span>
                 </div>
-                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#062a36', margin: '0 0 0.25rem' }}>
+                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#592106', margin: '0 0 0.25rem' }}>
                   {item.label}
                 </h4>
                 <p style={{ fontSize: '0.8rem', color: '#64748b', margin: 0, lineHeight: 1.4 }}>
                   {item.desc}
                 </p>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#0d5c75', marginTop: '0.75rem', paddingTop: '0.5rem', borderTop: '1px solid #e2e8f0' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#472510', marginTop: '0.75rem', paddingTop: '0.5rem', borderTop: '1px solid #e2e8f0' }}>
                 Open Management Console <ArrowUpRight size={14} />
               </div>
             </Link>

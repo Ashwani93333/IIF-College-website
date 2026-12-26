@@ -59,8 +59,8 @@ export default function Footer() {
                 <h4 style={{ marginTop: 0, marginBottom: '0.6rem' }}>
                   IIFCCMS Greater Noida
                 </h4>
-                <span style={{ display: 'block', fontSize: '0.88rem', color: '#dfb235', fontWeight: '700', letterSpacing: '0.5px' }}>
-                  COLLEGE CODE - 472/454 • AFFILIATED TO CCSU
+                <span style={{ display: 'block', fontSize: '0.88rem', color: '#ffcc4e', fontWeight: '700', letterSpacing: '0.5px' }}>
+                  COLLEGE CODE - 472/454 | AFFILIATED TO CCSU
                 </span>
               </div>
             </div>
@@ -70,17 +70,6 @@ export default function Footer() {
               <strong style={{ color: '#ffffff' }}>Chaudhary Charan Singh University, Meerut (NAAC A++ Accredited)</strong>.
               Carrying forward the 35+ years academic pedigree of the Indian Institute of Finance (Estd. 1987).
             </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
-              <span className="footer-badge">
-                <Award size={14} color="#fde047" />
-                <span style={{ color: '#ffffff' }}>CCSU College Code: 472/454</span>
-              </span>
-              <span className="footer-badge">
-                <ShieldCheck size={14} color="#fde047" />
-                <span style={{ color: '#ffffff' }}>NAAC A++ Affiliated</span>
-              </span>
-            </div>
 
             {/* Social Media Connect Row */}
             <div>

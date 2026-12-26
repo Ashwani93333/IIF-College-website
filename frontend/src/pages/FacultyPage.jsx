@@ -3,19 +3,12 @@ import { useSearchParams, Link } from 'react-router-dom';
 import Navbar from '../components/public/Navbar';
 import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
-import { GraduationCap, BookOpen, Award, Users, ChevronRight, CheckCircle2, Mail, Filter } from 'lucide-react';
-
-import {
-  facChairman,
-  facManjuAgarwal,
-  facRkAgarwal,
-  facDeepakBansal,
-  facPadmaMishra,
-  facUmangGupta,
-  facGouthamSandilya
-} from '../assets/assetImages';
+import { BookOpen, Award, Users, ChevronRight, CheckCircle2, Filter } from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { DEFAULT_FACULTY, toFacultyDirectoryEntry } from '../utils/facultyUtils';
 
 export default function FacultyPage() {
+  const { faculty } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || 'directory';
   const [selectedDept, setSelectedDept] = useState('ALL');
@@ -31,89 +24,37 @@ export default function FacultyPage() {
     { key: 'councils', label: 'Academic Councils', icon: <Award size={17} /> }
   ];
 
-  const facultyList = [
-    {
-      id: 'principal',
-      name: "Prof. (Dr.) Saurabh Agarwal",
-      position: "Principal & Professor of Management",
-      department: "Executive Leadership & Finance",
-      departmentTag: "Principal's Desk",
-      photo: facChairman,
-      qualifications: "Ph.D. (FMS, University of Delhi), M.Phil. (Delhi School of Economics), UGC (NET), AMT (AIMA), M.Com. (Delhi School of Economics), B.Com Honours (SRCC, University of Delhi)",
-      specialisation: "Accounting, Financial Engineering & Strategic Corporate Management",
-      profile: "Principal and Professor of Management at IIFCCMS. Alumnus of SRCC, Delhi School of Economics, and FMS Delhi University with over two decades of distinguished academic governance, research publications, and corporate leadership."
-    },
-    {
-      id: 'manju-agarwal',
-      name: "Prof. (Dr.) Manju Agarwal",
-      position: "Professor of Economics & Senior Academic Mentor",
-      department: "Department of Commerce",
-      departmentTag: "Economics & Commerce",
-      photo: facManjuAgarwal,
-      qualifications: "Ph.D. (Delhi School of Economics), MA Eco. (DSE), BA Eco. (DU), ITP (London Business School, UK)",
-      specialisation: "International Economics, Development Economics & Public Policy",
-      profile: "Distinguished economist and senior mentor with academic credentials from Delhi School of Economics and London Business School. Specializes in macroeconomic policy, international finance, and public economics."
-    },
-    {
-      id: 'rk-agarwal',
-      name: "Prof. R.K. Agarwal",
-      position: "Professor of Accounting & Corporate Taxation",
-      department: "Department of Commerce",
-      departmentTag: "Department of Commerce",
-      photo: facRkAgarwal,
-      qualifications: "M.Com. (Delhi University), CA (ICAI), Fellow Chartered Accountant (FCA), Fellow Company Secretary (FCS)",
-      specialisation: "Corporate Financial Reporting, Direct Taxes & Statutory Auditing",
-      profile: "Senior academician and Fellow Member of ICAI (FCA) & ICSI (FCS) with extensive expertise in corporate financial reporting, statutory audits, direct taxation, and corporate governance."
-    },
-    {
-      id: 'deepak-bansal',
-      name: "Prof. Deepak Bansal",
-      position: "Assistant Professor of Information Technology & Analytics",
-      department: "Department of Commerce",
-      departmentTag: "IT & Business Analytics",
-      photo: facDeepakBansal,
-      qualifications: "M.Sc. Computer Science (MDU), M.Com. (HPU), ADSM (NIIT), B.Com (Hons.) (Delhi University)",
-      specialisation: "Business Analytics, Enterprise IT Systems & Database Architecture",
-      profile: "Assistant Professor with dual expertise in commerce and computer science. Mentors students in management information systems (MIS), financial modeling, and modern business data analytics."
-    },
-    {
-      id: 'padma-mishra',
-      name: "Mr. Padma Kanta Mishra",
-      position: "Faculty in Accounting & Financial Management",
-      department: "Department of Commerce",
-      departmentTag: "Department of Commerce",
-      photo: facPadmaMishra,
-      qualifications: "I.C.W.A (Inter), M.Phil. Commerce (Kurukshetra University), M.Com. (Utkal University), B.Com. (Hons.), UGC NET (Commerce)",
-      specialisation: "Cost Accounting, Managerial Finance & Working Capital Strategy",
-      profile: "Senior faculty member in Commerce & Accounting with deep domain expertise in cost accounting, working capital strategy, managerial finance, and professional exam preparation."
-    },
-    {
-      id: 'umang-gupta',
-      name: "Dr. Umang Gupta",
-      position: "Faculty in General Management & Organizational Strategy",
-      department: "Department of Management",
-      departmentTag: "Department of Management",
-      photo: facUmangGupta,
-      qualifications: "Ph.D. (Indian Institute of Technology, Roorkee), MBA (DEI Agra), BBA (DEI Agra), UGC NET JRF/SRF (Management)",
-      specialisation: "Organizational Behavior, Strategic Management & Human Capital",
-      profile: "Ph.D. from IIT Roorkee specializing in organizational behavior, strategic management, and decision sciences with active focus on real-world case study methodologies."
-    },
-    {
-      id: 'goutham-sandilya',
-      name: "Mr. Goutham Sandilya Avadanam",
-      position: "Faculty in Finance & Corporate Strategy",
-      department: "Department of Management",
-      departmentTag: "Department of Management",
-      photo: facGouthamSandilya,
-      qualifications: "Fellow in Business Administration (Scholar, IIT Roorkee), PGDM (IMT Hyderabad), B.Com (Osmania University)",
-      specialisation: "Capital Markets, Corporate Valuation & Quantitative Finance",
-      profile: "Doctoral scholar at IIT Roorkee with research focus on capital markets, corporate valuations, and quantitative financial planning, bridging industry practice with theory."
-    }
+  // Live faculty directory from the database (Admin -> Faculty CMS). The
+  // bundled profiles remain a fallback only when the database is empty.
+  const sourceFaculty = Array.isArray(faculty) && faculty.length > 0 ? faculty : DEFAULT_FACULTY;
+  const facultyList = sourceFaculty.map(toFacultyDirectoryEntry);
+
+  const departmentFilters = Array.from(
+    new Set(facultyList.map(f => f.department).filter(Boolean))
+  );
+  const hasPrincipal = facultyList.some(
+    f => f.departmentTag === "Principal's Desk" || f.position.toLowerCase().includes('principal')
+  );
+  const filterOptions = [
+    { key: 'ALL', label: `All Faculty (${facultyList.length})` },
+    ...(hasPrincipal ? [{ key: 'Principal', label: 'Principal' }] : []),
+    ...departmentFilters.map(dept => ({
+      key: dept,
+      label: dept.replace(/^Department of\s+/i, '')
+    }))
   ];
 
   const filteredFaculty = selectedDept === 'ALL'
     ? facultyList
-    : facultyList.filter(f => f.department.toLowerCase().includes(selectedDept.toLowerCase()) || (selectedDept === 'Principal' && f.id === 'principal'));
+    : facultyList.filter(f => {
+        if (selectedDept === 'Principal') {
+          return (
+            f.departmentTag === "Principal's Desk" ||
+            f.position.toLowerCase().includes('principal')
+          );
+        }
+        return f.department === selectedDept;
+      });
 
   return (
     <div className="inner-page-root">
@@ -193,30 +134,15 @@ export default function FacultyPage() {
                     <span>Filter Department:</span>
                   </div>
                   <div className="faculty-filter-buttons">
-                    <button 
-                      className={`filter-btn ${selectedDept === 'ALL' ? 'active' : ''}`}
-                      onClick={() => setSelectedDept('ALL')}
-                    >
-                      All Faculty ({facultyList.length})
-                    </button>
-                    <button 
-                      className={`filter-btn ${selectedDept === 'Principal' ? 'active' : ''}`}
-                      onClick={() => setSelectedDept('Principal')}
-                    >
-                      Principal
-                    </button>
-                    <button 
-                      className={`filter-btn ${selectedDept === 'Commerce' ? 'active' : ''}`}
-                      onClick={() => setSelectedDept('Commerce')}
-                    >
-                      Commerce
-                    </button>
-                    <button 
-                      className={`filter-btn ${selectedDept === 'Management' ? 'active' : ''}`}
-                      onClick={() => setSelectedDept('Management')}
-                    >
-                      Management
-                    </button>
+                    {filterOptions.map(option => (
+                      <button
+                        key={option.key}
+                        className={`filter-btn ${selectedDept === option.key ? 'active' : ''}`}
+                        onClick={() => setSelectedDept(option.key)}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
 

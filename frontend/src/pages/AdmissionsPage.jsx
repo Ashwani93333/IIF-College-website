@@ -4,6 +4,7 @@ import Navbar from '../components/public/Navbar';
 import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
 import FeeCalculator from '../components/public/FeeCalculator';
+import { useApp } from '../context/AppContext';
 import { 
   FileCheck, Bell, Download, MonitorPlay, FileEdit, 
   CreditCard, HelpCircle, FileText, MessageSquareQuote, 
@@ -13,6 +14,7 @@ import { bankQr } from '../assets/assetImages';
 
 
 export default function AdmissionsPage() {
+  const { courses, feeParticulars, scholarships } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || 'registration';
 
@@ -320,98 +322,51 @@ export default function AdmissionsPage() {
                 </h3>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-                  {/* BBA Card */}
-                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #062a36', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                        <span style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>MANAGEMENT</span>
-                        <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
-                      </div>
-                      <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Business Administration (BBA)</h4>
-                      <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
-                        3 Years Full Time Regular Program • 6 Semesters<br />
-                        <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Sponsored Category</span>
-                      </p>
-                      
-                      <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
-                        <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
-                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
-                          ₹ 80,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
-                        </div>
-                        <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
-                          Payable as ₹ 40,000 per semester
-                        </div>
-                      </div>
+                  {(courses || []).length === 0 ? (
+                    <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No degree programs have been published yet.
                     </div>
+                  ) : (courses || []).map((course, idx) => {
+                    const yearlyFee = Number(course.annualFee || 0);
+                    const semFee = Number(course.perSemesterFee || Math.round(yearlyFee / 2));
+                    const borderColors = ['#592106', '#472510', '#7e22ce'];
+                    const topBorder = borderColors[idx % borderColors.length];
+                    return (
+                      <div key={course.id || course.courseCode || idx} style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: `5px solid ${topBorder}`, borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                        <div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+                            <span style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>
+                              {(course.courseCode || 'PROGRAM').toUpperCase()}
+                            </span>
+                            <span style={{ background: course.isAdmissionsOpen !== false ? '#f0fdf4' : '#fee2e2', color: course.isAdmissionsOpen !== false ? '#166534' : '#b91c1c', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>
+                              {course.isAdmissionsOpen !== false ? 'DIRECT ADMISSION' : 'CLOSED'}
+                            </span>
+                          </div>
+                          <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>{course.title}</h4>
+                          <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
+                            {course.durationYears || 3} Years Full Time Regular Program • {course.totalSemesters || 6} Semesters<br />
+                            <span style={{ color: '#592106', fontWeight: 800 }}>{course.eligibility || 'Direct Admission / Regular Category'}</span>
+                          </p>
+                          
+                          <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
+                            <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
+                            <div style={{ fontSize: '2rem', fontWeight: 900, color: '#592106', margin: '0.25rem 0' }}>
+                              ₹ {yearlyFee.toLocaleString('en-IN')}<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
+                            </div>
+                            <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
+                              Payable as ₹ {semFee.toLocaleString('en-IN')} per semester
+                            </div>
+                          </div>
+                        </div>
 
-                    <div style={{ background: '#fefce8', border: '1.5px solid #fef08a', padding: '0.95rem', borderRadius: '6px', fontSize: '0.95rem', color: '#854d0e', lineHeight: 1.55 }}>
-                      <strong>BBA++ (With Domestic Tour):</strong><br />
-                      1st Year &amp; 3rd Year Additional Fee will be <strong>₹ 50,000/-</strong>
-                    </div>
-                  </div>
-
-                  {/* B.Com Card */}
-                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #0d5c75', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                        <span style={{ background: '#fef3c7', color: '#92400e', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>COMMERCE</span>
-                        <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
+                        {course.description && (
+                          <div style={{ background: '#fefce8', border: '1.5px solid #fef08a', padding: '0.95rem', borderRadius: '6px', fontSize: '0.92rem', color: '#854d0e', lineHeight: 1.55 }}>
+                            {course.description}
+                          </div>
+                        )}
                       </div>
-                      <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Commerce (B.Com)</h4>
-                      <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
-                        3 Years Full Time Regular Program • 6 Semesters<br />
-                        <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Sponsored Category</span>
-                      </p>
-                      
-                      <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
-                        <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
-                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
-                          ₹ 50,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
-                        </div>
-                        <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
-                          Payable as ₹ 25,000 per semester
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ background: '#fefce8', border: '1.5px solid #fef08a', padding: '0.95rem', borderRadius: '6px', fontSize: '0.95rem', color: '#854d0e', lineHeight: 1.55 }}>
-                      <strong>BCom++ (With Domestic Tour):</strong><br />
-                      1st Year &amp; 3rd Year Additional Fee will be <strong>₹ 30,000/-</strong>
-                    </div>
-                  </div>
-
-                  {/* B.A. Card */}
-                  <div style={{ background: '#ffffff', border: '2px solid #cbd5e1', borderTop: '5px solid #7e22ce', borderRadius: '8px', padding: '1.75rem', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                        <span style={{ background: '#f3e8ff', color: '#7e22ce', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>HUMANITIES</span>
-                        <span style={{ background: '#f0fdf4', color: '#166534', fontSize: '0.8rem', fontWeight: 800, padding: '0.25rem 0.65rem', borderRadius: '4px' }}>DIRECT ADMISSION</span>
-                      </div>
-                      <h4 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000', margin: '0 0 0.35rem' }}>Bachelor of Arts (B.A.)</h4>
-                      <p style={{ fontSize: '0.95rem', color: '#000000', fontWeight: 700, margin: '0 0 1.15rem' }}>
-                        3 Years Full Time Regular Program • 6 Semesters<br />
-                        <span style={{ color: '#062a36', fontWeight: 800 }}>Direct Admission / Regular Category</span>
-                      </p>
-                      
-                      <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '6px', border: '1.5px solid #e2e8f0', marginBottom: '1.15rem' }}>
-                        <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Yearly Tuition Fee</div>
-                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#062a36', margin: '0.25rem 0' }}>
-                          ₹ 35,000<span style={{ fontSize: '1rem', fontWeight: 700, color: '#64748b' }}> / per year</span>
-                        </div>
-                        <div style={{ fontSize: '0.92rem', color: '#000000', fontWeight: 700 }}>
-                          Payable as ₹ 17,500 per semester
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ background: '#f5f3ff', border: '1.5px solid #ddd6fe', padding: '0.95rem', borderRadius: '6px', fontSize: '0.95rem', color: '#5b21b6', lineHeight: 1.55 }}>
-                      <strong>University Exam &amp; Concession Details:</strong><br />
-                      University Exam &amp; Viva-Voce Fee: <strong>Charged by CCSU Directly</strong><br />
-                      <span style={{ fontSize: '0.88rem', color: '#4c1d95', fontWeight: 700 }}>
-                        Eligible for up to 25% Concession (Net: <strong>₹ 26,250/yr</strong> | ₹ 13,125/sem)
-                      </span>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
 
                 {/* Key Admission Parameters & Guidelines */}
@@ -420,7 +375,7 @@ export default function AdmissionsPage() {
                     Admission Eligibility &amp; Selection Requirements
                   </h3>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-                    <div style={{ borderLeft: '3.5px solid #062a36', paddingLeft: '0.95rem' }}>
+                    <div style={{ borderLeft: '3.5px solid #592106', paddingLeft: '0.95rem' }}>
                       <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Minimum Eligibility</div>
                       <p style={{ margin: '0.35rem 0 0', fontSize: '1.08rem', color: '#000000', fontWeight: 800, lineHeight: 1.5 }}>
                         50% for General (45% for SC/ST/OBC) in 12th Class.<br />
@@ -428,21 +383,21 @@ export default function AdmissionsPage() {
                       </p>
                     </div>
 
-                    <div style={{ borderLeft: '3.5px solid #062a36', paddingLeft: '0.95rem' }}>
+                    <div style={{ borderLeft: '3.5px solid #592106', paddingLeft: '0.95rem' }}>
                       <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Medium of Instruction</div>
                       <p style={{ margin: '0.35rem 0 0', fontSize: '1.08rem', color: '#000000', fontWeight: 800 }}>
                         English
                       </p>
                     </div>
 
-                    <div style={{ borderLeft: '3.5px solid #062a36', paddingLeft: '0.95rem' }}>
+                    <div style={{ borderLeft: '3.5px solid #592106', paddingLeft: '0.95rem' }}>
                       <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Direct Admission Seats</div>
                       <p style={{ margin: '0.35rem 0 0', fontSize: '1.08rem', color: '#000000', fontWeight: 800 }}>
                         NO Written Test Required
                       </p>
                     </div>
 
-                    <div style={{ borderLeft: '3.5px solid #062a36', paddingLeft: '0.95rem' }}>
+                    <div style={{ borderLeft: '3.5px solid #592106', paddingLeft: '0.95rem' }}>
                       <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Apply At</div>
                       <p style={{ margin: '0.35rem 0 0', fontSize: '1.08rem', color: '#000000', fontWeight: 800 }}>
                         Fill Physical Form of IIF and Online Form of CCSU
@@ -467,36 +422,26 @@ export default function AdmissionsPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr style={{ borderBottom: '1px solid #777777' }}>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#000000' }}>1</td>
-                        <td style={{ border: '1px solid #777777', padding: '9px 12px', fontWeight: 700, color: '#000000' }}>Application Form Fee</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'right', padding: '9px 12px', fontWeight: 900, color: '#000000' }}>₹ 1,000/-</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 700, color: '#475569' }}>At IIF &amp; CCSU Portal as applicable</td>
-                      </tr>
-                      <tr style={{ borderBottom: '1px solid #777777' }}>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#000000' }}>2</td>
-                        <td style={{ border: '1px solid #777777', padding: '9px 12px', fontWeight: 700, color: '#000000' }}>Admission Fee</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'right', padding: '9px 12px', fontWeight: 900, color: '#000000' }}>₹ 5,000/-</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#dc2626' }}>Non-Refundable</td>
-                      </tr>
-                      <tr style={{ borderBottom: '1px solid #777777' }}>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#000000' }}>3</td>
-                        <td style={{ border: '1px solid #777777', padding: '9px 12px', fontWeight: 700, color: '#000000' }}>Security Deposit</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'right', padding: '9px 12px', fontWeight: 900, color: '#000000' }}>₹ 10,000/-</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#16a34a' }}>Refundable</td>
-                      </tr>
-                      <tr style={{ borderBottom: '1px solid #777777' }}>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#000000' }}>4</td>
-                        <td style={{ border: '1px solid #777777', padding: '9px 12px', fontWeight: 700, color: '#000000' }}>Alumni Fee</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'right', padding: '9px 12px', fontWeight: 900, color: '#000000' }}>₹ 10,000/-</td>
-                        <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#475569' }}>One Time</td>
-                      </tr>
+                      {(feeParticulars || []).length === 0 ? (
+                        <tr>
+                          <td colSpan={4} style={{ textAlign: 'center', padding: '1.5rem', color: '#64748b' }}>
+                            No fee particulars have been added yet.
+                          </td>
+                        </tr>
+                      ) : (feeParticulars || []).map((item, idx) => (
+                        <tr key={item.id || idx} style={{ borderBottom: '1px solid #777777' }}>
+                          <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 800, color: '#000000' }}>{item.itemNo || idx + 1}</td>
+                          <td style={{ border: '1px solid #777777', padding: '9px 12px', fontWeight: 700, color: '#000000' }}>{item.particularName}</td>
+                          <td style={{ border: '1px solid #777777', textAlign: 'right', padding: '9px 12px', fontWeight: 900, color: '#000000' }}>₹ {Number(item.amount || 0).toLocaleString('en-IN')}/-</td>
+                          <td style={{ border: '1px solid #777777', textAlign: 'center', padding: '9px', fontWeight: 700, color: '#475569' }}>{item.categoryLabel}</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
 
                 {/* Important Fee Coverage & Policy Callout */}
-                <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderLeft: '5px solid #062a36', borderRadius: '6px', padding: '1.25rem 1.5rem', marginBottom: '2.5rem' }}>
+                <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderLeft: '5px solid #592106', borderRadius: '6px', padding: '1.25rem 1.5rem', marginBottom: '2.5rem' }}>
                   <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.15rem', color: '#000000', fontWeight: 900 }}>Fee Coverage &amp; Examination Guidelines:</h4>
                   <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '1.02rem', color: '#000000', fontWeight: 700 }}>
                     <li>The Fee includes tuition, cost of study material, test questions, case studies and conduct of seminars, use of library and sports facilities &amp; subscription to <em>Finance India</em> etc.</li>
@@ -526,54 +471,26 @@ export default function AdmissionsPage() {
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
-                    {/* Category a */}
-                    <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '6px', border: '1.5px solid #e2e8f0' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <span style={{ background: '#062a36', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '0.85rem' }}>a</span>
-                        <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>Merit / Means Scholarship</h4>
+                    {(scholarships || []).length === 0 ? (
+                      <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                        No scholarship schemes have been added yet.
                       </div>
-                      <p style={{ margin: 0, fontSize: '1rem', color: '#000000', fontWeight: 700, lineHeight: 1.6 }}>
-                        Special tuition concession for deserving meritorious candidates facing financial constraints.
-                      </p>
-                    </div>
-
-                    {/* Category b */}
-                    <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '6px', border: '1.5px solid #e2e8f0' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <span style={{ background: '#062a36', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '0.85rem' }}>b</span>
-                        <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>University &amp; College Toppers</h4>
+                    ) : (scholarships || []).map((sch, idx) => (
+                      <div key={sch.id || idx} style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '6px', border: '1.5px solid #e2e8f0' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                          <span style={{ background: '#592106', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '0.85rem' }}>
+                            {sch.categoryCode || String.fromCharCode(97 + idx)}
+                          </span>
+                          <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>{sch.title}</h4>
+                        </div>
+                        {sch.benefitText && (
+                          <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#15803d', marginBottom: '0.35rem' }}>{sch.benefitText}</div>
+                        )}
+                        <p style={{ margin: 0, fontSize: '1rem', color: '#000000', fontWeight: 700, lineHeight: 1.6 }}>
+                          {sch.description || sch.eligibility}
+                        </p>
                       </div>
-                      <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#15803d', marginBottom: '0.35rem' }}>Upto 25% of Tuition Fee</div>
-                      <p style={{ margin: 0, fontSize: '1rem', color: '#000000', fontWeight: 700, lineHeight: 1.6 }}>
-                        For University Toppers (Top 5) &amp; College Topper (with Distinction).
-                      </p>
-                    </div>
-
-                    {/* Category c */}
-                    <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '6px', border: '1.5px solid #e2e8f0' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <span style={{ background: '#062a36', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '0.85rem' }}>c</span>
-                        <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>Academic Merit (&gt; 80%)</h4>
-                      </div>
-                      <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#15803d', marginBottom: '0.35rem' }}>Upto 10% of Tuition Fee</div>
-                      <p style={{ margin: 0, fontSize: '1rem', color: '#000000', fontWeight: 700, lineHeight: 1.6 }}>
-                        For Applicants with Graduation / PG / Qualifying Marks more than 80%.
-                      </p>
-                    </div>
-
-                    {/* Category d */}
-                    <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '6px', border: '1.5px solid #e2e8f0' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <span style={{ background: '#062a36', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '0.85rem' }}>d</span>
-                        <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>Special Category Concessions</h4>
-                      </div>
-                      <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#15803d', marginBottom: '0.35rem' }}>Upto 25% of Tuition Fee</div>
-                      <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.96rem', color: '#000000', fontWeight: 700, lineHeight: 1.6 }}>
-                        <li><strong>EWS:</strong> Family Income Less than 2 Lakhs.</li>
-                        <li><strong>Excellence:</strong> In Sports; Acting; Art &amp; Culture; other Achievements.</li>
-                        <li><strong>Defence Background:</strong> Including War Widow &amp; wards of Defence Personnel.</li>
-                      </ul>
-                    </div>
+                    ))}
                   </div>
 
                   <div style={{ marginTop: '1.35rem', padding: '1rem', background: '#f0fdf4', border: '1.5px solid #bbf7d0', borderRadius: '6px', textAlign: 'center', fontSize: '1rem', color: '#166534', fontWeight: 800 }}>
@@ -641,9 +558,9 @@ export default function AdmissionsPage() {
                     </div>
 
                     <div className="paytm-details-box" style={{ border: '1px solid #bae6fd' }}>
-                      <div className="paytm-name-row" style={{ color: '#062a36', fontSize: '1rem', fontWeight: 800, marginBottom: '0.85rem' }}>
+                      <div className="paytm-name-row" style={{ color: '#592106', fontSize: '1rem', fontWeight: 800, marginBottom: '0.85rem' }}>
                         <span>Beneficiary / Merchant Name: </span>
-                        <strong style={{ color: '#062a36' }}>IIF College of Commerce and Management Studies</strong>
+                        <strong style={{ color: '#592106' }}>IIF College of Commerce and Management Studies</strong>
                       </div>
                       <div className="paytm-num-box" style={{ background: '#f0f9ff', border: '1.5px dashed #0284c7', borderRadius: '8px', padding: '1rem 1.5rem', marginBottom: '1rem' }}>
                         <span className="p-lbl" style={{ color: '#0369a1', fontWeight: 800, fontSize: '0.85rem' }}>Registered Official Mobile / UPI Number:</span>
@@ -680,7 +597,7 @@ export default function AdmissionsPage() {
                           </div>
                           <div className="detail-row">
                             <span className="d-label">Accepted UPI Apps:</span>
-                            <span className="d-val" style={{ fontWeight: 800, color: '#062a36' }}>Google Pay, PhonePe, BHIM, SBI YONO &amp; All UPI</span>
+                            <span className="d-val" style={{ fontWeight: 800, color: '#592106' }}>Google Pay, PhonePe, BHIM, SBI YONO &amp; All UPI</span>
                           </div>
                           <div className="detail-row">
                             <span className="d-label">Transaction Reference:</span>
@@ -698,7 +615,7 @@ export default function AdmissionsPage() {
                             style={{ width: '210px', height: 'auto', display: 'block', borderRadius: '6px' }} 
                           />
                         </div>
-                        <div style={{ fontSize: '0.88rem', color: '#062a36', fontWeight: 800, marginTop: '0.65rem' }}>
+                        <div style={{ fontSize: '0.88rem', color: '#592106', fontWeight: 800, marginTop: '0.65rem' }}>
                           Official SBI UPI QR Code
                         </div>
                         <div style={{ fontSize: '0.8rem', color: '#000000', fontWeight: 700 }}>
@@ -791,7 +708,7 @@ export default function AdmissionsPage() {
                           href="https://youtu.be/bLNqcKnAm9Y" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', color: '#0d5c75', fontWeight: 800, textDecoration: 'none' }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', color: '#472510', fontWeight: 800, textDecoration: 'none' }}
                         >
                           <span>Watch on YouTube</span>
                           <ExternalLink size={14} />
@@ -833,7 +750,7 @@ export default function AdmissionsPage() {
                           href="https://youtu.be/mr4vy1m7UrY" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', color: '#0d5c75', fontWeight: 800, textDecoration: 'none' }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', color: '#472510', fontWeight: 800, textDecoration: 'none' }}
                         >
                           <span>Watch on YouTube</span>
                           <ExternalLink size={14} />
@@ -875,7 +792,7 @@ export default function AdmissionsPage() {
                           href="https://youtu.be/5b4t4e9BH-s" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', color: '#0d5c75', fontWeight: 800, textDecoration: 'none' }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', color: '#472510', fontWeight: 800, textDecoration: 'none' }}
                         >
                           <span>Watch on YouTube</span>
                           <ExternalLink size={14} />

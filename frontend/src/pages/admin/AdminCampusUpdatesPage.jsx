@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Calendar, Tv, Sparkles, Plus, Trash2, Edit3 } from 'lucide-react';
 
 export default function AdminCampusUpdatesPage() {
-  const { campusUpdates, addCampusUpdate, updateCampusUpdate, deleteCampusUpdate } = useApp();
+  const { campusUpdates, addCampusUpdate, updateCampusUpdate, deleteCampusUpdate, uploadFile } = useApp();
 
   const [activeTab, setActiveTab] = useState('CONFERENCE'); // 'CONFERENCE' | 'STUDENT_ACTIVITY' | 'MEDIA_COVERAGE'
   const [modalOpen, setModalOpen] = useState(false);
@@ -50,12 +50,11 @@ export default function AdminCampusUpdatesPage() {
     setModalOpen(true);
   };
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (ev) => setForm((prev) => ({ ...prev, photoUrl: ev.target.result }));
-      reader.readAsDataURL(file);
+      const url = await uploadFile(file, 'updates');
+      setForm((prev) => ({ ...prev, photoUrl: url }));
     }
   };
 
@@ -97,8 +96,8 @@ export default function AdminCampusUpdatesPage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'CONFERENCE' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'CONFERENCE' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'CONFERENCE' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'CONFERENCE' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -113,8 +112,8 @@ export default function AdminCampusUpdatesPage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'STUDENT_ACTIVITY' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'STUDENT_ACTIVITY' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'STUDENT_ACTIVITY' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'STUDENT_ACTIVITY' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -129,8 +128,8 @@ export default function AdminCampusUpdatesPage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'MEDIA_COVERAGE' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'MEDIA_COVERAGE' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'MEDIA_COVERAGE' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'MEDIA_COVERAGE' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -145,8 +144,8 @@ export default function AdminCampusUpdatesPage() {
           <div key={item.id} className="data-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               {item.photoUrl && (
-                <div style={{ height: '175px', overflow: 'hidden', background: '#062a36' }}>
-                  <img src={item.photoUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div style={{ width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', background: '#f1f2f2' }}>
+                  <img src={item.photoUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }} />
                 </div>
               )}
               <div style={{ padding: '1.25rem' }}>
@@ -168,7 +167,7 @@ export default function AdminCampusUpdatesPage() {
                 </div>
                 <h4 style={{ fontSize: '1.05rem', color: 'var(--primary-navy)', margin: '0 0 0.3rem' }}>{item.title}</h4>
                 {item.subtitle && (
-                  <div style={{ fontSize: '0.8rem', color: '#0d5c75', fontWeight: 700, marginBottom: '0.45rem' }}>{item.subtitle}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#472510', fontWeight: 700, marginBottom: '0.45rem' }}>{item.subtitle}</div>
                 )}
                 <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>{item.description}</p>
               </div>
@@ -230,8 +229,8 @@ export default function AdminCampusUpdatesPage() {
                   <label>Upload Photograph / Press Clipping</label>
                   <input type="file" accept="image/*" className="form-control" onChange={handleFileUpload} />
                   {form.photoUrl && (
-                    <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', height: '140px', border: '1px solid #cbd5e1' }}>
-                      <img src={form.photoUrl} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', width: '100%', maxWidth: '380px', aspectRatio: '16 / 9', border: '1px solid #cbd5e1', background: '#f1f2f2' }}>
+                      <img src={form.photoUrl} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }} />
                     </div>
                   )}
                 </div>

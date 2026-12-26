@@ -1,87 +1,22 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  facChairman,
-  facManjuAgarwal,
-  facRkAgarwal,
-  facDeepakBansal,
-  facPadmaMishra,
-  facUmangGupta,
-  facGouthamSandilya
-} from '../../assets/assetImages';
+import { useApp } from '../../context/AppContext';
+import { DEFAULT_FACULTY, toFacultyCard } from '../../utils/facultyUtils';
 
 export default function FacultySection() {
+  const { faculty } = useApp();
   const scrollRef = useRef(null);
   const groupRef = useRef(null);
   const loopRef = useRef(0);
   const pausedRef = useRef(false);
   const [isPaused, setIsPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [showDuplicateGroup, setShowDuplicateGroup] = useState(false);
 
-  // Core Faculty Members with authentic photos from web photographs
-  const defaultFacultyList = [
-    {
-      id: 1,
-      name: "Dr. J. D. Agarwal",
-      designation: "Founder Chairman & Chief Mentor",
-      department: "Executive Academic Council",
-      credential: "Ph.D. Economics • Eminent Economist",
-      photoUrl: facChairman
-    },
-    {
-      id: 2,
-      name: "Prof. (Dr.) Manju Agarwal",
-      designation: "Professor of Economics & Senior Mentor",
-      department: "Department of Commerce",
-      credential: "Ph.D. (DSE), ITP (London Business School)",
-      photoUrl: facManjuAgarwal
-    },
-    {
-      id: 3,
-      name: "Prof. R. K. Agarwal",
-      designation: "Professor of Accounting & Taxation",
-      department: "Department of Commerce",
-      credential: "M.Com. (DU), CA (FCA), FCS",
-      photoUrl: facRkAgarwal
-    },
-    {
-      id: 4,
-      name: "Prof. Deepak Bansal",
-      designation: "Assistant Professor - IT & Analytics",
-      department: "Department of Commerce",
-      credential: "M.Sc. CS, M.Com., ADSM (NIIT)",
-      photoUrl: facDeepakBansal
-    },
-    {
-      id: 5,
-      name: "Mr. Padma Kanta Mishra",
-      designation: "Faculty in Accounting & Finance",
-      department: "Department of Commerce",
-      credential: "I.C.W.A (Inter), M.Phil., UGC-NET",
-      photoUrl: facPadmaMishra
-    },
-    {
-      id: 6,
-      name: "Dr. Umang Gupta",
-      designation: "Faculty in General Management",
-      department: "Department of Management",
-      credential: "Ph.D. (IIT Roorkee), MBA, UGC-NET JRF",
-      photoUrl: facUmangGupta
-    },
-    {
-      id: 7,
-      name: "Mr. Goutham Sandilya",
-      designation: "Faculty in Finance & Valuation",
-      department: "Department of Management",
-      credential: "Fellow (IIT Roorkee Scholar), PGDM",
-      photoUrl: facGouthamSandilya
-    }
-  ];
-
-  // Authentic faculty portraits are imported from
-  // assets/web photographs/faculty photos so the landing page never falls back
-  // to stale or external image URLs.
-  const facultyList = defaultFacultyList;
+  // Live faculty directory managed from Admin -> Faculty CMS. The bundled
+  // profiles are only a fallback for a completely empty database.
+  const sourceFaculty = Array.isArray(faculty) && faculty.length > 0 ? faculty : DEFAULT_FACULTY;
+  const facultyList = sourceFaculty.map(toFacultyCard);
 
   // Honour the user's reduced-motion preference
   useEffect(() => {
@@ -103,9 +38,12 @@ export default function FacultySection() {
 
   // Measure one full set (group width + inter-group gap) once and on resize
   // so the seamless loop point stays exact without per-frame layout reads.
+  // The duplicate group is only rendered when the cards overflow the viewport;
+  // otherwise every photo would appear twice side by side.
   useEffect(() => {
     const group = groupRef.current;
-    if (!group) return undefined;
+    const viewport = scrollRef.current;
+    if (!group || !viewport) return undefined;
     const track = group.parentElement;
 
     const measure = () => {
@@ -113,6 +51,7 @@ export default function FacultySection() {
         ? parseFloat(getComputedStyle(track).columnGap) || 0
         : 0;
       loopRef.current = group.offsetWidth + gap;
+      setShowDuplicateGroup(group.offsetWidth > viewport.clientWidth + 1);
     };
 
     measure();
@@ -181,7 +120,7 @@ export default function FacultySection() {
   );
 
   return (
-    <section className="section faculty-auto-slider-section" id="faculty" style={{ background: '#eaffef' }}>
+    <section className="section faculty-auto-slider-section theme-plum-band" id="faculty">
       <div className="container">
         {/* Top Header (Centered Flanked Design matching benchmark) */}
         <div className="landing-section-header">
@@ -210,14 +149,20 @@ export default function FacultySection() {
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
-          <div className="faculty-cards-sliding-track">
-            {/* Two identical groups create a seamless infinite loop */}
+          <div
+            className="faculty-cards-sliding-track"
+            style={showDuplicateGroup ? undefined : { margin: '0 auto' }}
+          >
             <div className="faculty-slide-group" ref={groupRef}>
               {facultyList.map(renderCard)}
             </div>
-            <div className="faculty-slide-group" aria-hidden="true">
-              {facultyList.map(renderCard)}
-            </div>
+            {/* The second group is only used to make large lists loop seamlessly;
+                it stays hidden for short lists so no photo is shown twice. */}
+            {showDuplicateGroup && (
+              <div className="faculty-slide-group" aria-hidden="true">
+                {facultyList.map(renderCard)}
+              </div>
+            )}
           </div>
         </div>
       </div>

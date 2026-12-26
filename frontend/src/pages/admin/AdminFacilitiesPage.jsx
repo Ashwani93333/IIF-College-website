@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { MonitorPlay, BookOpen, Cpu, Plus, Trash2, Edit3 } from 'lucide-react';
 
 export default function AdminFacilitiesPage() {
-  const { facilityItems, addFacilityItem, updateFacilityItem, deleteFacilityItem } = useApp();
+  const { facilityItems, addFacilityItem, updateFacilityItem, deleteFacilityItem, uploadFile } = useApp();
 
   const [activeTab, setActiveTab] = useState('CLASSROOM'); // 'CLASSROOM' | 'LIBRARY' | 'COMPUTER_CENTRE'
   const [modalOpen, setModalOpen] = useState(false);
@@ -50,12 +50,11 @@ export default function AdminFacilitiesPage() {
     setModalOpen(true);
   };
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (ev) => setForm((prev) => ({ ...prev, photoUrl: ev.target.result }));
-      reader.readAsDataURL(file);
+      const url = await uploadFile(file, 'facilities');
+      setForm((prev) => ({ ...prev, photoUrl: url }));
     }
   };
 
@@ -97,8 +96,8 @@ export default function AdminFacilitiesPage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'CLASSROOM' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'CLASSROOM' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'CLASSROOM' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'CLASSROOM' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -113,8 +112,8 @@ export default function AdminFacilitiesPage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'LIBRARY' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'LIBRARY' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'LIBRARY' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'LIBRARY' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -129,8 +128,8 @@ export default function AdminFacilitiesPage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'COMPUTER_CENTRE' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'COMPUTER_CENTRE' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'COMPUTER_CENTRE' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'COMPUTER_CENTRE' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -145,7 +144,7 @@ export default function AdminFacilitiesPage() {
           <div key={item.id} className="data-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               {item.photoUrl && (
-                <div style={{ height: '170px', overflow: 'hidden', background: '#062a36' }}>
+                <div style={{ height: '170px', overflow: 'hidden', background: '#592106' }}>
                   <img src={item.photoUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               )}
@@ -167,7 +166,7 @@ export default function AdminFacilitiesPage() {
                   </div>
                 </div>
                 {item.statValue && (
-                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0d5c75', marginBottom: '0.2rem' }}>
+                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#472510', marginBottom: '0.2rem' }}>
                     {item.statValue} <span style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700 }}>{item.statLabel}</span>
                   </div>
                 )}

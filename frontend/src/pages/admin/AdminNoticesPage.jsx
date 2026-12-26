@@ -1,59 +1,71 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Plus, Pin, Trash2, Edit3, FileText } from 'lucide-react';
+import { Plus, Pin, Trash2, Edit3, FileText, Eye, EyeOff } from 'lucide-react';
+import { NOTICE_CATEGORIES, normalizeNoticeCategory } from '../../utils/noticeUtils';
+
+const today = () => new Date().toISOString().split('T')[0];
+
+const emptyForm = (category = 'Notice') => ({
+  title: "",
+  category,
+  publishDate: today(),
+  content: "",
+  attachmentUrl: "",
+  isPinned: false,
+  isActive: true
+});
 
 export default function AdminNoticesPage() {
   const { notices, addNotice, updateNotice, deleteNotice, toggleNoticePin } = useApp();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingNotice, setEditingNotice] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [form, setForm] = useState(emptyForm());
 
-  const [form, setForm] = useState({
-    title: "",
-    category: "Examination",
-    publishDate: new Date().toISOString().split('T')[0],
-    content: "",
-    attachmentUrl: "",
-    attachmentLabel: "Official Circular PDF",
-    isPinned: false
-  });
+  const visibleNotices = notices
+    .filter(notice => categoryFilter === 'all' || normalizeNoticeCategory(notice.category) === categoryFilter)
+    .slice()
+    .sort((a, b) => {
+      if (!!b.isPinned !== !!a.isPinned) return b.isPinned ? 1 : -1;
+      return String(b.publishDate || '').localeCompare(String(a.publishDate || ''));
+    });
 
   const handleOpenAdd = () => {
     setEditingNotice(null);
-    setForm({
-      title: "",
-      category: "Examination",
-      publishDate: new Date().toISOString().split('T')[0],
-      content: "",
-      attachmentUrl: "",
-      attachmentLabel: "Official Circular PDF",
-      isPinned: false
-    });
+    setForm(emptyForm());
     setModalOpen(true);
   };
 
   const handleOpenEdit = (notice) => {
     setEditingNotice(notice);
     setForm({
-      title: notice.title,
-      category: notice.category,
-      publishDate: notice.publishDate,
-      content: notice.content,
+      title: notice.title || "",
+      category: normalizeNoticeCategory(notice.category),
+      publishDate: notice.publishDate || today(),
+      content: notice.content || "",
       attachmentUrl: notice.attachmentUrl || "",
-      attachmentLabel: notice.attachmentLabel || "Attachment",
-      isPinned: notice.isPinned
+      isPinned: !!notice.isPinned,
+      isActive: notice.isActive !== false
     });
     setModalOpen(true);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (editingNotice) {
-      updateNotice(editingNotice.id, form);
-    } else {
-      addNotice(form);
+    setSaving(true);
+    const result = editingNotice
+      ? await updateNotice(editingNotice.id, form)
+      : await addNotice(form);
+    setSaving(false);
+    if (result) {
+      setModalOpen(false);
     }
-    setModalOpen(false);
+  };
+
+  const handleToggleActive = async (notice) => {
+    await updateNotice(notice.id, { ...notice, isActive: notice.isActive === false });
   };
 
   return (
@@ -64,7 +76,7 @@ export default function AdminNoticesPage() {
             Official Circulars &amp; Notice Board CMS
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            Publish examination routines, university notifications, and administrative circulars. Changes reflect immediately on the public website.
+            Publish notices, press releases, and government schemes. Changes are saved through the backend API and appear immediately on the public portal.
           </p>
         </div>
 
@@ -74,6 +86,28 @@ export default function AdminNoticesPage() {
       </div>
 
       <div className="data-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', padding: '0.9rem 1rem', borderBottom: '1px solid var(--border-subtle)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <strong style={{ fontSize: '0.85rem', color: 'var(--primary-navy)' }}>Filter by category:</strong>
+            <select
+              className="form-control"
+              value={categoryFilter}
+              onChange={e => setCategoryFilter(e.target.value)}
+              style={{ width: 'auto', minWidth: '190px', padding: '0.45rem 0.7rem' }}
+            >
+              <option value="all">All categories ({notices.length})</option>
+              {NOTICE_CATEGORIES.map(cat => (
+                <option key={cat.key} value={cat.category}>
+                  {cat.label} ({notices.filter(n => normalizeNoticeCategory(n.category) === cat.category).length})
+                </option>
+              ))}
+            </select>
+          </div>
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+            Backend categories: Notice • Press Release • Government Schemes
+          </span>
+        </div>
+
         <div className="data-table-wrapper">
           <table className="admin-data-table">
             <thead>
@@ -81,19 +115,25 @@ export default function AdminNoticesPage() {
                 <th>Date</th>
                 <th>Category</th>
                 <th>Title &amp; Excerpt</th>
-                <th>Priority (Pinned)</th>
+                <th>Priority / Visibility</th>
                 <th>Manage</th>
               </tr>
             </thead>
             <tbody>
-              {notices.map(notice => (
+              {visibleNotices.length === 0 ? (
+                <tr>
+                  <td colSpan="5" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                    No notices in this category yet. Click “Publish New Notice” to add one.
+                  </td>
+                </tr>
+              ) : visibleNotices.map(notice => (
                 <tr key={notice.id}>
                   <td style={{ whiteSpace: 'nowrap', fontWeight: '600' }}>
                     {notice.publishDate}
                   </td>
                   <td>
                     <span style={{ background: '#f1f5f9', padding: '0.2rem 0.5rem', borderRadius: 'var(--radius-sm)', fontSize: '0.78rem', fontWeight: '700' }}>
-                      {notice.category}
+                      {normalizeNoticeCategory(notice.category)}
                     </span>
                   </td>
                   <td>
@@ -103,24 +143,48 @@ export default function AdminNoticesPage() {
                     <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: '500px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {notice.content}
                     </div>
+                    {notice.attachmentUrl && (
+                      <div style={{ fontSize: '0.75rem', color: '#0369a1', marginTop: '0.2rem' }}>
+                        <FileText size={12} style={{ verticalAlign: '-1px' }} /> Attachment linked
+                      </div>
+                    )}
                   </td>
                   <td>
-                    <button
-                      onClick={() => toggleNoticePin(notice.id)}
-                      style={{
-                        padding: '0.2rem 0.6rem',
-                        borderRadius: 'var(--radius-sm)',
-                        fontSize: '0.75rem',
-                        fontWeight: '700',
-                        background: notice.isPinned ? '#fee2e2' : '#f1f5f9',
-                        color: notice.isPinned ? '#b91c1c' : 'var(--text-muted)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.25rem'
-                      }}
-                    >
-                      <Pin size={12} /> {notice.isPinned ? "Pinned" : "Standard"}
-                    </button>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', alignItems: 'flex-start' }}>
+                      <button
+                        onClick={() => toggleNoticePin(notice.id)}
+                        style={{
+                          padding: '0.2rem 0.6rem',
+                          borderRadius: 'var(--radius-sm)',
+                          fontSize: '0.75rem',
+                          fontWeight: '700',
+                          background: notice.isPinned ? '#fee2e2' : '#f1f5f9',
+                          color: notice.isPinned ? '#b91c1c' : 'var(--text-muted)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem'
+                        }}
+                      >
+                        <Pin size={12} /> {notice.isPinned ? "Pinned" : "Standard"}
+                      </button>
+                      <button
+                        onClick={() => handleToggleActive(notice)}
+                        style={{
+                          padding: '0.2rem 0.6rem',
+                          borderRadius: 'var(--radius-sm)',
+                          fontSize: '0.72rem',
+                          fontWeight: '700',
+                          background: notice.isActive === false ? '#f1f5f9' : '#dcfce7',
+                          color: notice.isActive === false ? 'var(--text-muted)' : '#166534',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem'
+                        }}
+                      >
+                        {notice.isActive === false ? <EyeOff size={12} /> : <Eye size={12} />}
+                        {notice.isActive === false ? "Hidden" : "Published"}
+                      </button>
+                    </div>
                   </td>
                   <td>
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -132,9 +196,9 @@ export default function AdminNoticesPage() {
                         <Edit3 size={15} />
                       </button>
                       <button
-                        onClick={() => {
+                        onClick={async () => {
                           if (window.confirm(`Delete notice: "${notice.title}"?`)) {
-                            deleteNotice(notice.id);
+                            await deleteNotice(notice.id);
                           }
                         }}
                         style={{ color: '#dc2626', padding: '0.3rem', borderRadius: 'var(--radius-sm)', background: '#fee2e2' }}
@@ -168,9 +232,9 @@ export default function AdminNoticesPage() {
               <div className="modal-body">
                 <div className="form-group">
                   <label>Notice Title / Subject *</label>
-                  <input 
-                    type="text" 
-                    required 
+                  <input
+                    type="text"
+                    required
                     className="form-control"
                     placeholder="e.g. CCSU Odd Semester Examination Schedule"
                     value={form.title}
@@ -181,22 +245,21 @@ export default function AdminNoticesPage() {
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label>Notice Category *</label>
-                    <select 
+                    <select
                       className="form-control"
                       value={form.category}
                       onChange={e => setForm({ ...form, category: e.target.value })}
                     >
-                      <option value="Examination">Examination</option>
-                      <option value="Admission">Admission</option>
-                      <option value="Academic">Academic</option>
-                      <option value="General">General</option>
+                      {NOTICE_CATEGORIES.map(cat => (
+                        <option key={cat.key} value={cat.category}>{cat.label}</option>
+                      ))}
                     </select>
                   </div>
                   <div className="form-group">
                     <label>Publish Date *</label>
-                    <input 
-                      type="date" 
-                      required 
+                    <input
+                      type="date"
+                      required
                       className="form-control"
                       value={form.publishDate}
                       onChange={e => setForm({ ...form, publishDate: e.target.value })}
@@ -206,9 +269,9 @@ export default function AdminNoticesPage() {
 
                 <div className="form-group">
                   <label>Circular Content / Official Instructions *</label>
-                  <textarea 
-                    rows="4" 
-                    required 
+                  <textarea
+                    rows="4"
+                    required
                     className="form-control"
                     placeholder="Enter the official details of the notice..."
                     value={form.content}
@@ -216,40 +279,42 @@ export default function AdminNoticesPage() {
                   />
                 </div>
 
-                <div className="form-grid-2">
-                  <div className="form-group">
-                    <label>Attachment Link / PDF URL (optional)</label>
-                    <input 
-                      type="text" 
-                      className="form-control"
-                      placeholder="https://... or #admissions"
-                      value={form.attachmentUrl}
-                      onChange={e => setForm({ ...form, attachmentUrl: e.target.value })}
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>Attachment Button Label</label>
-                    <input 
-                      type="text" 
-                      className="form-control"
-                      placeholder="e.g. Official Circular PDF"
-                      value={form.attachmentLabel}
-                      onChange={e => setForm({ ...form, attachmentLabel: e.target.value })}
-                    />
-                  </div>
+                <div className="form-group">
+                  <label>Attachment / Official PDF or Portal URL (optional)</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="https://... or /api/v1/public/files/documents/notice.pdf"
+                    value={form.attachmentUrl}
+                    onChange={e => setForm({ ...form, attachmentUrl: e.target.value })}
+                  />
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '0.5rem' }}>
-                  <input 
-                    type="checkbox" 
-                    id="isPinned" 
-                    checked={form.isPinned}
-                    onChange={e => setForm({ ...form, isPinned: e.target.checked })}
-                    style={{ width: '18px', height: '18px', accentColor: 'var(--primary-navy)' }}
-                  />
-                  <label htmlFor="isPinned" style={{ fontSize: '0.88rem', fontWeight: '700', color: 'var(--primary-navy)' }}>
-                    Pin this notice as high-priority alert (flashing badge on home board)
-                  </label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', marginTop: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <input
+                      type="checkbox"
+                      id="isPinned"
+                      checked={form.isPinned}
+                      onChange={e => setForm({ ...form, isPinned: e.target.checked })}
+                      style={{ width: '18px', height: '18px', accentColor: 'var(--primary-navy)' }}
+                    />
+                    <label htmlFor="isPinned" style={{ fontSize: '0.88rem', fontWeight: '700', color: 'var(--primary-navy)' }}>
+                      Pin as high-priority alert
+                    </label>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <input
+                      type="checkbox"
+                      id="isActive"
+                      checked={form.isActive}
+                      onChange={e => setForm({ ...form, isActive: e.target.checked })}
+                      style={{ width: '18px', height: '18px', accentColor: 'var(--primary-navy)' }}
+                    />
+                    <label htmlFor="isActive" style={{ fontSize: '0.88rem', fontWeight: '700', color: 'var(--primary-navy)' }}>
+                      Publish immediately on the public portal
+                    </label>
+                  </div>
                 </div>
               </div>
 
@@ -257,8 +322,8 @@ export default function AdminNoticesPage() {
                 <button type="button" onClick={() => setModalOpen(false)} className="btn-outline-white" style={{ color: 'var(--primary-navy)', borderColor: 'var(--border-subtle)', fontSize: '0.85rem' }}>
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary-gold" style={{ fontSize: '0.85rem' }}>
-                  {editingNotice ? "Save Updates" : "Publish to Board"}
+                <button type="submit" disabled={saving} className="btn-primary-gold" style={{ fontSize: '0.85rem', opacity: saving ? 0.7 : 1 }}>
+                  {saving ? "Saving..." : (editingNotice ? "Save Updates" : "Publish to Portal")}
                 </button>
               </div>
             </form>

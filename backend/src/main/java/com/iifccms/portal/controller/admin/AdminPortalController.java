@@ -124,24 +124,34 @@ public class AdminPortalController {
     }
 
     // --- 4. Notices & Circulars ---
+    @GetMapping("/notice-categories")
+    public ResponseEntity<List<NoticeCategory>> getNoticeCategories() {
+        return ResponseEntity.ok(noticeService.getNoticeCategories());
+    }
+
     @GetMapping("/notices")
-    public ResponseEntity<List<Notice>> getAllNotices() {
+    public ResponseEntity<List<Notice>> getAllNotices(@RequestParam(required = false) String category) {
+        if (category != null && !category.isBlank()) {
+            return ResponseEntity.ok(noticeService.getAdminNoticesByCategory(category));
+        }
         return ResponseEntity.ok(noticeService.getAllAdminNotices());
     }
 
     @PostMapping("/notices")
     public ResponseEntity<Notice> createNotice(
             @RequestBody Notice notice,
-            @RequestParam(required = false) Integer categoryId) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(noticeService.createNotice(notice, categoryId));
+            @RequestParam(required = false) Integer categoryId,
+            @RequestParam(required = false) String category) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(noticeService.createNotice(notice, categoryId, category));
     }
 
     @PutMapping("/notices/{id}")
     public ResponseEntity<Notice> updateNotice(
             @PathVariable Long id,
             @RequestBody Notice notice,
-            @RequestParam(required = false) Integer categoryId) {
-        return ResponseEntity.ok(noticeService.updateNotice(id, notice, categoryId));
+            @RequestParam(required = false) Integer categoryId,
+            @RequestParam(required = false) String category) {
+        return ResponseEntity.ok(noticeService.updateNotice(id, notice, categoryId, category));
     }
 
     @DeleteMapping("/notices/{id}")
@@ -201,10 +211,15 @@ public class AdminPortalController {
         return ResponseEntity.noContent().build();
     }
 
-    // --- 7. Media Gallery & Hero Slides ---
+    // --- 7. Media Gallery & Hero Slides (same records feed Highlights + Gallery) ---
     @GetMapping("/gallery")
-    public ResponseEntity<List<MediaGallery>> getAllGallery() {
-        return ResponseEntity.ok(mediaService.getGalleryPhotos(null));
+    public ResponseEntity<List<MediaGallery>> getAllGallery(@RequestParam(required = false) String category) {
+        return ResponseEntity.ok(mediaService.getAllGalleryPhotos(category));
+    }
+
+    @GetMapping("/gallery/categories")
+    public ResponseEntity<List<String>> getGalleryCategories() {
+        return ResponseEntity.ok(mediaService.getGalleryCategories(false));
     }
 
     @PostMapping("/gallery")
@@ -247,7 +262,7 @@ public class AdminPortalController {
     // --- 8. Testimonials ---
     @GetMapping("/testimonials")
     public ResponseEntity<List<Testimonial>> getAllTestimonials() {
-        return ResponseEntity.ok(mediaService.getActiveTestimonials());
+        return ResponseEntity.ok(mediaService.getAllTestimonials());
     }
 
     @PostMapping("/testimonials")

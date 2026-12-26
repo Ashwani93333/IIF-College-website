@@ -18,7 +18,7 @@ export default function DisclosuresQuickBar() {
   ];
 
   return (
-    <div style={{ background: '#062a36', borderTop: '2px solid #0d5c75', borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '1rem 0' }}>
+    <div style={{ background: '#592106', borderTop: '2px solid #472510', borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '1rem 0' }}>
       <div className="container">
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '0.65rem' }}>
           {quickLinks.map((item, idx) => {
@@ -43,7 +43,7 @@ export default function DisclosuresQuickBar() {
                   transition: 'all 0.2s'
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.background = '#0d5c75';
+                  e.currentTarget.style.background = '#472510';
                   e.currentTarget.style.color = '#ffffff';
                   e.currentTarget.style.borderColor = '#38bdf8';
                 }}

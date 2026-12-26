@@ -148,7 +148,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="header-master-wrapper">
+    <>
+      <header className="header-master-wrapper">
       {/* 1. Top Utility Bar */}
       <div className="glb-top-utility-bar">
         <div className="container glb-top-container">
@@ -175,14 +176,14 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Social Share Link */}
-            <a
-              href="#contact"
+            {/* Social Share / Contact Link */}
+            <Link
+              to="/about?tab=contact"
               className="glb-top-link"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
             >
               <Share2 size={12} /> Follow Us
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -207,7 +208,7 @@ export default function Navbar() {
             <div className="brand-title-group">
               <h1 className="glb-brand-title">IIF College of Commerce &amp; Management Studies</h1>
               <div className="brand-hindi-name" lang="hi">
-                आई.आई.एफ. वाणिज्य एवं प्रबंधन अध्ययन महाविद्यालय
+                आई.आई.एफ. कॉलेज ऑफ कॉमर्स एंड मैनेजमेंट स्टडीज
               </div>
               <div className="brand-trust-meta">
                 Affiliated to Chaudhary Charan Singh University, Meerut (UGC Category-1 NAAC A++).
@@ -260,8 +261,9 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+      </header>
 
-      {/* 3. Primary Navigation Bar with Dynamic Hover Dropdowns */}
+      {/* 3. Primary Navigation Bar with Dynamic Hover Dropdowns (Locked on Scroll) */}
       <nav className="glb-navbar">
         <div className="container glb-nav-inner">
           <div className="glb-mobile-nav-toggle-wrap">
@@ -468,6 +470,6 @@ export default function Navbar() {
         </div>
         <span className="whatsapp-text">Send Via WhatsApp</span>
       </a>
-    </header>
+    </>
   );
 }

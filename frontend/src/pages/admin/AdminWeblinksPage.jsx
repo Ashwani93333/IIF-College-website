@@ -81,7 +81,7 @@ export default function AdminWeblinksPage() {
                     <span className="code-tag" style={{ fontSize: '0.75rem' }}>{link.badge}</span>
                   </td>
                   <td>
-                    <a href={link.url} target="_blank" rel="noopener noreferrer" style={{ color: '#0d5c75', fontWeight: 700, fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" style={{ color: '#472510', fontWeight: 700, fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                       <Globe size={13} /> Open Link <ExternalLink size={12} />
                     </a>
                   </td>

@@ -3,7 +3,11 @@ import { useApp } from '../../context/AppContext';
 import { Landmark, ShieldCheck, Award, BookOpen, CheckCircle, MapPin } from 'lucide-react';
 
 export default function AboutSection() {
-  const { settings } = useApp();
+  const { settings, principalDesk } = useApp();
+
+  const principalContent = principalDesk?.bodyContent || "Welcome to IIF College of Commerce and Management Studies (IIF CCMS), Greater Noida. Our institution stands on the bedrock of academic integrity, intellectual curiosity, and professional readiness.";
+  const principalQuote = principalDesk?.quote || "Affiliated to Chaudhary Charan Singh University, Meerut (accredited NAAC A++), our programs in Commerce, Management, and Arts are structured to equip students with both theoretical depth and functional expertise.";
+  const principalPhoto = principalDesk?.photoUrl || "";
 
   return (
     <section className="section section-bg-white" id="about">

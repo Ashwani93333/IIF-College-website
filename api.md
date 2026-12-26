@@ -15,29 +15,40 @@
 - **Request JSON:**
 ```json
 {
-  "email": "admin@iifccms.edu.in",
-  "password": "Admin@2026!Secure"
+  "username": "admin@gmail.com",
+  "password": "<your administrator password>"
 }
 ```
+> No default password is published. On first startup the backend creates the
+> `admin` account using `ADMIN_INITIAL_PASSWORD`, or generates a strong random
+> password and logs it once. Share credentials out-of-band only.
+- **Brute-force protection:** after **5** consecutive failed attempts the
+  identifier is locked for **15 minutes** (`429 Too Many Requests`).
 - **Response JSON (`200 OK`):**
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiJ9...",
   "tokenType": "Bearer",
-  "email": "admin@iifccms.edu.in",
-  "fullName": "Administration Login",
-  "role": "ROLE_SUPER_ADMIN"
+  "username": "admin",
+  "email": "admin@gmail.com",
+  "fullName": "IIFCCMS System Administrator",
+  "roles": ["ROLE_SUPER_ADMIN"]
 }
+```
+- **Failure (`401 Unauthorized`):**
+```json
+{ "message": "Invalid credentials. Please verify your email and password." }
 ```
 
 ### 1.2 Get Current User
-- **Endpoint:** `GET /api/v1/auth/me`
+- **Endpoint:** `GET /api/v1/auth/me` *(requires `Authorization: Bearer <token>`)*
 - **Response JSON (`200 OK`):**
 ```json
 {
-  "email": "admin@iifccms.edu.in",
-  "fullName": "Administration Login",
-  "role": "ROLE_SUPER_ADMIN"
+  "username": "admin",
+  "email": "admin@gmail.com",
+  "fullName": "IIFCCMS System Administrator",
+  "roles": ["ROLE_SUPER_ADMIN"]
 }
 ```
 
@@ -397,28 +408,51 @@
 
 ---
 
-## 11. Infrastructure & Campus Life Photo Gallery (Section 14)
+## 11. Infrastructure & Campus Life Photo Gallery (Sections 4 & 14)
+
+> **Single source of truth:** the `media_gallery` table powers **both** the
+> landing-page **Campus Highlights** matrix and the **Photo Gallery**. There is
+> no separate highlights API — a photo uploaded against a category appears in
+> both public sections automatically.
+
+Shared categories: `Students Activity`, `Seminars`, `Infrastructure`, `Library`,
+`Foreign Dignitary`, `Official Dignitary`, `MoU Signing` (custom categories
+already present in the database are also returned).
 
 ### 11.1 Get Public Gallery
-- **Endpoint:** `GET /api/v1/public/gallery?category=Campus` (`category` optional)
+- **Endpoint:** `GET /api/v1/public/gallery?category=Seminars` (`category` optional)
+- Only active photos are returned, ordered by `displayOrder` then newest first.
 - **Response JSON (`200 OK`):**
 ```json
 [
   {
     "id": 1,
     "title": "IIFCCMS Main Academic Block",
-    "category": "Campus",
+    "category": "Infrastructure",
+    "badge": "Infrastructure",
     "imageUrl": "/api/v1/public/files/gallery/main_building.jpg",
-    "caption": "6.47-Acre Lush Green Campus at Knowledge Park III, Greater Noida"
+    "caption": "6.47-Acre Lush Green Campus at Knowledge Park III, Greater Noida",
+    "displayOrder": 0,
+    "active": true,
+    "createdAt": "2026-12-06T00:00:00Z"
   }
 ]
 ```
 
-### 11.2 Admin CRUD (`/admin/gallery`)
-- **List:** `GET /api/v1/admin/gallery`
+### 11.2 Get Public Gallery Categories
+- **Endpoint:** `GET /api/v1/public/gallery/categories`
+- **Response JSON (`200 OK`):**
+```json
+["Students Activity", "Seminars", "Infrastructure", "Library", "Foreign Dignitary", "Official Dignitary", "MoU Signing"]
+```
+
+### 11.3 Admin CRUD (`/admin/gallery`)
+- **List:** `GET /api/v1/admin/gallery` (optional `?category=`; includes inactive photos)
+- **Categories:** `GET /api/v1/admin/gallery/categories`
 - **Create:** `POST /api/v1/admin/gallery`
 - **Update:** `PUT /api/v1/admin/gallery/{id}`
 - **Delete:** `DELETE /api/v1/admin/gallery/{id}`
+- **Create/Update body:** `{ "title", "category", "badge", "imageUrl", "caption", "displayOrder", "active" }`
 
 ---
 
@@ -433,13 +467,14 @@
     "id": 1,
     "fullName": "Prof. (Dr.) Manju Agarwal",
     "designation": "Professor & Dean of Academics",
-    "qualification": "Ph.D. (DSE), ITP (London Business School)",
-    "experienceYears": 25,
+    "qualifications": "Ph.D. (DSE), ITP (London Business School)",
+    "experience": "25+ Years",
     "specialization": "Monetary Economics & International Banking",
+    "phone": "+91-9999321586",
     "email": "manju@iifccms.edu.in",
     "bio": "Distinguished scholar and former faculty member with 25+ years of research.",
     "photoUrl": "/api/v1/public/files/faculty/manju.jpg",
-    "displayOrder": 1,
+    "displayPriority": 1,
     "active": true
   }
 ]
@@ -499,29 +534,76 @@
 
 ---
 
-## 14. News & Notifications (Section 19)
+## 14. News & Notifications / Notices (Section 19)
 
-### 14.1 Public Notices
+The public notice board supports **exactly three categories**:
+
+| Category | Purpose |
+| --- | --- |
+| `Notice` | General circulars, examination notices, admissions and administrative announcements |
+| `Press Release` | Institutional press releases and media statements |
+| `Government Schemes` | Government / university scholarship and welfare schemes |
+
+### 14.1 Public Notice Categories
+- **Endpoint:** `GET /api/v1/public/notice-categories`
+- **Response JSON (`200 OK`):**
+```json
+[
+  { "id": 1, "name": "Notice" },
+  { "id": 2, "name": "Press Release" },
+  { "id": 3, "name": "Government Schemes" }
+]
+```
+
+### 14.2 Public Notices
 - **All Active:** `GET /api/v1/public/notices`
+- **Filter by Category:** `GET /api/v1/public/notices?category=Notice`
+  - Allowed values: `Notice` | `Press Release` | `Government Schemes`
 - **Pinned Only:** `GET /api/v1/public/notices/pinned`
 - **By Slug:** `GET /api/v1/public/notices/{slug}`
+- **Response JSON (`200 OK`):**
+```json
+[
+  {
+    "id": 1,
+    "category": { "id": 1, "name": "Notice" },
+    "title": "B.Com & BBA Odd Semester Examination Schedule 2026",
+    "slug": "bcom-bba-odd-semester-examination-schedule-2026-1796320000000",
+    "content": "CCSU Meerut odd semester examinations commence from December 2026.",
+    "attachmentUrl": "/api/v1/public/files/documents/exam_schedule.pdf",
+    "pinned": true,
+    "active": true,
+    "publishDate": "2026-11-25",
+    "expiryDate": null,
+    "createdAt": "2026-12-04T10:15:00Z"
+  }
+]
+```
 
-### 14.2 Admin CRUD (`/admin/notices`)
-- **List:** `GET /api/v1/admin/notices`
-- **Create:** `POST /api/v1/admin/notices?categoryId=1`
-- **Update:** `PUT /api/v1/admin/notices/{id}?categoryId=1`
+### 14.3 Admin Notice Categories
+- **Endpoint:** `GET /api/v1/admin/notice-categories`
+- **Response JSON (`200 OK`):** Same three-category array as `14.1`.
+
+### 14.4 Admin CRUD (`/admin/notices`)
+- **List All:** `GET /api/v1/admin/notices`
+- **List by Category:** `GET /api/v1/admin/notices?category=Press%20Release`
+- **Create:** `POST /api/v1/admin/notices?category=Notice`
+- **Update:** `PUT /api/v1/admin/notices/{id}?category=Government%20Schemes`
 - **Delete:** `DELETE /api/v1/admin/notices/{id}`
-- **Request / Response JSON:**
+- The category may also be sent as `categoryId` (e.g. `?categoryId=2`) for older clients.
+- **Request JSON (`POST` / `PUT`):**
 ```json
 {
   "title": "B.Com & BBA Odd Semester Examination Schedule 2026",
   "content": "CCSU Meerut odd semester examinations commence from December 2026.",
   "publishDate": "2026-11-25",
+  "expiryDate": null,
   "attachmentUrl": "/api/v1/public/files/documents/exam_schedule.pdf",
   "pinned": true,
   "active": true
 }
 ```
+- **Response JSON (`201 Created` / `200 OK`):** Same shape as the public notice object in `14.2`, including the resolved `category` object.
 
 ---
 

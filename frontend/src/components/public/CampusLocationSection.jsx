@@ -5,11 +5,11 @@ import {
 } from 'lucide-react';
 
 export default function CampusLocationSection() {
-  const googleMapsUrl = "https://maps.google.com/?q=Indian+Institute+of+Finance+45A+Knowledge+Park+III+Greater+Noida";
-  const googleDirectionsUrl = "https://www.google.com/maps/dir/?api=1&destination=Indian+Institute+of+Finance+45A+Knowledge+Park+III+Greater+Noida";
+  const googleMapsUrl = "https://maps.app.goo.gl/Qf28ozWHGdLBrBzq7";
+  const googleDirectionsUrl = "https://maps.app.goo.gl/Qf28ozWHGdLBrBzq7";
 
   return (
-    <section className="section campus-location-unified-section" id="location" style={{ background: '#eaffef' }}>
+    <section className="section campus-location-unified-section theme-light-band" id="location">
       <div className="container">
         {/* Section Header (Centered Flanked Design matching benchmark) */}
         <div className="landing-section-header">
@@ -86,8 +86,8 @@ export default function CampusLocationSection() {
               </div>
             </div>
 
-            {/* Quick Navigation Button */}
-            <div className="secretariat-quick-bar">
+            {/* Quick Navigation Buttons */}
+            <div className="secretariat-quick-bar" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
               <a 
                 href={googleDirectionsUrl} 
                 target="_blank" 
@@ -97,49 +97,29 @@ export default function CampusLocationSection() {
                 <Navigation size={15} />
                 <span>Get Driving Directions</span>
               </a>
+              <a 
+                href={googleMapsUrl} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn-secretariat-cta"
+                style={{ background: '#ffffff', color: '#472510', border: '1.5px solid #472510' }}
+              >
+                <ExternalLink size={15} />
+                <span>Open in Google Maps</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Google Maps Interactive View with Overlay Badge */}
+          {/* Right Column: Single Clean Google Maps Interactive View (no overlapping duplicate card) */}
           <div className="campus-map-card">
-            {/* Embedded Live Google Map Centered on Plot 45A, Knowledge Park III */}
             <iframe 
               className="google-map-iframe"
-              src="https://maps.google.com/maps?q=Indian+Institute+of+Finance,+45A,+Knowledge+Park+III,+Greater+Noida,+Uttar+Pradesh+201310&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              title="IIFCCMS Campus Location Map"
+              src="https://maps.google.com/maps?q=IIF+College+of+Commerce+and+Mgmt+Studies+(IIFCCMS),+Plot+no.+45A,+Knowledge+Park+III,+Greater+Noida,+Uttar+Pradesh+201310&t=&z=16&ie=UTF8&iwloc=A&output=embed"
+              title="IIF College of Commerce and Mgmt Studies (IIFCCMS) Campus Location Map"
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
-
-            {/* Top-Left Floating Google Maps Badge */}
-            <div className="map-floating-overlay-card">
-              <h4 className="overlay-inst-title">IIFCCMS - Greater Noida Campus</h4>
-              <p className="overlay-inst-address">
-                IIFCCMS, Plot No. 45A, Knowledge Park III, Greater Noida, Delhi NCR – 201310, Uttar Pradesh, India
-              </p>
-              <div className="overlay-btns-row">
-                <a 
-                  href={googleMapsUrl}
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="btn-open-maps"
-                >
-                  <ExternalLink size={14} />
-                  <span>Open in Maps</span>
-                </a>
-                <a 
-                  href={googleDirectionsUrl}
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="btn-directions-circle"
-                  title="Directions"
-                  aria-label="Directions"
-                >
-                  <Navigation size={15} />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

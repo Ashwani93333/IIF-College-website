@@ -1,5 +1,6 @@
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\courses\ScholarshipSchemeRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\governance\PrincipalDeskRepository.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\security\LoginBlockedException.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\controller\media\FileUploadController.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\dto\auth\LoginRequest.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\security\JwtTokenProvider.java
@@ -29,6 +30,8 @@ G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\updates\NoticeCategoryRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\weblinks\UniversityWeblinkService.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\auth\RoleRepository.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\notifications\ApplicationPdfService.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\dto\auth\ChangePasswordRequest.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\portal\DashboardService.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\governance\GovernanceMember.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\courses\CourseService.java
@@ -37,8 +40,10 @@ G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\admissions\ApplicationService.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\controller\auth\AuthController.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\dto\dashboard\DashboardStatsDto.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\config\TestimonialInitializer.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\security\SecurityConfig.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\faculty\Faculty.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\config\NoticeCategoryInitializer.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\media\HeroSlideRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\compliance\RegulatoryDocumentRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\portal\SiteConfigurationService.java
@@ -49,8 +54,10 @@ G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\updates\CampusUpdateRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\admissions\InquiryRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\compliance\SocialInitiative.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\notifications\ApplicationEmailService.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\weblinks\UniversityWeblinkRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\media\MediaGalleryRepository.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\config\FacultyInitializer.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\updates\CampusUpdateItem.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\compliance\ComplianceSocialService.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\updates\NoticeService.java
@@ -67,6 +74,7 @@ G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\updates\Notice.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\auth\Role.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\service\media\FileStorageService.java
+G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\security\LoginAttemptService.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\entity\facilities\FacilityItem.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\governance\GovernanceMemberRepository.java
 G:\IIFCCMS\iifccms-webiste\IIF-College-website\backend\src\main\java\com\iifccms\portal\repository\portal\SiteConfigurationRepository.java

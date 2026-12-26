@@ -10,7 +10,7 @@ export default function AdminGovernancePage() {
     governors, addGovernor, updateGovernor, deleteGovernor,
     managingCommittee, addCommitteeMember, updateCommitteeMember, deleteCommitteeMember,
     advisoryCouncil, addAdvisoryMember, updateAdvisoryMember, deleteAdvisoryMember,
-    principalDesk, updatePrincipalDesk
+    principalDesk, updatePrincipalDesk, uploadFile
   } = useApp();
 
   const [activeTab, setActiveTab] = useState('governors'); // 'governors' | 'committee' | 'advisory' | 'principal'
@@ -55,14 +55,11 @@ export default function AdminGovernancePage() {
     setModalOpen(true);
   };
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (uploadEvent) => {
-        setForm(prev => ({ ...prev, photo: uploadEvent.target.result }));
-      };
-      reader.readAsDataURL(file);
+      const url = await uploadFile(file, 'governance');
+      setForm(prev => ({ ...prev, photo: url }));
     }
   };
 
@@ -115,8 +112,8 @@ export default function AdminGovernancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'governors' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'governors' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'governors' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'governors' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -131,8 +128,8 @@ export default function AdminGovernancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'committee' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'committee' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'committee' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'committee' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -147,8 +144,8 @@ export default function AdminGovernancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'advisory' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'advisory' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'advisory' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'advisory' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -163,8 +160,8 @@ export default function AdminGovernancePage() {
             fontWeight: 800,
             fontSize: '0.9rem',
             border: 'none',
-            borderBottom: activeTab === 'principal' ? '3px solid #dfb235' : '3px solid transparent',
-            color: activeTab === 'principal' ? '#062a36' : '#64748b',
+            borderBottom: activeTab === 'principal' ? '3px solid #ffcc4e' : '3px solid transparent',
+            color: activeTab === 'principal' ? '#592106' : '#64748b',
             background: 'none',
             cursor: 'pointer'
           }}
@@ -220,12 +217,11 @@ export default function AdminGovernancePage() {
                   type="file"
                   accept="image/*"
                   className="form-control"
-                  onChange={(e) => {
+                  onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (file) {
-                      const reader = new FileReader();
-                      reader.onload = (ev) => setPrincipalForm((prev) => ({ ...prev, photoUrl: ev.target.result }));
-                      reader.readAsDataURL(file);
+                      const url = await uploadFile(file, 'principal');
+                      setPrincipalForm((prev) => ({ ...prev, photoUrl: url }));
                     }
                   }}
                 />
@@ -315,7 +311,7 @@ export default function AdminGovernancePage() {
               <button 
                 onClick={() => handleOpenEdit(item)}
                 className="btn-outline-white" 
-                style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem', color: '#062a36', borderColor: '#cbd5e1' }}
+                style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem', color: '#592106', borderColor: '#cbd5e1' }}
               >
                 Edit Member Details
               </button>

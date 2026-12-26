@@ -22,7 +22,7 @@ export default function SignaturePad({ value, onChange, label = 'Candidate Signa
     ctx.lineWidth = 2;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#062a36';
+    ctx.strokeStyle = '#592106';
   }, [mode]);
 
   const getCoordinates = (e) => {
@@ -128,12 +128,12 @@ export default function SignaturePad({ value, onChange, label = 'Candidate Signa
         <label style={{
           fontSize: '0.9rem',
           fontWeight: 800,
-          color: 'var(--primary-navy-dark, #062a36)',
+          color: 'var(--primary-navy-dark, #592106)',
           display: 'flex',
           alignItems: 'center',
           gap: '0.4rem'
         }}>
-          <PenTool size={16} color="var(--primary-navy, #0d5c75)" />
+          <PenTool size={16} color="var(--primary-navy, #472510)" />
           {label} <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
         </label>
 
@@ -150,7 +150,7 @@ export default function SignaturePad({ value, onChange, label = 'Candidate Signa
               border: 'none',
               cursor: 'pointer',
               background: mode === 'draw' ? '#ffffff' : 'transparent',
-              color: mode === 'draw' ? 'var(--primary-navy, #0d5c75)' : '#64748b',
+              color: mode === 'draw' ? 'var(--primary-navy, #472510)' : '#64748b',
               boxShadow: mode === 'draw' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
             }}
           >
@@ -167,7 +167,7 @@ export default function SignaturePad({ value, onChange, label = 'Candidate Signa
               border: 'none',
               cursor: 'pointer',
               background: mode === 'upload' ? '#ffffff' : 'transparent',
-              color: mode === 'upload' ? 'var(--primary-navy, #0d5c75)' : '#64748b',
+              color: mode === 'upload' ? 'var(--primary-navy, #472510)' : '#64748b',
               boxShadow: mode === 'upload' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
             }}
           >
@@ -269,7 +269,7 @@ export default function SignaturePad({ value, onChange, label = 'Candidate Signa
                     style={{
                       fontSize: '0.78rem',
                       fontWeight: 700,
-                      color: 'var(--primary-navy, #0d5c75)',
+                      color: 'var(--primary-navy, #472510)',
                       background: '#e0f2fe',
                       border: '1px solid #bae6fd',
                       padding: '0.35rem 0.75rem',
@@ -310,7 +310,7 @@ export default function SignaturePad({ value, onChange, label = 'Candidate Signa
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   style={{
-                    background: 'var(--primary-navy, #0d5c75)',
+                    background: 'var(--primary-navy, #472510)',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '6px',

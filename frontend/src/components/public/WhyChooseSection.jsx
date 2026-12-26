@@ -22,7 +22,7 @@ export default function WhyChooseSection() {
   ];
 
   return (
-    <section className="section why-iifccms-unified-section" id="why-iifccms" style={{ background: '#eaffef' }}>
+    <section className="section why-iifccms-unified-section theme-light-band" id="why-iifccms">
       <div className="container">
         {/* Top Header (Centered Flanked Design matching benchmark) */}
         <div className="landing-section-header">

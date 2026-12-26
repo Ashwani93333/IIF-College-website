@@ -1,10 +1,83 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useMemo } from 'react';
 import {
   student1, student3, student5, student7,
   student10, student12, student15
 } from '../../assets/assetImages';
+import { useApp } from '../../context/AppContext';
+
+// Original editorial testimonials, used only as a fallback when the backend
+// has no published testimonials yet. Everything editable from the admin panel
+// is served from the database and overrides these entries at runtime.
+const DEFAULT_TESTIMONIALS = [
+  {
+    id: 'default-1',
+    category: "Student",
+    name: "Yashi",
+    designation: "B.Com Honors Scholar",
+    tag: "Student • Academic Excellence",
+    photo: student1,
+    quote: "The personalized mentorship, smart finance labs, and dedicated faculty have exceeded all my academic expectations."
+  },
+  {
+    id: 'default-2',
+    category: "Alumni",
+    name: "Hemant Katyal",
+    designation: "Founder Dhangaurd, Dubai",
+    tag: "Alumni • FinTech Entrepreneur",
+    photo: student3,
+    quote: "IIFCCMS provides an exceptional learning ecosystem that instills corporate leadership and global financial acumen."
+  },
+  {
+    id: 'default-3',
+    category: "Dignitary",
+    name: "D. Sankaran",
+    designation: "Head HR – Grindwell Norton (Saint-Gobain)",
+    tag: "Corporate Recruiter Partner",
+    photo: student5,
+    quote: "We deeply appreciate the high caliber, disciplined professional conduct, and analytical rigor of IIFCCMS scholars."
+  },
+  {
+    id: 'default-4',
+    category: "Employer",
+    name: "Reshmi Menon",
+    designation: "Early Talent Lead – Palo Alto",
+    tag: "Corporate Talent Lead",
+    photo: student7,
+    quote: "Students are trained in the latest accounting and management methodologies, making them immediate industry contributors."
+  },
+  {
+    id: 'default-5',
+    category: "Alumni",
+    name: "Nitin Sharma",
+    designation: "Sr. Director & Solutions Architect, USA",
+    tag: "Alumni • Tech & Strategy",
+    photo: student10,
+    quote: "I attribute much of my international career trajectory to the sound fundamentals and research-oriented pedagogy here."
+  },
+  {
+    id: 'default-6',
+    category: "Dignitary",
+    name: "Padmashri Late Dr. Pritam Singh",
+    designation: "Former Dean of IIM Bangalore",
+    tag: "Distinguished Academician",
+    photo: student12,
+    quote: "An esteemed institution that sculpts future financial leaders, ethical managers, and visionary corporate contributors."
+  },
+  {
+    id: 'default-7',
+    category: "Employer",
+    name: "Shipra Pandit",
+    designation: "Director - HR at JUSPAY",
+    tag: "FinTech Industry Leader",
+    photo: student15,
+    quote: "Recruiting from IIFCCMS has always been rewarding due to their solid domain knowledge, integrity, and disciplined conduct."
+  }
+];
+
+const FALLBACK_PHOTOS = [student1, student3, student5, student7, student10, student12, student15];
 
 export default function TestimonialsSection() {
+  const { testimonials: apiTestimonials } = useApp();
   const scrollRef = useRef(null);
   const groupRef = useRef(null);
   const loopRef = useRef(0);
@@ -12,77 +85,24 @@ export default function TestimonialsSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
-  // Authentic testimonials with IIFCCMS branding & student photographs
-  const defaultTestimonials = [
-    {
-      id: 1,
-      category: "Student",
-      name: "Yashi",
-      designation: "B.Com Honors Scholar",
-      tag: "Student • Academic Excellence",
-      photo: student1,
-      quote: "The personalized mentorship, smart finance labs, and dedicated faculty have exceeded all my academic expectations."
-    },
-    {
-      id: 2,
-      category: "Alumni",
-      name: "Hemant Katyal",
-      designation: "Founder Dhangaurd, Dubai",
-      tag: "Alumni • FinTech Entrepreneur",
-      photo: student3,
-      quote: "IIFCCMS provides an exceptional learning ecosystem that instills corporate leadership and global financial acumen."
-    },
-    {
-      id: 3,
-      category: "Dignitary",
-      name: "D. Sankaran",
-      designation: "Head HR – Grindwell Norton (Saint-Gobain)",
-      tag: "Corporate Recruiter Partner",
-      photo: student5,
-      quote: "We deeply appreciate the high caliber, disciplined professional conduct, and analytical rigor of IIFCCMS scholars."
-    },
-    {
-      id: 4,
-      category: "Employer",
-      name: "Reshmi Menon",
-      designation: "Early Talent Lead – Palo Alto",
-      tag: "Corporate Talent Lead",
-      photo: student7,
-      quote: "Students are trained in the latest accounting and management methodologies, making them immediate industry contributors."
-    },
-    {
-      id: 5,
-      category: "Alumni",
-      name: "Nitin Sharma",
-      designation: "Sr. Director & Solutions Architect, USA",
-      tag: "Alumni • Tech & Strategy",
-      photo: student10,
-      quote: "I attribute much of my international career trajectory to the sound fundamentals and research-oriented pedagogy here."
-    },
-    {
-      id: 6,
-      category: "Dignitary",
-      name: "Padmashri Late Dr. Pritam Singh",
-      designation: "Former Dean of IIM Bangalore",
-      tag: "Distinguished Academician",
-      photo: student12,
-      quote: "An esteemed institution that sculpts future financial leaders, ethical managers, and visionary corporate contributors."
-    },
-    {
-      id: 7,
-      category: "Employer",
-      name: "Shipra Pandit",
-      designation: "Director - HR at JUSPAY",
-      tag: "FinTech Industry Leader",
-      photo: student15,
-      quote: "Recruiting from IIFCCMS has always been rewarding due to their solid domain knowledge, integrity, and disciplined conduct."
-    }
-  ];
+  // Published testimonials come from the admin-managed database records.
+  // When none are available yet (e.g. fresh install), keep the original
+  // editorial cards as a graceful fallback.
+  const testimonials = useMemo(() => {
+    const active = Array.isArray(apiTestimonials)
+      ? apiTestimonials.filter(t => t.isActive !== false)
+      : [];
+    const source = active.length ? active : DEFAULT_TESTIMONIALS;
 
-  // Authentic student portraits are imported from
-  // assets/web photographs/STUDENTS so the landing page never falls back
-  // to stale or external image URLs.
-  const testimonials = defaultTestimonials;
+    return source.map((item, index) => ({
+      id: item.id ?? `testimonial-${index}`,
+      category: item.category || item.roleOrCategory || 'Student',
+      name: item.name || item.studentName || 'Student',
+      designation: item.designation || item.companyOrDesignation || item.programme || '',
+      photo: item.photo || item.photoUrl || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length],
+      quote: item.quote || item.quoteText || ''
+    }));
+  }, [apiTestimonials]);
 
   // Honour the user's reduced-motion preference
   useEffect(() => {
@@ -154,6 +174,8 @@ export default function TestimonialsSection() {
     return () => cancelAnimationFrame(rafId);
   }, [reduceMotion]);
 
+  if (!testimonials.length) return null;
+
   const renderCard = (item) => (
     <article
       key={item.id}
@@ -182,7 +204,7 @@ export default function TestimonialsSection() {
   );
 
   return (
-    <section className="section testimonials-auto-slider-section" id="testimonials" style={{ background: '#eaffef' }}>
+    <section className="section testimonials-auto-slider-section theme-plum-band" id="testimonials">
       <div className="container">
         {/* Section Heading (Centered Flanked Design matching benchmark) */}
         <div className="landing-section-header">

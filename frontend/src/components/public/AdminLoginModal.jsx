@@ -2,16 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { 
-  Lock, Mail, KeyRound, ArrowRight, X, Eye, EyeOff, 
+  Lock, Mail, ArrowRight, X, Eye, EyeOff, 
   UserCheck, LogOut, CheckCircle2 
 } from 'lucide-react';
 
 export default function AdminLoginModal({ isOpen, onClose }) {
-  const { login, logout, isAuthenticated, currentUser, demoAccounts, authError, setAuthError } = useAuth();
+  const { login, logout, isAuthenticated, currentUser, authError, setAuthError } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("admin@iifccms.edu.in");
-  const [password, setPassword] = useState("Admin@2026!Secure");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [localError, setLocalError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -35,13 +35,13 @@ export default function AdminLoginModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLocalError("");
     setIsSubmitting(true);
 
     try {
-      const res = login(email, password);
+      const res = await login(email, password);
       if (res.success) {
         onClose();
         navigate('/admin/dashboard');
@@ -50,18 +50,6 @@ export default function AdminLoginModal({ isOpen, onClose }) {
       }
     } finally {
       setIsSubmitting(false);
-    }
-  };
-
-  const handleQuickLogin = (account) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    setLocalError("");
-    setAuthError("");
-    const res = login(account.email, account.password);
-    if (res.success) {
-      onClose();
-      navigate('/admin/dashboard');
     }
   };
 
@@ -106,7 +94,7 @@ export default function AdminLoginModal({ isOpen, onClose }) {
             /* State: User is Already Logged In */
             <div className="admin-logged-in-box">
               <div className="logged-in-avatar">
-                <UserCheck size={32} color="#0d5c75" />
+                <UserCheck size={32} color="#472510" />
               </div>
               <h4 className="logged-in-name">{currentUser?.name || 'Authorized Staff'}</h4>
               <p className="logged-in-email">{currentUser?.email}</p>
@@ -151,9 +139,13 @@ export default function AdminLoginModal({ isOpen, onClose }) {
                       type="email"
                       required
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="admin@iifccms.edu.in"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (authError) setAuthError("");
+                      }}
+                      placeholder="Enter your official email"
                       className="admin-field-input"
+                      autoComplete="username"
                       autoFocus
                     />
                   </div>
@@ -168,9 +160,13 @@ export default function AdminLoginModal({ isOpen, onClose }) {
                       type={showPassword ? 'text' : 'password'}
                       required
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter password"
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        if (authError) setAuthError("");
+                      }}
+                      placeholder="Enter your password"
                       className="admin-field-input password-input"
+                      autoComplete="current-password"
                     />
                     <button
                       type="button"
@@ -193,31 +189,9 @@ export default function AdminLoginModal({ isOpen, onClose }) {
                 </button>
               </form>
 
-              {/* 1-Click Fast Access Demo Credentials */}
-              <div className="admin-demo-access-panel">
-                <div className="demo-access-header">
-                  <KeyRound size={14} color="#c59b27" />
-                  <span>1-Click Fast Access Demo Credentials</span>
-                </div>
-
-                <div className="demo-accounts-list">
-                  {demoAccounts.map((acc, index) => (
-                    <button
-                      key={index}
-                      type="button"
-                      onClick={() => handleQuickLogin(acc)}
-                      className="demo-account-pill-btn"
-                      title={`Click to log in instantly as ${acc.roleLabel}`}
-                    >
-                      <div className="demo-pill-info">
-                        <span className="demo-pill-role">{acc.roleLabel}</span>
-                        <span className="demo-pill-email">{acc.email}</span>
-                      </div>
-                      <ArrowRight size={14} className="demo-pill-arrow" />
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <p style={{ marginTop: '1rem', fontSize: '0.75rem', color: '#64748b', textAlign: 'center', lineHeight: 1.5 }}>
+                Authorized staff only. Access is monitored and protected by secure authentication.
+              </p>
             </>
           )}
         </div>

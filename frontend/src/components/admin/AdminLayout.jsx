@@ -25,10 +25,10 @@ export default function AdminLayout() {
         <div className="admin-sidebar-top">
           <div className="admin-brand">
             <svg viewBox="0 0 100 100" width="38" height="38">
-              <circle cx="50" cy="50" r="46" fill="#0d5c75" stroke="#c59b27" strokeWidth="4"/>
+              <circle cx="50" cy="50" r="46" fill="#472510" stroke="#f5c349" strokeWidth="4"/>
               <path d="M26 62 Q 50 56 50 36 Q 50 56 74 62 L 74 66 Q 50 60 50 40 Q 50 60 26 66 Z" fill="#ffffff"/>
-              <path d="M50 20 Q 54 28 50 34 Q 46 28 50 20 Z" fill="#dfb235"/>
-              <text x="50" y="90" fontFamily="'Plus Jakarta Sans', sans-serif" fontSize="8" fontWeight="bold" fill="#ffffff" textAnchor="middle">ADMIN</text>
+              <path d="M50 20 Q 54 28 50 34 Q 46 28 50 20 Z" fill="#ffcc4e"/>
+              <text x="50" y="90" fontFamily="'Lato', sans-serif" fontSize="8" fontWeight="bold" fill="#ffffff" textAnchor="middle">ADMIN</text>
             </svg>
             <div>
               <h2>IIFCCMS Portal</h2>

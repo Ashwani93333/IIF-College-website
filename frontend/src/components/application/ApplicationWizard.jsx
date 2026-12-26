@@ -8,6 +8,7 @@ import {
 import SignaturePad from './SignaturePad';
 import ApplicationPrint, { WEIGHTAGE_OPTIONS } from './ApplicationPrint';
 import { downloadPdf, generatePdfBlob } from '../../utils/pdfGenerator';
+import { useApp } from '../../context/AppContext';
 
 
 
@@ -97,6 +98,7 @@ export const INITIAL_FORM_DATA = {
 };
 
 export default function ApplicationWizard({ onFinalSubmit }) {
+  const { courses } = useApp();
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState({});
@@ -107,6 +109,21 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
   const offscreenPrintRef = useRef(null);
   const photoInputRef = useRef(null);
+
+  // Programme choices are driven by the courses configured in the admin panel.
+  const programmeOptions = (courses && courses.length
+    ? courses.map(course => ({
+        value: course.code || course.courseCode,
+        label: course.code || course.courseCode,
+        subtitle: course.dept
+          ? course.dept.charAt(0) + course.dept.slice(1).toLowerCase()
+          : (course.title || 'Degree Programme')
+      }))
+    : [
+        { value: 'BBA', label: 'BBA', subtitle: 'Management' },
+        { value: 'B.Com', label: 'B.Com', subtitle: 'Commerce' },
+        { value: 'B.A.', label: 'B.A.', subtitle: 'Bachelor of Arts' }
+      ]);
 
   // Ensure no stored draft persists; every session and refresh starts fresh
   useEffect(() => {
@@ -275,14 +292,27 @@ export default function ApplicationWizard({ onFinalSubmit }) {
   };
 
   // Step Validation
-  const validateStep = (stepNumber) => {
+  const computeStepErrors = (stepNumber) => {
     const newErrors = {};
 
     if (stepNumber === 1) {
-      if (!formData.programme) newErrors.programme = 'Please select a programme (BBA, B.Com, or B.A.).';
+      if (!formData.academicSession) newErrors.academicSession = 'Academic session is required.';
+      if (!formData.programme) newErrors.programme = 'Please select a programme.';
+      if (!formData.writtenExam) newErrors.writtenExam = 'Please select an admission pathway.';
+      if (formData.writtenExam && formData.writtenExam !== 'DIRECT') {
+        if (!formData.examRollNo || !formData.examRollNo.trim()) {
+          newErrors.examRollNo = 'Entrance exam roll number is required.';
+        }
+        if (!formData.examScore || !String(formData.examScore).trim()) {
+          newErrors.examScore = 'Entrance exam score / percentile is required.';
+        }
+      }
     }
 
     if (stepNumber === 2) {
+      if (!formData.photoUrl) {
+        newErrors.photoUrl = 'Candidate passport size photograph is required.';
+      }
       if (!formData.fullName || formData.fullName.trim().length < 2) {
         newErrors.fullName = 'Full Name is required (letters and spaces).';
       }
@@ -296,21 +326,25 @@ export default function ApplicationWizard({ onFinalSubmit }) {
         newErrors.dob = 'Valid Date of Birth is required.';
       } else {
         const birthYear = new Date(formData.dob).getFullYear();
-        if (birthYear > new Date().getFullYear()) {
-          newErrors.dob = 'Date of birth cannot be in the future.';
+        const currentYear = new Date().getFullYear();
+        if (birthYear > currentYear || currentYear - birthYear < 14) {
+          newErrors.dob = 'Please enter a valid Date of Birth (candidate must be at least 14 years old).';
         }
       }
-      if (!formData.nationality) newErrors.nationality = 'Nationality is required.';
+      if (!formData.nationality || !formData.nationality.trim()) {
+        newErrors.nationality = 'Nationality is required.';
+      }
+      if (!formData.gender) newErrors.gender = 'Gender is required.';
     }
 
     if (stepNumber === 3) {
       if (!formData.mailingAddress || formData.mailingAddress.trim().length < 8) {
         newErrors.mailingAddress = 'Please provide full mailing address with city & PIN.';
       }
-      if (!formData.permanentAddress && !formData.sameAsMailing) {
-        newErrors.permanentAddress = 'Permanent address is required.';
+      if (!formData.sameAsMailing && (!formData.permanentAddress || formData.permanentAddress.trim().length < 8)) {
+        newErrors.permanentAddress = 'Permanent address is required (or check "Same as Mailing Address").';
       }
-      if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
         newErrors.email = 'Valid email address is required.';
       }
       if (!formData.mobile || !/^[6-9]\d{9}$/.test(formData.mobile.replace(/\D/g, ''))) {
@@ -319,32 +353,74 @@ export default function ApplicationWizard({ onFinalSubmit }) {
     }
 
     if (stepNumber === 4) {
-      // Check 10th and 12th year / percent
-      const ex10 = formData.examinations[0];
-      if (ex10 && ex10.year && (isNaN(ex10.year) || ex10.year.length !== 4)) {
-        newErrors.exam10Year = 'Year of passing must be a 4-digit year.';
+      const ex10 = formData.examinations?.[0];
+      const ex12 = formData.examinations?.[1];
+      if (!ex10 || !ex10.board?.trim() || !ex10.year?.trim() || !ex10.percentage?.toString().trim()) {
+        newErrors.exam10 = '10th / Secondary board, passing year, and percentage are required.';
+      } else {
+        if (isNaN(ex10.year) || ex10.year.trim().length !== 4) {
+          newErrors.exam10Year = '10th year of passing must be a 4-digit year.';
+        }
+        if (isNaN(ex10.percentage) || Number(ex10.percentage) > 100 || Number(ex10.percentage) < 0) {
+          newErrors.exam10Pct = '10th percentage must be between 0 and 100.';
+        }
       }
-      if (ex10 && ex10.percentage && (isNaN(ex10.percentage) || Number(ex10.percentage) > 100 || Number(ex10.percentage) < 0)) {
-        newErrors.exam10Pct = 'Percentage must be between 0 and 100.';
+
+      if (!ex12 || !ex12.board?.trim() || !ex12.year?.trim() || !ex12.percentage?.toString().trim()) {
+        newErrors.exam12 = '12th / Sr. Sec. board, passing year, and percentage are required.';
+      } else {
+        if (isNaN(ex12.year) || ex12.year.trim().length !== 4) {
+          newErrors.exam12Year = '12th year of passing must be a 4-digit year.';
+        }
+        if (isNaN(ex12.percentage) || Number(ex12.percentage) > 100 || Number(ex12.percentage) < 0) {
+          newErrors.exam12Pct = '12th percentage must be between 0 and 100.';
+        }
+      }
+
+      if (formData.hasOccupation) {
+        const hasValidOcc = (formData.occupations || []).some(o => o.employer?.trim() && o.designation?.trim());
+        if (!hasValidOcc) {
+          newErrors.occupations = 'Please enter at least one employer & designation, or uncheck prior work experience.';
+        }
       }
     }
 
     if (stepNumber === 5) {
-      if (!formData.amountPaid) {
+      if (!formData.paymentMode) {
+        newErrors.paymentMode = 'Remittance mode is required.';
+      }
+      if (!formData.paymentDate) {
+        newErrors.paymentDate = 'Remittance date is required.';
+      }
+      if (!formData.amountPaid || isNaN(formData.amountPaid) || Number(formData.amountPaid) <= 0) {
         newErrors.amountPaid = 'Application fee remittance amount is required (₹1000).';
       }
-      if (formData.aadharNumber) {
-        const cleanAadhaar = formData.aadharNumber.replace(/\D/g, '');
-        if (cleanAadhaar.length !== 12) {
-          newErrors.aadharNumber = 'Aadhaar Number must be exactly 12 digits.';
+      if (formData.paymentMode !== 'CASH') {
+        if (!formData.bankName || !formData.bankName.trim()) {
+          newErrors.bankName = 'Bank name is required for online / DD remittance.';
         }
+        if (!formData.txnRefNumber || !formData.txnRefNumber.trim()) {
+          newErrors.txnRefNumber = 'Transaction / UTR / DD reference number is required.';
+        }
+      }
+      const cleanAadhaar = (formData.aadharNumber || '').replace(/\D/g, '');
+      if (cleanAadhaar.length !== 12) {
+        newErrors.aadharNumber = 'Valid 12-digit Aadhaar Number is required.';
+      }
+      if (!formData.category) {
+        newErrors.category = 'Social reservation category is required.';
       }
     }
 
     if (stepNumber === 6) {
       const words = getWordCount(formData.statementOfPurpose);
-      if (words > 100) {
+      if (words === 0) {
+        newErrors.statementOfPurpose = 'Please write a brief statement of purpose (up to 100 words).';
+      } else if (words > 100) {
         newErrors.statementOfPurpose = `Response exceeds 100 words (currently ${words} words). Please shorten your statement.`;
+      }
+      if (!formData.ref1Name || !formData.ref1Name.trim() || !formData.ref1Contact || !formData.ref1Contact.trim()) {
+        newErrors.ref1 = 'Reference Contact 1 (Full Name and Email/Mobile) is required.';
       }
     }
 
@@ -355,8 +431,16 @@ export default function ApplicationWizard({ onFinalSubmit }) {
       if (!formData.signatureUrl) {
         newErrors.signatureUrl = 'Candidate signature is required to generate the official application form.';
       }
+      if (!formData.declarationDate) {
+        newErrors.declarationDate = 'Declaration date is required.';
+      }
     }
 
+    return newErrors;
+  };
+
+  const validateStep = (stepNumber) => {
+    const newErrors = computeStepErrors(stepNumber);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -365,15 +449,35 @@ export default function ApplicationWizard({ onFinalSubmit }) {
     if (validateStep(currentStep)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(prev => Math.min(prev + 1, STEPS.length));
+    } else {
+      window.scrollTo({ top: 120, behavior: 'smooth' });
     }
   };
 
   const handleBack = () => {
+    setErrors({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setCurrentStep(prev => Math.max(prev - 1, 1));
   };
 
   const jumpToStep = (stepId) => {
+    if (stepId <= currentStep) {
+      setErrors({});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setCurrentStep(stepId);
+      return;
+    }
+    // Block jumping ahead unless every intermediate step is valid
+    for (let step = currentStep; step < stepId; step += 1) {
+      const stepErrors = computeStepErrors(step);
+      if (Object.keys(stepErrors).length > 0) {
+        setCurrentStep(step);
+        setErrors(stepErrors);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+        return;
+      }
+    }
+    setErrors({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setCurrentStep(stepId);
   };
@@ -454,7 +558,15 @@ export default function ApplicationWizard({ onFinalSubmit }) {
   // Final Online Submission Handler
   const handleFinalSubmitForm = async (e) => {
     if (e) e.preventDefault();
-    if (!validateStep(7)) return;
+    for (let step = 1; step <= STEPS.length; step += 1) {
+      const stepErrors = computeStepErrors(step);
+      if (Object.keys(stepErrors).length > 0) {
+        setCurrentStep(step);
+        setErrors(stepErrors);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+        return;
+      }
+    }
 
     setIsDownloadingPdf(true);
     setDownloadProgressText('Finalizing application dossier and generating PDF copy...');
@@ -472,11 +584,12 @@ export default function ApplicationWizard({ onFinalSubmit }) {
         }
 
         if (onFinalSubmit) {
-          onFinalSubmit(formData, pdfBlob);
+          setDownloadProgressText('Submitting your application to IIFCCMS Admissions Secretariat...');
+          await onFinalSubmit(formData, pdfBlob);
         }
       } catch (err) {
         console.error('Submission PDF processing error:', err);
-        if (onFinalSubmit) onFinalSubmit(formData, null);
+        if (onFinalSubmit) await onFinalSubmit(formData, null);
       } finally {
         setIsDownloadingPdf(false);
         setDownloadProgressText('');
@@ -506,37 +619,73 @@ export default function ApplicationWizard({ onFinalSubmit }) {
         </div>
       </div>
 
-      {/* PDF Generation Loading Overlay */}
+      {/* Professional Institutional Submitting & PDF Generation Overlay */}
       {isDownloadingPdf && (
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(6, 42, 54, 0.75)',
-          backdropFilter: 'blur(4px)',
+          backgroundColor: 'rgba(65, 27, 4, 0.82)',
+          backdropFilter: 'blur(8px)',
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 99999,
-          color: '#ffffff',
-          padding: '1.5rem',
-          textAlign: 'center'
+          padding: '1.5rem'
         }}>
           <div style={{
-            width: '60px',
-            height: '60px',
-            borderRadius: '50%',
-            border: '4px solid rgba(255,255,255,0.2)',
-            borderTopColor: 'var(--accent-gold, #c59b27)',
-            animation: 'spin 1s linear infinite',
-            marginBottom: '1rem'
-          }} />
-          <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>
-            {downloadProgressText || 'Processing Application PDF...'}
-          </h3>
-          <p style={{ fontSize: '0.88rem', color: '#cbd5e1', maxWidth: '420px', margin: 0 }}>
-            Rendering official 2-page A4 dossier using the college typographic layout. Please hold on...
-          </p>
+            background: '#ffffff',
+            borderRadius: '16px',
+            maxWidth: '460px',
+            width: '100%',
+            overflow: 'hidden',
+            boxShadow: '0 24px 56px rgba(0, 0, 0, 0.45)',
+            border: '1.5px solid #f6c449',
+            textAlign: 'center'
+          }}>
+            <div style={{
+              background: 'linear-gradient(90deg, #472510 0%, #592106 50%, #411b04 100%)',
+              padding: '1rem 1.5rem',
+              borderBottom: '2px solid #f6c449',
+              color: '#ffffff',
+              fontFamily: 'var(--sg-heading-font, "Open Sans", sans-serif)',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase'
+            }}>
+              IIF College of Commerce &amp; Management Studies
+            </div>
+            <div style={{ padding: '2rem 1.75rem' }}>
+              <div style={{
+                width: '58px',
+                height: '58px',
+                borderRadius: '50%',
+                border: '4px solid #f1f2f2',
+                borderTopColor: '#592106',
+                borderRightColor: '#f6c449',
+                animation: 'spin 0.9s linear infinite',
+                margin: '0 auto 1.25rem'
+              }} />
+              <h3 style={{
+                fontFamily: 'var(--sg-heading-font, "Open Sans", sans-serif)',
+                fontSize: '1.2rem',
+                fontWeight: 700,
+                color: '#472510',
+                margin: '0 0 0.5rem 0'
+              }}>
+                {downloadProgressText || 'Processing Application Dossier...'}
+              </h3>
+              <p style={{
+                fontFamily: 'var(--sg-body-font, "Lato", sans-serif)',
+                fontSize: '0.9rem',
+                color: '#475569',
+                lineHeight: 1.55,
+                margin: 0
+              }}>
+                Preparing your official 2-page A4 application dossier and syncing with the Admissions Secretariat. Please wait...
+              </p>
+            </div>
+          </div>
         </div>
       )}
 
@@ -558,14 +707,14 @@ export default function ApplicationWizard({ onFinalSubmit }) {
           <div style={{
             fontSize: '0.75rem',
             fontWeight: 800,
-            color: 'var(--primary-navy, #0d5c75)',
+            color: 'var(--primary-navy, #472510)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
             marginBottom: '0.2rem'
           }}>
             Institutional Admissions 2026–2027
           </div>
-          <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)' }}>
+          <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)' }}>
             Online Application &amp; Registration Portal
           </div>
           <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.2rem' }}>
@@ -580,8 +729,8 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             title="Download the official blank 2-page form for offline filling or reference"
             style={{
               background: '#f8fafc',
-              border: '1.5px solid var(--primary-navy, #0d5c75)',
-              color: 'var(--primary-navy, #0d5c75)',
+              border: '1.5px solid var(--primary-navy, #472510)',
+              color: 'var(--primary-navy, #472510)',
               borderRadius: '8px',
               padding: '0.55rem 1rem',
               fontWeight: 800,
@@ -620,7 +769,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{
-              background: 'var(--primary-navy-dark, #062a36)',
+              background: 'var(--primary-navy-dark, #592106)',
               color: '#ffffff',
               fontSize: '0.78rem',
               fontWeight: 900,
@@ -629,7 +778,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             }}>
               Step {currentStep} of {STEPS.length}
             </span>
-            <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)' }}>
+            <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)' }}>
               {STEPS[currentStep - 1].title}
             </span>
           </div>
@@ -656,7 +805,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                 onClick={() => jumpToStep(s.id)}
                 style={{
                   background: isCurrent 
-                    ? 'var(--primary-navy, #0d5c75)' 
+                    ? 'var(--primary-navy, #472510)' 
                     : isCompleted 
                     ? '#dcfce7' 
                     : '#f1f5f9',
@@ -666,7 +815,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                     ? '#15803d' 
                     : '#64748b',
                   border: isCurrent 
-                    ? '2px solid var(--accent-gold, #c59b27)' 
+                    ? '2px solid var(--accent-gold, #f5c349)' 
                     : isCompleted 
                     ? '1.5px solid #86efac' 
                     : '1px solid #e2e8f0',
@@ -737,7 +886,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 1 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Academic Session &amp; Degree Programme Selection
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -747,7 +896,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '1.5rem' }}>
               {/* Academic Session */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.4rem' }}>
                   Academic Session <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <select
@@ -774,78 +923,40 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
               {/* Programme Choice */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.4rem' }}>
                   Regular UG Programme <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.75rem', marginTop: '0.5rem' }}>
-                  <label style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
-                    padding: '0.75rem 0.85rem',
-                    border: formData.programme === 'BBA' ? '2px solid var(--primary-navy, #0d5c75)' : '1px solid #cbd5e1',
-                    borderRadius: '8px',
-                    background: formData.programme === 'BBA' ? '#f0fdf4' : '#f8fafc',
-                    cursor: 'pointer'
-                  }}>
-                    <input
-                      type="radio"
-                      name="programme"
-                      value="BBA"
-                      checked={formData.programme === 'BBA'}
-                      onChange={handleInputChange}
-                    />
-                    <div>
-                      <strong style={{ fontSize: '0.95rem', color: 'var(--primary-navy-dark, #062a36)' }}>BBA</strong>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Management</div>
-                    </div>
-                  </label>
-
-                  <label style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
-                    padding: '0.75rem 0.85rem',
-                    border: (formData.programme === 'B.Com' || formData.programme === 'BCom') ? '2px solid var(--primary-navy, #0d5c75)' : '1px solid #cbd5e1',
-                    borderRadius: '8px',
-                    background: (formData.programme === 'B.Com' || formData.programme === 'BCom') ? '#f0fdf4' : '#f8fafc',
-                    cursor: 'pointer'
-                  }}>
-                    <input
-                      type="radio"
-                      name="programme"
-                      value="B.Com"
-                      checked={formData.programme === 'B.Com' || formData.programme === 'BCom'}
-                      onChange={handleInputChange}
-                    />
-                    <div>
-                      <strong style={{ fontSize: '0.95rem', color: 'var(--primary-navy-dark, #062a36)' }}>B.Com</strong>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Commerce</div>
-                    </div>
-                  </label>
-
-                  <label style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
-                    padding: '0.75rem 0.85rem',
-                    border: (formData.programme === 'B.A.' || formData.programme === 'BA') ? '2px solid var(--primary-navy, #0d5c75)' : '1px solid #cbd5e1',
-                    borderRadius: '8px',
-                    background: (formData.programme === 'B.A.' || formData.programme === 'BA') ? '#f0fdf4' : '#f8fafc',
-                    cursor: 'pointer'
-                  }}>
-                    <input
-                      type="radio"
-                      name="programme"
-                      value="B.A."
-                      checked={formData.programme === 'B.A.' || formData.programme === 'BA'}
-                      onChange={handleInputChange}
-                    />
-                    <div>
-                      <strong style={{ fontSize: '0.95rem', color: 'var(--primary-navy-dark, #062a36)' }}>B.A.</strong>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Bachelor of Arts</div>
-                    </div>
-                  </label>
+                  {programmeOptions.map(option => {
+                    const isSelected = formData.programme === option.value;
+                    return (
+                      <label
+                        key={option.value}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.6rem',
+                          padding: '0.75rem 0.85rem',
+                          border: isSelected ? '2px solid var(--primary-navy, #472510)' : '1px solid #cbd5e1',
+                          borderRadius: '8px',
+                          background: isSelected ? '#f0fdf4' : '#f8fafc',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="programme"
+                          value={option.value}
+                          checked={isSelected}
+                          onChange={handleInputChange}
+                        />
+                        <div>
+                          <strong style={{ fontSize: '0.95rem', color: 'var(--primary-navy-dark, #592106)' }}>{option.label}</strong>
+                          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{option.subtitle}</div>
+                        </div>
+                      </label>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -858,7 +969,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               padding: '1.25rem',
               marginBottom: '1.5rem'
             }}>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.5rem' }}>
+              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.5rem' }}>
                 11. Written Examination / Admission Pathway <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
               </label>
               <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
@@ -943,7 +1054,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 2 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Personal Details &amp; Identification
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -988,7 +1099,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div style={{ flex: 1, minWidth: '220px' }}>
-                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.2rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.2rem' }}>
                   Candidate Passport Size Photograph
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.65rem' }}>
@@ -998,7 +1109,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                   type="button"
                   onClick={() => photoInputRef.current?.click()}
                   style={{
-                    background: 'var(--primary-navy, #0d5c75)',
+                    background: 'var(--primary-navy, #472510)',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '6px',
@@ -1025,7 +1136,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
             {/* Candidate Name */}
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                 1. Candidate's Full Name (In Capitals) <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
               </label>
               <div style={{ display: 'flex', gap: '0.65rem' }}>
@@ -1073,7 +1184,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* Parents Details */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   2. Father's / Husband's Name <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <input
@@ -1108,7 +1219,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   3. Mother's Name &amp; Profession <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <input
@@ -1146,7 +1257,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* Nationality, Marital, DOB, Gender */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   4. Nationality <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <input
@@ -1164,7 +1275,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   5. Marital Status
                 </label>
                 <select
@@ -1185,7 +1296,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   6. Date of Birth <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <input
@@ -1204,7 +1315,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   Age (Years)
                 </label>
                 <input
@@ -1225,7 +1336,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   Gender
                 </label>
                 <select
@@ -1254,7 +1365,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 3 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Address &amp; Contact Details
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -1263,7 +1374,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
             {/* Mailing Address */}
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                 7. Mailing Address (In Capitals) <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
               </label>
               <textarea
@@ -1292,10 +1403,10 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* Permanent Address with Same As Mailing Checkbox */}
             <div style={{ marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)' }}>
+                <label style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)' }}>
                   8. Permanent Address <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#0d5c75', cursor: 'pointer', fontWeight: 700 }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#472510', cursor: 'pointer', fontWeight: 700 }}>
                   <input
                     type="checkbox"
                     name="sameAsMailing"
@@ -1328,7 +1439,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* Electronic Contacts */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   Candidate E-mail ID <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <input
@@ -1353,7 +1464,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   Mobile Number (Candidate) <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <input
@@ -1379,7 +1490,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   Alternate / Parent Phone
                 </label>
                 <input
@@ -1406,7 +1517,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 4 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Academic Qualifications &amp; Prior Experience
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -1502,7 +1613,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                 gap: '0.35rem',
                 fontSize: '0.82rem',
                 fontWeight: 700,
-                color: 'var(--primary-navy, #0d5c75)',
+                color: 'var(--primary-navy, #472510)',
                 background: '#f0fdf4',
                 border: '1px dashed #86efac',
                 padding: '0.45rem 0.85rem',
@@ -1522,7 +1633,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               padding: '1.25rem'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
-                <label style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)' }}>
+                <label style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)' }}>
                   10. Occupation &amp; Employment History (If any)
                 </label>
                 <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#475569', cursor: 'pointer' }}>
@@ -1578,7 +1689,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                     style={{
                       fontSize: '0.78rem',
                       fontWeight: 700,
-                      color: 'var(--primary-navy, #0d5c75)',
+                      color: 'var(--primary-navy, #472510)',
                       background: '#ffffff',
                       border: '1px solid #cbd5e1',
                       padding: '0.35rem 0.75rem',
@@ -1603,7 +1714,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 5 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Fee Remittance, Identity &amp; Weightage Claimed
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -1618,7 +1729,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               padding: '1.25rem',
               marginBottom: '1.75rem'
             }}>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.75rem' }}>
+              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.75rem' }}>
                 12. Application Fee Remittance (₹1,000)
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
@@ -1684,7 +1795,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* Aadhaar, Sponsored & Category */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', marginBottom: '1.75rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   13. Aadhaar Number (12 Digits)
                 </label>
                 <input
@@ -1715,7 +1826,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   14. Social Reservation Category <span style={{ color: 'var(--danger-red, #ef4444)' }}>*</span>
                 </label>
                 <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
@@ -1726,7 +1837,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                       gap: '0.4rem',
                       padding: '0.5rem 0.85rem',
                       borderRadius: '8px',
-                      border: formData.category === cat ? '2px solid var(--primary-navy, #0d5c75)' : '1px solid #cbd5e1',
+                      border: formData.category === cat ? '2px solid var(--primary-navy, #472510)' : '1px solid #cbd5e1',
                       background: formData.category === cat ? '#f0fdf4' : '#ffffff',
                       cursor: 'pointer',
                       fontWeight: 700,
@@ -1746,7 +1857,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                   Sponsored / Foreign Category?
                 </label>
                 <label style={{
@@ -1781,7 +1892,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               <div style={{
                 fontSize: '0.92rem',
                 fontWeight: 900,
-                color: 'var(--primary-navy-dark, #062a36)',
+                color: 'var(--primary-navy-dark, #592106)',
                 marginBottom: '0.35rem'
               }}>
                 Weightage Claimed Under CCS University Regulations (Tick all that apply)
@@ -1831,7 +1942,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 6 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Part B: Supplementary Information &amp; References
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -1840,7 +1951,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
             {/* 14. Extracurricular */}
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                 14. Major Extracurricular Activities
               </label>
               <textarea
@@ -1855,7 +1966,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
             {/* 15. Distinctions & Awards */}
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                 15. Distinctions and Awards
               </label>
               <textarea
@@ -1871,7 +1982,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* 16. Why do you wish to join (Max 100 words with live counter) */}
             <div style={{ marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)' }}>
+                <label style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)' }}>
                   16. Why do you wish to join this programme? (Max 100 words)
                 </label>
                 <span style={{
@@ -1906,7 +2017,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
             {/* 17. Additional Info */}
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
                 17. Any additional information you wish to furnish
               </label>
               <textarea
@@ -1926,7 +2037,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               borderRadius: '12px',
               padding: '1.25rem'
             }}>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.25rem' }}>
+              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.25rem' }}>
                 18. Academic / Professional References (Two Contacts)
               </div>
               <p style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '1rem' }}>
@@ -1936,7 +2047,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
                 {/* Reference 1 */}
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '1rem' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--primary-navy, #0d5c75)', marginBottom: '0.65rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--primary-navy, #472510)', marginBottom: '0.65rem' }}>
                     Reference Contact 1
                   </div>
                   <input
@@ -1975,7 +2086,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
 
                 {/* Reference 2 */}
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '1rem' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--primary-navy, #0d5c75)', marginBottom: '0.65rem' }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--primary-navy, #472510)', marginBottom: '0.65rem' }}>
                     Reference Contact 2
                   </div>
                   <input
@@ -2021,7 +2132,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             ================================================================== */}
         {currentStep === 7 && (
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.35rem' }}>
               Final Review, Student Declaration &amp; Submission
             </h3>
             <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
@@ -2033,13 +2144,13 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               {/* Review Section 1 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <strong style={{ color: 'var(--primary-navy-dark, #062a36)', fontSize: '0.9rem' }}>
+                  <strong style={{ color: 'var(--primary-navy-dark, #592106)', fontSize: '0.9rem' }}>
                     1. Programme &amp; Academic Session
                   </strong>
                   <button
                     type="button"
                     onClick={() => jumpToStep(1)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #0d5c75)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #472510)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
                   >
                     Edit Step 1
                   </button>
@@ -2053,13 +2164,13 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               {/* Review Section 2 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <strong style={{ color: 'var(--primary-navy-dark, #062a36)', fontSize: '0.9rem' }}>
+                  <strong style={{ color: 'var(--primary-navy-dark, #592106)', fontSize: '0.9rem' }}>
                     2. Personal Details
                   </strong>
                   <button
                     type="button"
                     onClick={() => jumpToStep(2)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #0d5c75)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #472510)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
                   >
                     Edit Step 2
                   </button>
@@ -2077,13 +2188,13 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               {/* Review Section 3 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <strong style={{ color: 'var(--primary-navy-dark, #062a36)', fontSize: '0.9rem' }}>
+                  <strong style={{ color: 'var(--primary-navy-dark, #592106)', fontSize: '0.9rem' }}>
                     3. Contact Details
                   </strong>
                   <button
                     type="button"
                     onClick={() => jumpToStep(3)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #0d5c75)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #472510)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
                   >
                     Edit Step 3
                   </button>
@@ -2098,13 +2209,13 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               {/* Review Section 4 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <strong style={{ color: 'var(--primary-navy-dark, #062a36)', fontSize: '0.9rem' }}>
+                  <strong style={{ color: 'var(--primary-navy-dark, #592106)', fontSize: '0.9rem' }}>
                     4. Academic &amp; Work Qualifications
                   </strong>
                   <button
                     type="button"
                     onClick={() => jumpToStep(4)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #0d5c75)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #472510)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
                   >
                     Edit Step 4
                   </button>
@@ -2121,13 +2232,13 @@ export default function ApplicationWizard({ onFinalSubmit }) {
               {/* Review Section 5 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <strong style={{ color: 'var(--primary-navy-dark, #062a36)', fontSize: '0.9rem' }}>
+                  <strong style={{ color: 'var(--primary-navy-dark, #592106)', fontSize: '0.9rem' }}>
                     5. Fee Remittance, ID &amp; Category
                   </strong>
                   <button
                     type="button"
                     onClick={() => jumpToStep(5)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #0d5c75)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--primary-navy, #472510)', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
                   >
                     Edit Step 5
                   </button>
@@ -2143,12 +2254,12 @@ export default function ApplicationWizard({ onFinalSubmit }) {
             {/* Student's Formal Declaration Box */}
             <div style={{
               background: '#fcfcfc',
-              border: errors.declarationAccepted ? '2px solid var(--danger-red, #ef4444)' : '1.5px solid var(--primary-navy-dark, #062a36)',
+              border: errors.declarationAccepted ? '2px solid var(--danger-red, #ef4444)' : '1.5px solid var(--primary-navy-dark, #592106)',
               borderRadius: '12px',
               padding: '1.5rem',
               marginBottom: '1.75rem'
             }}>
-              <div style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', marginBottom: '0.5rem' }}>
+              <div style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', marginBottom: '0.5rem' }}>
                 Student's Declaration &amp; Undertaking
               </div>
               <p style={{ fontSize: '0.85rem', color: '#1e293b', lineHeight: 1.5, textAlign: 'justify', marginBottom: '1rem' }}>
@@ -2162,7 +2273,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                 cursor: 'pointer',
                 fontWeight: 800,
                 fontSize: '0.9rem',
-                color: 'var(--primary-navy-dark, #062a36)'
+                color: 'var(--primary-navy-dark, #592106)'
               }}>
                 <input
                   type="checkbox"
@@ -2245,7 +2356,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                 onClick={handleDownloadFinalPdf}
                 disabled={!formData.declarationAccepted || !formData.signatureUrl}
                 style={{
-                  background: (!formData.declarationAccepted || !formData.signatureUrl) ? '#94a3b8' : 'var(--primary-navy, #0d5c75)',
+                  background: (!formData.declarationAccepted || !formData.signatureUrl) ? '#94a3b8' : 'var(--primary-navy, #472510)',
                   border: 'none',
                   color: '#ffffff',
                   borderRadius: '8px',
@@ -2308,7 +2419,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                   style={{
                     background: '#ffffff',
                     border: '1.5px solid var(--border-subtle, #d8cebf)',
-                    color: 'var(--primary-navy-dark, #062a36)',
+                    color: 'var(--primary-navy-dark, #592106)',
                     borderRadius: '8px',
                     padding: '0.65rem 1.25rem',
                     fontWeight: 800,
@@ -2329,7 +2440,7 @@ export default function ApplicationWizard({ onFinalSubmit }) {
                 type="button"
                 onClick={handleNext}
                 style={{
-                  background: 'var(--primary-navy, #0d5c75)',
+                  background: 'var(--primary-navy, #472510)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '8px',

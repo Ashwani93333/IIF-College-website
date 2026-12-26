@@ -4,7 +4,6 @@ import Navbar from '../components/public/Navbar';
 import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
 import { useApp } from '../context/AppContext';
-import { INITIAL_ADVISORY_COUNCIL, ADVISORY_PHOTO_MAP } from '../data/mockData';
 import {
   History, Target, Award, Users, Shield,
   GraduationCap, ListChecks, Phone, Mail, MapPin,
@@ -24,20 +23,26 @@ import {
   mcPhoto, facManjuAgarwal, facChairman,
   infraMainBuilding, infraBuilding1, infraBuilding2
 } from '../assets/assetImages';
+import visionGraphic from '../assets/vision.png';
+import missionGraphic from '../assets/mission.png';
 
 // Authentic PDF Download Badge matching reference screenshots
-function PdfDownloadBadge({ label }) {
+function PdfDownloadBadge({ label, fileUrl }) {
   const handleClick = (e) => {
-    e.preventDefault();
-    alert(`Downloading ${label || 'Document'} (PDF)...`);
+    if (!fileUrl) {
+      e.preventDefault();
+      alert(`No PDF file uploaded yet for ${label || 'this document'}.`);
+    }
   };
 
   return (
     <a
-      href="#download-pdf"
+      href={fileUrl || '#download-pdf'}
+      target={fileUrl ? '_blank' : undefined}
+      rel={fileUrl ? 'noopener noreferrer' : undefined}
       onClick={handleClick}
       className="official-pdf-badge"
-      title={`Download ${label || 'Document'} PDF`}
+      title={fileUrl ? `Download ${label || 'Document'} PDF` : 'PDF not available'}
     >
       <div className="pdf-paper-icon">
         <svg width="24" height="30" viewBox="0 0 24 30" fill="none">
@@ -54,10 +59,23 @@ function PdfDownloadBadge({ label }) {
 }
 
 export default function AboutPage() {
-  const { advisoryCouncil } = useApp();
+  const {
+    governors,
+    managingCommittee,
+    advisoryCouncil,
+    principalDesk,
+    approvals,
+    publicDisclosures,
+    socialInitiatives
+  } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || 'history';
-  const advisoryMembers = (advisoryCouncil && advisoryCouncil.length > 0) ? advisoryCouncil : INITIAL_ADVISORY_COUNCIL;
+  const advisoryMembers = advisoryCouncil || [];
+  const governorMembers = governors || [];
+  const committeeMembers = managingCommittee || [];
+  const approvalDocs = approvals || [];
+  const disclosureDocs = publicDisclosures || [];
+  const socialItems = socialInitiatives || [];
 
   const setTab = (tabKey) => {
     setSearchParams({ tab: tabKey });
@@ -171,7 +189,7 @@ export default function AboutPage() {
                       <li>IIFCCMS has a strong base in research and publications with over three and a half decades of experience through its sister concern - Indian Institute of Finance.</li>
                       <li>Published more than 150 volumes of <em>Finance India</em>, a prestigious quarterly journal of finance, more than 40 books, and organized over 150 seminars and conferences.</li>
                       <li>Curricula fully structured as per the National Education Policy (NEP 2020) and affiliated to Chaudhary Charan Singh University, Meerut.</li>
-                      <li>The college is dedicated to the sacred memory of Late. Shri Jyoti Sarup Agarwal, an upright person, who stood for values and principles in life, was a great philanthropist and a social worker.</li>
+                      <li>The college is dedicated to the sacred memory of Late Shri K.B.L. Agarwal, an upright person, who stood for values and principles in life, was a great philanthropist and a social worker.</li>
                       <li>Focus on Total Personality Development with corporate internships, industry seminar exposure, and comprehensive career mentorship.</li>
                     </ul>
 
@@ -202,11 +220,10 @@ export default function AboutPage() {
                 <div className="content-badge">INSTITUTIONAL CHARTER</div>
                 <h2 className="content-heading">Vision &amp; Mission</h2>
 
-                {/* Split Row 1: Vision Photo + Vision Text matching screenshot */}
+                {/* Split Row 1: Vision Graphic + Vision Text */}
                 <div className="tab-photo-split-block">
-                  <div className="tab-photo-frame">
-                    <img src={imgPgVision} alt="IIFCCMS Institutional Vision" />
-                    <div className="tab-photo-badge">VISION &amp; PURPOSE</div>
+                  <div className="tab-photo-frame" style={{ background: '#fbf9f4', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem' }}>
+                    <img src={visionGraphic} alt="IIFCCMS Institutional Vision" style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }} />
                   </div>
                   <div className="tab-split-content">
                     <h3 className="tab-split-subheading">Vision</h3>
@@ -221,11 +238,10 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                {/* Split Row 2: Mission Photo + Mission Text matching screenshot */}
+                {/* Split Row 2: Mission Graphic + Mission Text */}
                 <div className="tab-photo-split-block">
-                  <div className="tab-photo-frame">
-                    <img src={imgPgMission} alt="IIFCCMS Institutional Mission" />
-                    <div className="tab-photo-badge">MISSION GOALS</div>
+                  <div className="tab-photo-frame" style={{ background: '#fbf9f4', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem' }}>
+                    <img src={missionGraphic} alt="IIFCCMS Institutional Mission" style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }} />
                   </div>
                   <div className="tab-split-content">
                     <h3 className="tab-split-subheading">Mission</h3>
@@ -319,101 +335,29 @@ export default function AboutPage() {
                 </p>
 
                 <div className="member-profile-photo-grid">
-                  <div className="member-photo-card primary-lead">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgChairmanHonor} alt="Prof. (Dr.) J.D. Agarwal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Chief Patron &amp; Founder</span>
-                        <h3 className="member-name">Prof. (Dr.) J.D. Agarwal</h3>
-                        <p className="member-subtitle">Senior Financial Economist | Former Faculty: SRCC, IIT Delhi, Cleveland State Univ (USA)</p>
-                      </div>
+                  {governorMembers.length === 0 ? (
+                    <div className="empty-state-box" style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No Board of Governors members have been added yet.
                     </div>
-                    <p className="member-desc">
-                      Renowned authority in Finance and Economics, recipient of SIAU-Hungary D.Litt. and Lifetime Achievement awards, guiding academic excellence, research culture, and strategic institutional autonomy.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgAdminSecretariat} alt="Prof. Manju Agarwal" />
+                  ) : governorMembers.map((member) => {
+                    const memberPhoto = member.photo || member.photoUrl || '';
+                    const memberSubtitle = member.subtitle || member.designation || '';
+                    return (
+                      <div key={member.id || member.name} className={`member-photo-card${member.isLead ? ' primary-lead' : ''}`}>
+                        <div className="member-card-header">
+                          <div className="member-avatar-frame">
+                            {memberPhoto ? <img src={memberPhoto} alt={member.name} /> : <Users size={28} color="#94a3b8" />}
+                          </div>
+                          <div className="member-meta-block">
+                            <span className="member-role-badge">{member.roleBadge || member.designation || 'Governor'}</span>
+                            <h3 className="member-name">{member.name}</h3>
+                            <p className="member-subtitle">{memberSubtitle}</p>
+                          </div>
+                        </div>
+                        <p className="member-desc">{member.description}</p>
                       </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">President / Chairperson</span>
-                        <h3 className="member-name">Prof. Manju Agarwal</h3>
-                        <p className="member-subtitle">Founding Trustee, IIFCCMS</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Co-founder and trustee steering administrative policies, student welfare schemes, campus community initiatives, and values-based holistic education.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgAJ1} alt="Prof. Aman Agarwal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Director &amp; Secretary</span>
-                        <h3 className="member-name">Prof. Aman Agarwal</h3>
-                        <p className="member-subtitle">Director &amp; Professor of Finance | International Economic Consultant</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Global economic researcher, editor of Finance India, advising national and international trade and economic councils, spearheading global partnerships and curriculum modernization.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgMauritiusVP} alt="Dr. B. P. Dhaka" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Vice Chairman</span>
-                        <h3 className="member-name">Dr. B. P. Dhaka</h3>
-                        <p className="member-subtitle">Former Secretary General, PHD Chamber of Commerce &amp; Industry (PHDCCI)</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Seasoned industry administrator aligning academic pedagogy with corporate expectations, MSME development, and national industry consortiums.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgADBPresident} alt="Prof. (Dr.) Sudhir K. Jain" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Senior Academic Governor</span>
-                        <h3 className="member-name">Prof. (Dr.) Sudhir K. Jain</h3>
-                        <p className="member-subtitle">Former Professor &amp; Head, Dept. of Management Studies, IIT Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Veteran academician in intellectual property rights, technology management, and entrepreneurial development, fostering high-impact research standards.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgPrincipalDesk} alt="Prof. (Dr.) Saurabh Agarwal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Principal &amp; Member Secretary</span>
-                        <h3 className="member-name">Prof. (Dr.) Saurabh Agarwal</h3>
-                        <p className="member-subtitle">Principal &amp; Professor of Management, IIFCCMS</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Doctorate in Management with expertise in decision sciences, business analytics, and NEP 2020 pedagogical integration, leading day-to-day academic and operational governance.
-                    </p>
-                  </div>
+                    );
+                  })}
                 </div>
 
                 <h3 className="section-sub-title" style={{ marginTop: '2.5rem' }}>Statutory Functions &amp; Mandate</h3>
@@ -451,181 +395,29 @@ export default function AboutPage() {
 
 
                 <div className="member-profile-photo-grid">
-                  <div className="member-photo-card primary-lead">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={facManjuAgarwal} alt="Professor Manju Agarwal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Chairman</span>
-                        <h3 className="member-name">Professor Manju Agarwal</h3>
-                        <p className="member-subtitle">Founding Trustee, IIFCCMS</p>
-                      </div>
+                  {committeeMembers.length === 0 ? (
+                    <div className="empty-state-box" style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No Managing Committee members have been added yet.
                     </div>
-                    <p className="member-desc">
-                      Guiding institutional governance, financial planning, statutory compliance, and infrastructure stewardship at the Greater Noida campus.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgMauritiusVP} alt="Dr. B. P. Dhaka" />
+                  ) : committeeMembers.map((member) => {
+                    const memberPhoto = member.photo || member.photoUrl || '';
+                    const memberSubtitle = member.subtitle || member.designation || '';
+                    return (
+                      <div key={member.id || member.name} className={`member-photo-card${member.isLead ? ' primary-lead' : ''}`}>
+                        <div className="member-card-header">
+                          <div className="member-avatar-frame">
+                            {memberPhoto ? <img src={memberPhoto} alt={member.name} /> : <Users size={28} color="#94a3b8" />}
+                          </div>
+                          <div className="member-meta-block">
+                            <span className="member-role-badge">{member.roleBadge || member.designation || 'Member'}</span>
+                            <h3 className="member-name">{member.name}</h3>
+                            <p className="member-subtitle">{memberSubtitle}</p>
+                          </div>
+                        </div>
+                        <p className="member-desc">{member.description}</p>
                       </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Vice Chairman</span>
-                        <h3 className="member-name">Dr. B. P. Dhaka</h3>
-                        <p className="member-subtitle">Former Secretary General, PHDCCI</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Driving industry-academia interfaces, corporate internships, executive mentorship, and trade body collaborations.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgAJ1} alt="Prof. Aman Agarwal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Secretary</span>
-                        <h3 className="member-name">Prof. Aman Agarwal</h3>
-                        <p className="member-subtitle">Director &amp; Professor, Indian Institute of Finance</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Managing academic coordination, international symposiums, research publications, and corporate liaison cells.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgChClassroom} alt="Prof. Deepak Bansal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Treasurer</span>
-                        <h3 className="member-name">Prof. Deepak Bansal</h3>
-                        <p className="member-subtitle">Assistant Professor, Indian Institute of Finance</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Overseeing fiscal management, internal audit procedures, student scholarship funds, and academic budget allocations.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgCounseling} alt="Mr. Saurabh Sharma" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Jt. Secretary</span>
-                        <h3 className="member-name">Mr. Saurabh Sharma</h3>
-                        <p className="member-subtitle">Senior Manager, EXL Service.com (India) Pvt Ltd</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Corporate executive contributing industry best practices in data analytics, operational efficiency, and graduate campus placements.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgPrincipalDesk} alt="Prof. (Dr.) Saurabh Agarwal" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Principal &amp; Member Secretary</span>
-                        <h3 className="member-name">Prof. (Dr.) Saurabh Agarwal</h3>
-                        <p className="member-subtitle">Professor &amp; Principal, IIFCCMS</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Supervising university examination procedures, faculty development, curriculum delivery, and student code of conduct.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgDignitaryMeeting} alt="Prof. K. K. Panda" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Member</span>
-                        <h3 className="member-name">Prof. K. K. Panda</h3>
-                        <p className="member-subtitle">Former Registrar, University of Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Renowned university administrator advising on higher education statutes, academic governance, and institutional accreditations.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgCampusFoyer} alt="Shri Ajay Bhargava" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Member</span>
-                        <h3 className="member-name">Shri Ajay Bhargava</h3>
-                        <p className="member-subtitle">Architect, Bhargavajay Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Eminent infrastructure and architectural consultant guiding eco-friendly campus master planning and modern learning space design.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgADBPresident} alt="Prof. (Dr.) Sudhir K. Jain" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Member</span>
-                        <h3 className="member-name">Prof. (Dr.) Sudhir K. Jain</h3>
-                        <p className="member-subtitle">Former Professor &amp; Head, DMS, IIT Delhi</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Guiding technology management, business incubators, intellectual property systems, and student innovation ecosystems.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgBoardroom} alt="Prof. (Dr.) J. P. Sharma" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Member</span>
-                        <h3 className="member-name">Prof. (Dr.) J. P. Sharma</h3>
-                        <p className="member-subtitle">Former Professor &amp; Dean, Dept. of Commerce, DSE, Delhi University</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Corporate governance expert mentoring commerce faculty, research projects, and university syllabus alignment.
-                    </p>
-                  </div>
-
-                  <div className="member-photo-card">
-                    <div className="member-card-header">
-                      <div className="member-avatar-frame">
-                        <img src={imgPgFacultyCouncil} alt="Mr. Sunil Goel" />
-                      </div>
-                      <div className="member-meta-block">
-                        <span className="member-role-badge">Member</span>
-                        <h3 className="member-name">Mr. Sunil Goel</h3>
-                        <p className="member-subtitle">Advocate &amp; Legal Counsel</p>
-                      </div>
-                    </div>
-                    <p className="member-desc">
-                      Providing legal counsel on statutory regulatory norms, higher education compliance, and institutional integrity frameworks.
-                    </p>
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -641,8 +433,12 @@ export default function AboutPage() {
                 </p>
 
                 <div className="member-profile-photo-grid">
-                  {advisoryMembers.map((member) => {
-                    const memberPhoto = member.photo || member.photoUrl || ADVISORY_PHOTO_MAP[member.name] || '';
+                  {advisoryMembers.length === 0 ? (
+                    <div className="empty-state-box" style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No Advisory Council members have been added yet.
+                    </div>
+                  ) : advisoryMembers.map((member) => {
+                    const memberPhoto = member.photo || member.photoUrl || '';
                     const memberSubtitle = member.subtitle || member.designation || '';
                     return (
                       <div key={member.id || member.name} className={`member-photo-card${member.isLead ? ' primary-lead' : ''}`}>
@@ -670,41 +466,49 @@ export default function AboutPage() {
             {currentTab === 'principal' && (
               <div className="tab-content-card">
                 <div className="content-badge">ACADEMIC &amp; INSTITUTIONAL LEADERSHIP</div>
-                <h2 className="content-heading">Principal's Desk</h2>
+                <h2 className="content-heading">{principalDesk?.headline || "Principal's Desk"}</h2>
 
-                {/* Photo Split Layout with Yellow Background Card */}
-                <div className="tab-photo-split-block" style={{ alignItems: 'stretch', marginBottom: '2rem' }}>
-                  <div className="tab-photo-frame" style={{ minHeight: '280px' }}>
-                    <img src={imgPgPrincipalDesk} alt="Principal, IIFCCMS" />
-                    <div className="tab-photo-badge">PRINCIPAL &amp; PROFESSOR</div>
+                {!principalDesk ? (
+                  <div className="empty-state-box" style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                    Principal&apos;s Desk profile has not been published yet.
                   </div>
-                  <div className="tab-split-content" style={{
-                    background: '#f4b638',
-                    padding: '1.75rem',
-                    borderRadius: '8px',
-                    boxShadow: '0 4px 12px rgba(244, 182, 56, 0.25)',
-                    border: '1px solid #e0a328',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center'
-                  }}>
-                    <p style={{ fontSize: '1.12rem', color: '#000000', fontWeight: 700, lineHeight: 1.75, margin: 0 }}>
-                      &ldquo; Welcome to IIF College of Commerce and Management Studies (IIF CCMS), Greater Noida. Our institution stands on the bedrock of academic integrity, intellectual curiosity, and professional readiness. &rdquo;
-                    </p>
-                  </div>
-                </div>
+                ) : (
+                  <>
+                    {/* Photo Split Layout with Yellow Background Card */}
+                    <div className="tab-photo-split-block" style={{ alignItems: 'stretch', marginBottom: '2rem' }}>
+                      <div className="tab-photo-frame" style={{ minHeight: '280px' }}>
+                        {principalDesk.photoUrl ? (
+                          <img src={principalDesk.photoUrl} alt="Principal, IIFCCMS" />
+                        ) : (
+                          <div style={{ width: '100%', height: '100%', minHeight: '280px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f1f5f9', color: '#94a3b8' }}>
+                            <GraduationCap size={48} />
+                          </div>
+                        )}
+                        <div className="tab-photo-badge">{principalDesk.badgeText || 'PRINCIPAL & PROFESSOR'}</div>
+                      </div>
+                      <div className="tab-split-content" style={{
+                        background: '#f4b638',
+                        padding: '1.75rem',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 12px rgba(244, 182, 56, 0.25)',
+                        border: '1px solid #e0a328',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'center'
+                      }}>
+                        <p style={{ fontSize: '1.12rem', color: '#000000', fontWeight: 700, lineHeight: 1.75, margin: 0 }}>
+                          &ldquo; {principalDesk.quote} &rdquo;
+                        </p>
+                      </div>
+                    </div>
 
-                <div className="rich-text-content">
-                  <p>
-                    Affiliated to Chaudhary Charan Singh University, Meerut (accredited NAAC A++), our programs in Commerce, Management, and Arts are structured to equip students with both theoretical depth and functional expertise.
-                  </p>
-                  <p>
-                    Under the visionary guidelines of the National Education Policy (NEP 2020), we emphasize interdisciplinary learning, continuous internal assessment, research exposure, and active personality development. Our sprawling 6.47-acre campus provides students with state-of-the-art computer labs, an expansive 55,000+ volume library, sports fields, and seminar auditoriums.
-                  </p>
-                  <p>
-                    We invite aspiring scholars, parents, and recruiters to explore our campus, engage with our seasoned faculty, and become active partners in our journey towards academic excellence.
-                  </p>
-                </div>
+                    <div className="rich-text-content">
+                      {(principalDesk.bodyContent || '').split('\n').filter(Boolean).map((para, idx) => (
+                        <p key={idx}>{para}</p>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             )}
 
@@ -713,65 +517,47 @@ export default function AboutPage() {
               <div className="tab-content-card">
                 <h2 className="ref-tab-title">Approvals &amp; Affiliations</h2>
 
-                <div className="ref-download-grid-container">
-                  {/* Column 1: Downloads Regulatory Approvals (IIFCCMS) */}
-                  <div className="ref-download-col">
-                    <h3 className="ref-col-heading">Downloads Statutory Sanctions</h3>
+                {approvalDocs.length === 0 ? (
+                  <div className="empty-state-box" style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                    No approvals or affiliation documents have been published yet.
+                  </div>
+                ) : (
+                  <div className="ref-download-grid-container">
+                    {/* Column 1: Downloads Statutory Sanctions */}
+                    <div className="ref-download-col">
+                      <h3 className="ref-col-heading">Downloads Statutory Sanctions</h3>
 
-                    <div className="ref-doc-list">
-                      <div className="ref-doc-row shaded">
-                        <span className="ref-doc-title">IIFCCMS Extension of Approval (EOA)</span>
-                        <PdfDownloadBadge label="" />
+                      <div className="ref-doc-list">
+                        {approvalDocs
+                          .filter(d => !d.category || !d.category.toLowerCase().includes('ccsu'))
+                          .map((doc, idx) => (
+                            <div key={doc.id || idx} className={`ref-doc-row ${idx % 2 === 0 ? 'shaded' : 'white'}`}>
+                              <span className="ref-doc-title">{doc.title}</span>
+                              <PdfDownloadBadge label={doc.title} fileUrl={doc.fileUrl} />
+                            </div>
+                          ))}
                       </div>
-                      <div className="ref-doc-row white">
-                        <span className="ref-doc-title">IIFCCMS EOA Sanction Notification</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row shaded">
-                        <span className="ref-doc-title">IIFCCMS EOA Institutional Approval</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row white">
-                        <span className="ref-doc-title">IIFCCMS Statutory Sanction Order</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row shaded">
-                        <span className="ref-doc-title">IIFCCMS Regulatory Compliance Record</span>
-                        <PdfDownloadBadge label="" />
+                    </div>
+
+                    {/* Column 2: Downloads CCSU Affiliation Letter */}
+                    <div className="ref-download-col">
+                      <h3 className="ref-col-heading">Downloads CCSU Affiliation Letter</h3>
+
+                      <div className="ref-doc-list">
+                        {approvalDocs
+                          .filter(d => d.category && d.category.toLowerCase().includes('ccsu'))
+                          .map((doc, idx) => (
+                            <div key={doc.id || idx} className={`ref-doc-row ${idx % 2 === 0 ? 'shaded' : 'white'}`}>
+                              <span className="ref-doc-title">{doc.title}</span>
+                              <PdfDownloadBadge label={doc.title} fileUrl={doc.fileUrl} />
+                            </div>
+                          ))}
                       </div>
                     </div>
                   </div>
+                )}
 
-                  {/* Column 2: Downloads CCSU Affiliation Letter (CCSU & IIFCCMS) */}
-                  <div className="ref-download-col">
-                    <h3 className="ref-col-heading">Downloads CCSU Affiliation Letter</h3>
-
-                    <div className="ref-doc-list">
-                      <div className="ref-doc-row shaded">
-                        <span className="ref-doc-title">IIFCCMS CCSU Affiliation Letter</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row white">
-                        <span className="ref-doc-title">IIFCCMS CCSU University Notification</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row shaded">
-                        <span className="ref-doc-title">IIFCCMS CCSU Regulatory Endorsement</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row white">
-                        <span className="ref-doc-title">IIFCCMS CCSU Institutional Governance Order</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                      <div className="ref-doc-row shaded">
-                        <span className="ref-doc-title">IIFCCMS CCSU Permanent Affiliation Notification</span>
-                        <PdfDownloadBadge label="" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: '2rem', padding: '1rem 1.25rem', background: '#f8fafc', borderRadius: '8px', borderLeft: '4px solid #0d5c75', fontSize: '1.08rem', color: '#000000', fontWeight: 700, lineHeight: 1.7 }}>
+                <div style={{ marginTop: '2rem', padding: '1rem 1.25rem', background: '#f8fafc', borderRadius: '8px', borderLeft: '4px solid #472510', fontSize: '1.08rem', color: '#000000', fontWeight: 700, lineHeight: 1.7 }}>
                   <strong>Statutory Note:</strong> IIF College of Commerce and Management Studies (IIFCCMS) is affiliated to Chaudhary Charan Singh University, Meerut (Accredited NAAC A++ Grade). All academic circulars, enrollment records, and semester exam rosters conform directly to CCSU regulations.
                 </div>
               </div>
@@ -792,93 +578,26 @@ export default function AboutPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td className="sr-no">1</td>
-                        <td className="doc-name">Mandatory Disclosure</td>
-                        <td>
-                          <PdfDownloadBadge label="Mandatory Disclosure" />
-                        </td>
-                      </tr>
-
-                      {/* Row 2: Balance Sheet - Strictly NO YEAR mentioned */}
-                      <tr>
-                        <td className="sr-no">2</td>
-                        <td className="doc-name">Balance Sheet</td>
-                        <td>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                            <PdfDownloadBadge label="Audited Balance Sheet" />
-                          </div>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">3</td>
-                        <td className="doc-name">Internal Complaint Committee (ICC)</td>
-                        <td>
-                          <PdfDownloadBadge label="ICC Committee" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">4</td>
-                        <td className="doc-name">Student Grievance Redressal Committee (SGRC)</td>
-                        <td>
-                          <PdfDownloadBadge label="SGRC Cell" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">5</td>
-                        <td className="doc-name">Research &amp; Development Cell</td>
-                        <td>
-                          <PdfDownloadBadge label="R&amp;D Policy" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">6</td>
-                        <td className="doc-name">Accessibility &amp; Inclusion Committee</td>
-                        <td>
-                          <PdfDownloadBadge label="Accessibility Cell" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">7</td>
-                        <td className="doc-name">Socio - Economically Disadvantaged Groups (SEDGs)</td>
-                        <td>
-                          <PdfDownloadBadge label="SEDGs Policy" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">8</td>
-                        <td className="doc-name">Anti Ragging</td>
-                        <td>
-                          <PdfDownloadBadge label="Anti Ragging Notification" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">9</td>
-                        <td className="doc-name">Digital Personal Data Protection (DPDP) Committee</td>
-                        <td>
-                          <PdfDownloadBadge label="DPDP Guidelines" />
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="sr-no">10</td>
-                        <td className="doc-name">UGC Section 2(f) Institutional Status</td>
-                        <td>
-                          <PdfDownloadBadge label="UGC Status" />
-                        </td>
-                      </tr>
+                      {disclosureDocs.length === 0 ? (
+                        <tr>
+                          <td colSpan={3} style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
+                            No public disclosure documents have been published yet.
+                          </td>
+                        </tr>
+                      ) : disclosureDocs.map((doc, idx) => (
+                        <tr key={doc.id || idx}>
+                          <td className="sr-no">{idx + 1}</td>
+                          <td className="doc-name">{doc.title}</td>
+                          <td>
+                            <PdfDownloadBadge label={doc.title} fileUrl={doc.fileUrl} />
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
 
-                <div style={{ marginTop: '1.5rem', background: '#f8fafc', padding: '1rem 1.25rem', borderRadius: '8px', borderLeft: '4px solid #0d5c75', fontSize: '1.08rem', color: '#000000', fontWeight: 700, lineHeight: 1.7 }}>
+                <div style={{ marginTop: '1.5rem', background: '#f8fafc', padding: '1rem 1.25rem', borderRadius: '8px', borderLeft: '4px solid #472510', fontSize: '1.08rem', color: '#000000', fontWeight: 700, lineHeight: 1.7 }}>
                   <strong>Transparency Compliance:</strong> Disclosed documents are maintained by the IIFCCMS Registrar and Academic Secretariat under CCS University statutory oversight and UGC disclosure directives.
                 </div>
               </div>
@@ -896,71 +615,35 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                {/* Event 1: Plant Today, Prosper Tomorrow */}
-                <div className="ref-social-event-block">
-                  <h3 className="ref-event-title">Plant Today, Prosper Tomorrow - 05 June, 2025</h3>
-                  <p className="ref-event-desc">
-                    On the occasion of World Environment Day, IIF College of Commerce and Management Studies (IIFCCMS) organized a Tree Plantation Drive to promote a greener, cleaner, and more sustainable future.
-                  </p>
-
-                  {/* 3 Photo Cards with IIFCCMS Crest Badge Watermark */}
-                  <div className="ref-photo-cards-grid">
-                    <div className="ref-photo-card">
-                      <div className="ref-photo-wrapper">
-                        <img src={iif1} alt="IIFCCMS Tree Plantation Drive" />
-                        <div className="ref-crest-badge">
-                          <span className="crest-title">IIFCCMS</span>
-                          <span className="crest-sub">GREATER NOIDA</span>
-                        </div>
-                      </div>
-                      <div className="ref-photo-caption">
-                        Students and faculty initiating the Green Drive on the 6.47-acre campus grounds.
-                      </div>
-                    </div>
-
-                    <div className="ref-photo-card">
-                      <div className="ref-photo-wrapper">
-                        <img src={iif2} alt="IIFCCMS Campus Greening Project" />
-                        <div className="ref-crest-badge">
-                          <span className="crest-title">IIFCCMS</span>
-                          <span className="crest-sub">GREATER NOIDA</span>
-                        </div>
-                      </div>
-                      <div className="ref-photo-caption">
-                        Nurturing new saplings to promote environmental consciousness and biodiversity.
-                      </div>
-                    </div>
-
-                    <div className="ref-photo-card">
-                      <div className="ref-photo-wrapper">
-                        <img src={iif3} alt="IIFCCMS Faculty &amp; Student Volunteers" />
-                        <div className="ref-crest-badge">
-                          <span className="crest-title">IIFCCMS</span>
-                          <span className="crest-sub">GREATER NOIDA</span>
-                        </div>
-                      </div>
-                      <div className="ref-photo-caption">
-                        Faculty members, leadership, and student council commemorating World Environment Day.
-                      </div>
-                    </div>
+                {socialItems.length === 0 ? (
+                  <div className="empty-state-box" style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b', marginTop: '1.5rem' }}>
+                    No social initiatives have been added yet.
                   </div>
-                </div>
-
-                {/* Event 2: Rural Financial Literacy Drive */}
-                <div className="ref-social-event-block" style={{ marginTop: '2.5rem', paddingTop: '2rem', borderTop: '1px solid #e2e8f0' }}>
-                  <h3 className="ref-event-title">Financial Literacy Outreach &amp; Digital Banking Drive</h3>
-                  <p className="ref-event-desc">
-                    Senior commerce and management scholars from IIFCCMS conduct regular workshops across Greater Noida and rural Gautam Buddha Nagar, training small rural entrepreneurs, women self-help groups, and youth on UPI digital payments, savings instruments, and MSME credit schemes.
-                  </p>
-                </div>
-
-                {/* Event 3: Blood Donation Camp */}
-                <div className="ref-social-event-block" style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid #e2e8f0' }}>
-                  <h3 className="ref-event-title">Annual Voluntary Blood Donation &amp; Health Camp</h3>
-                  <p className="ref-event-desc">
-                    In collaboration with Red Cross Society and local healthcare institutions, IIFCCMS organizes an annual voluntary blood donation drive on campus, instilling civic responsibility and empathy in our student community.
-                  </p>
-                </div>
+                ) : socialItems.map((item, idx) => (
+                  <div
+                    key={item.id || idx}
+                    className="ref-social-event-block"
+                    style={idx > 0 ? { marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid #e2e8f0' } : undefined}
+                  >
+                    <h3 className="ref-event-title">
+                      {item.title}{item.date || item.eventDate ? ` - ${item.date || item.eventDate}` : ''}
+                    </h3>
+                    <p className="ref-event-desc">{item.description}</p>
+                    {item.photoUrl && (
+                      <div className="ref-photo-cards-grid">
+                        <div className="ref-photo-card">
+                          <div className="ref-photo-wrapper">
+                            <img src={item.photoUrl} alt={item.title} />
+                            <div className="ref-crest-badge">
+                              <span className="crest-title">IIFCCMS</span>
+                              <span className="crest-sub">GREATER NOIDA</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
             )}
 
@@ -993,7 +676,7 @@ export default function AboutPage() {
                     "Annual Day Co-Ordination Committee",
                     "Annual Day Awards Committee",
                     "College Magazine",
-                    "Café Committee",
+                    "CafÃ© Committee",
                     "College Seminar Committee",
                     "Student Faculty Exchange Program Committee",
                     "Environment and Cleanliness of College Committee",

@@ -5,7 +5,7 @@ import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
 import { useApp } from '../context/AppContext';
 import { 
-  CheckCircle2, ArrowLeft, Download, Copy, Check 
+  CheckCircle2, ArrowLeft, Download, Copy, Check, Mail 
 } from 'lucide-react';
 import ApplicationWizard from '../components/application/ApplicationWizard';
 import ApplicationPrint from '../components/application/ApplicationPrint';
@@ -28,22 +28,26 @@ export default function ApplicationFormPage() {
     }
   };
 
-  const handleFinalSubmit = (formData, pdfBlob) => {
+  const handleFinalSubmit = async (formData, pdfBlob) => {
     const applicationRecord = {
+      ...formData,
       fullName: formData.fullName?.toUpperCase(),
       email: formData.email,
       phone: formData.mobile,
       gender: formData.gender,
       category: formData.category,
       courseCode: formData.programme,
+      tenthPercentage: Number(formData.examinations?.[0]?.percentage || 0),
       twelfthBoard: formData.examinations?.[1]?.board || 'CBSE',
-      twelfthPercentage: formData.examinations?.[1]?.percentage || '80',
+      twelfthPercentage: Number(formData.examinations?.[1]?.percentage || 80),
+      twelfthStream: formData.twelfthStream || 'Commerce / Regular',
       details: formData
     };
 
-    const saved = submitApplication(applicationRecord);
+    const saved = await submitApplication(applicationRecord);
     const newRecord = saved || { 
-      applicationId: `IIFCCMS-2026-${Math.floor(1000 + Math.random() * 9000)}` 
+      applicationId: `IIFCCMS-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+      savedLocally: true
     };
 
     setSubmittedApp({ ...newRecord, rawData: formData });
@@ -65,7 +69,7 @@ export default function ApplicationFormPage() {
   };
 
   return (
-    <div className="inner-page-root" style={{ background: 'var(--bg-light, #eaffef)', minHeight: '100vh' }}>
+    <div className="inner-page-root" style={{ background: 'var(--bg-site, #f8fafc)', minHeight: '100vh' }}>
       <Navbar />
       <MarqueeAlert />
 
@@ -99,7 +103,7 @@ export default function ApplicationFormPage() {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(6, 42, 54, 0.78)',
+            backgroundColor: 'rgba(65, 27, 4, 0.8)',
             backdropFilter: 'blur(6px)',
             display: 'flex',
             alignItems: 'center',
@@ -167,7 +171,7 @@ export default function ApplicationFormPage() {
             <h3 style={{
               fontSize: '1.65rem',
               fontWeight: 900,
-              color: '#062a36',
+              color: '#592106',
               margin: '0 0 0.5rem 0',
               lineHeight: 1.25
             }}>
@@ -177,11 +181,36 @@ export default function ApplicationFormPage() {
             <p style={{
               fontSize: '0.92rem',
               color: '#475569',
-              margin: '0 0 1.5rem 0',
+              margin: '0 0 1.1rem 0',
               lineHeight: 1.5
             }}>
               Your application has been registered with the Admissions Secretariat of IIF College of Commerce &amp; Management Studies.
             </p>
+
+            <div style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '0.5rem',
+              background: submittedApp?.savedLocally ? '#fff7ed' : '#eff6ff',
+              border: `1px solid ${submittedApp?.savedLocally ? '#fdba74' : '#bfdbfe'}`,
+              borderRadius: '8px',
+              padding: '0.65rem 0.85rem',
+              marginBottom: '1.5rem',
+              textAlign: 'left',
+              fontSize: '0.82rem',
+              color: submittedApp?.savedLocally ? '#9a3412' : '#1e40af',
+              lineHeight: 1.45
+            }}>
+              <Mail size={16} style={{ flexShrink: 0, marginTop: '1px' }} />
+              <span>
+                {submittedApp?.savedLocally ? (
+                  <>This application was <strong>saved locally only</strong> because the server could not be reached, so the confirmation email was <strong>not sent</strong>. Please make sure the backend server is running and submit again, or contact the admissions office.</>
+                ) : (
+                  <>A confirmation email has been sent to <strong>{submittedApp?.rawData?.email || 'your registered email'}</strong> and the
+                Admissions Secretariat, with your filled application form attached as a PDF. Please keep your Reference ID safe for all future correspondence.</>
+                )}
+              </span>
+            </div>
 
             {/* Reference ID Card */}
             <div style={{
@@ -205,7 +234,7 @@ export default function ApplicationFormPage() {
               <div style={{
                 fontSize: '1.75rem',
                 fontWeight: 900,
-                color: '#062a36',
+                color: '#592106',
                 letterSpacing: '0.03em',
                 display: 'flex',
                 alignItems: 'center',
@@ -228,7 +257,7 @@ export default function ApplicationFormPage() {
                     gap: '0.3rem',
                     fontSize: '0.75rem',
                     fontWeight: 700,
-                    color: '#0d5c75'
+                    color: '#472510'
                   }}
                 >
                   {copiedId ? <Check size={14} color="#16a34a" /> : <Copy size={14} />}
@@ -313,7 +342,7 @@ export default function ApplicationFormPage() {
                 display: 'inline-flex', 
                 alignItems: 'center', 
                 gap: '0.4rem', 
-                color: 'var(--primary-navy-dark, #062a36)', 
+                color: 'var(--primary-navy-dark, #592106)', 
                 fontWeight: 700, 
                 textDecoration: 'none', 
                 marginBottom: '0.5rem',
@@ -322,7 +351,7 @@ export default function ApplicationFormPage() {
             >
               <ArrowLeft size={16} /> Back to Admissions
             </Link>
-            <h1 style={{ fontSize: '2.2rem', fontWeight: 900, color: 'var(--primary-navy-dark, #062a36)', margin: 0 }}>
+            <h1 style={{ fontSize: '2.2rem', fontWeight: 900, color: 'var(--primary-navy-dark, #592106)', margin: 0 }}>
               Online Admission Application Form
             </h1>
             <p style={{ color: 'var(--text-muted, #1e293b)', fontSize: '0.95rem', margin: '0.35rem 0 0' }}>
@@ -355,15 +384,16 @@ export default function ApplicationFormPage() {
             }}>
               <CheckCircle2 size={46} />
             </div>
-            <h2 style={{ fontSize: '1.85rem', fontWeight: 900, color: '#062a36', marginBottom: '0.5rem' }}>
+            <h2 style={{ fontSize: '1.85rem', fontWeight: 900, color: '#592106', marginBottom: '0.5rem' }}>
               Application Successfully Registered!
             </h2>
             <p style={{ color: '#475569', fontSize: '1rem', maxWidth: '600px', margin: '0 auto 1.5rem' }}>
-              Your formal undergraduate application has been registered with the Admissions Office. Keep a printed copy ready with your marksheet photocopies.
+              Your formal undergraduate application has been registered with the Admissions Office. A confirmation email with your filled application form (PDF) attached has been sent to
+              your registered address, along with a notification to the Admissions Secretariat. Keep a printed copy ready with your marksheet photocopies.
             </p>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', background: '#f0fdf4', border: '1.5px solid #86efac', padding: '0.75rem 1.5rem', borderRadius: '10px', marginBottom: '1.5rem' }}>
               <span style={{ fontSize: '0.85rem', color: '#047857', fontWeight: 800 }}>REFERENCE ID:</span>
-              <strong style={{ fontSize: '1.35rem', color: '#062a36' }}>{submittedApp.applicationId}</strong>
+              <strong style={{ fontSize: '1.35rem', color: '#592106' }}>{submittedApp.applicationId}</strong>
             </div>
             <div>
               <button

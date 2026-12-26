@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { facChairman } from '../../assets/assetImages';
-import { 
-  Plus, Trash2, Edit3, Mail, GraduationCap, Phone, 
-  Upload, Search, Filter, CheckCircle2, User, BookOpen 
-} from 'lucide-react';
+import { Plus, Trash2, Edit3, Mail, Search } from 'lucide-react';
 
 export default function AdminFacultyPage() {
-  const { faculty, addFaculty, updateFaculty, deleteFaculty } = useApp();
+  const { faculty, addFaculty, updateFaculty, deleteFaculty, uploadFile } = useApp();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingFaculty, setEditingFaculty] = useState(null);
@@ -64,14 +61,11 @@ export default function AdminFacultyPage() {
     setModalOpen(true);
   };
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (uploadEvent) => {
-        setForm(prev => ({ ...prev, photoUrl: uploadEvent.target.result }));
-      };
-      reader.readAsDataURL(file);
+      const url = await uploadFile(file, 'faculty');
+      setForm(prev => ({ ...prev, photoUrl: url }));
     }
   };
 
@@ -196,7 +190,7 @@ export default function AdminFacultyPage() {
                   <div style={{ fontSize: '0.85rem', color: '#b45309', fontWeight: '800' }}>
                     {f.designation}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#062a36', fontWeight: 700, margin: '0.15rem 0' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#592106', fontWeight: 700, margin: '0.15rem 0' }}>
                     {f.department}
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -225,7 +219,7 @@ export default function AdminFacultyPage() {
               <button 
                 onClick={() => handleOpenEdit(f)}
                 className="btn-outline-white" 
-                style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem', color: '#062a36', borderColor: '#cbd5e1' }}
+                style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem', color: '#592106', borderColor: '#cbd5e1' }}
               >
                 Edit Profile
               </button>

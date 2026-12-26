@@ -4,6 +4,7 @@ import com.iifccms.portal.entity.admissions.Application;
 import com.iifccms.portal.entity.courses.Course;
 import com.iifccms.portal.repository.admissions.ApplicationRepository;
 import com.iifccms.portal.repository.courses.CourseRepository;
+import com.iifccms.portal.service.notifications.ApplicationEmailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +21,7 @@ public class ApplicationService {
 
     private final ApplicationRepository applicationRepository;
     private final CourseRepository courseRepository;
+    private final ApplicationEmailService applicationEmailService;
 
     public Application submitApplication(Application application, Long courseId) {
         if (courseId != null) {
@@ -65,7 +67,13 @@ public class ApplicationService {
         }
 
         application.setStatus("SUBMITTED");
-        return applicationRepository.save(application);
+        Application saved = applicationRepository.save(application);
+
+        // Dispatch candidate + administration notifications without blocking
+        // the public submission. Failures are logged and never roll back.
+        applicationEmailService.sendApplicationSubmittedEmails(saved);
+
+        return saved;
     }
 
     @Transactional(readOnly = true)

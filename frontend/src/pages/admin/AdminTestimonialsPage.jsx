@@ -2,18 +2,18 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { student1 } from '../../assets/assetImages';
 import { 
-  MessageSquare, Plus, Trash2, Edit3, Star, 
-  CheckCircle2, User, Upload, ExternalLink 
+  Plus, Trash2, Edit3, Star
 } from 'lucide-react';
 
 export default function AdminTestimonialsPage() {
-  const { testimonials, addTestimonial, updateTestimonial, deleteTestimonial } = useApp();
+  const { testimonials, addTestimonial, updateTestimonial, deleteTestimonial, uploadFile } = useApp();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTestimonial, setEditingTestimonial] = useState(null);
 
   const [form, setForm] = useState({
     name: "",
+    category: "Student",
     programme: "BBA",
     batch: "Batch 2023–26",
     role: "Management Scholar",
@@ -28,6 +28,7 @@ export default function AdminTestimonialsPage() {
     setEditingTestimonial(null);
     setForm({
       name: "",
+      category: "Student",
       programme: "BBA",
       batch: "Batch 2023–26",
       role: "Management Scholar",
@@ -44,6 +45,7 @@ export default function AdminTestimonialsPage() {
     setEditingTestimonial(t);
     setForm({
       name: t.name || "",
+      category: t.category || t.roleOrCategory || "Student",
       programme: t.programme || t.course || "BBA",
       batch: t.batch || "Batch 2023–26",
       role: t.role || t.designation || "Scholar",
@@ -56,14 +58,11 @@ export default function AdminTestimonialsPage() {
     setModalOpen(true);
   };
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (uploadEvent) => {
-        setForm(prev => ({ ...prev, photoUrl: uploadEvent.target.result }));
-      };
-      reader.readAsDataURL(file);
+      const url = await uploadFile(file, 'testimonials');
+      setForm(prev => ({ ...prev, photoUrl: url }));
     }
   };
 
@@ -97,6 +96,11 @@ export default function AdminTestimonialsPage() {
 
       {/* Testimonials Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+        {testimonials.length === 0 && (
+          <div className="data-card" style={{ padding: '2rem', gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-muted)' }}>
+            No testimonials published yet. Click <strong>Add Student Testimonial</strong> to create the first one.
+          </div>
+        )}
         {testimonials.map(t => (
           <div key={t.id} className="data-card" style={{ padding: '1.35rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
@@ -105,14 +109,14 @@ export default function AdminTestimonialsPage() {
                   <img 
                     src={t.photoUrl || t.photo || student1} 
                     alt={t.name} 
-                    style={{ width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #dfb235' }}
+                    style={{ width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #ffcc4e' }}
                   />
                   <div>
                     <h4 style={{ fontSize: '1.05rem', color: 'var(--primary-navy)', margin: '0 0 0.15rem' }}>
                       {t.name}
                     </h4>
-                    <span style={{ fontSize: '0.78rem', background: '#f1f5f9', color: '#062a36', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: 800 }}>
-                      {t.programme || t.course || 'BBA'} • {t.batch || '2024'}
+                    <span style={{ fontSize: '0.78rem', background: '#f1f5f9', color: '#592106', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: 800 }}>
+                      {t.category || t.roleOrCategory || 'Student'} • {t.programme || t.course || 'Program'}
                     </span>
                   </div>
                 </div>
@@ -140,9 +144,9 @@ export default function AdminTestimonialsPage() {
               </div>
 
               {/* Star Rating */}
-              <div style={{ display: 'flex', gap: '2px', color: '#eab308', marginBottom: '0.65rem' }}>
+              <div style={{ display: 'flex', gap: '2px', color: '#ffcc4e', marginBottom: '0.65rem' }}>
                 {[...Array(t.rating || 5)].map((_, i) => (
-                  <Star key={i} size={15} fill="#eab308" />
+                  <Star key={i} size={15} fill="#ffcc4e" />
                 ))}
               </div>
 
@@ -165,7 +169,7 @@ export default function AdminTestimonialsPage() {
               <button 
                 onClick={() => handleOpenEdit(t)}
                 className="btn-outline-white" 
-                style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem', color: '#062a36', borderColor: '#cbd5e1' }}
+                style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem', color: '#592106', borderColor: '#cbd5e1' }}
               >
                 Edit
               </button>
@@ -189,7 +193,7 @@ export default function AdminTestimonialsPage() {
 
             <form onSubmit={handleSubmit}>
               <div className="modal-body" style={{ maxHeight: '72vh', overflowY: 'auto' }}>
-                <div className="form-grid-2">
+                <div className="form-grid-3">
                   <div className="form-group">
                     <label>Student / Alumnus Name *</label>
                     <input 
@@ -200,6 +204,19 @@ export default function AdminTestimonialsPage() {
                       onChange={e => setForm({ ...form, name: e.target.value })}
                       placeholder="e.g. Rahul Sharma"
                     />
+                  </div>
+                  <div className="form-group">
+                    <label>Category *</label>
+                    <select
+                      className="form-control"
+                      value={form.category}
+                      onChange={e => setForm({ ...form, category: e.target.value })}
+                    >
+                      <option value="Student">Student</option>
+                      <option value="Alumni">Alumni</option>
+                      <option value="Dignitary">Dignitary</option>
+                      <option value="Employer">Employer</option>
+                    </select>
                   </div>
                   <div className="form-group">
                     <label>Program *</label>

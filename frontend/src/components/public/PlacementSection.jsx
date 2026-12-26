@@ -9,7 +9,7 @@ export default function PlacementSection() {
       style={{
         background: '#ffffff',
         border: '2px solid #cbd5e1',
-        borderTop: '6px solid #062a36',
+        borderTop: '6px solid #592106',
         borderRadius: '12px',
         padding: '2.5rem',
         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.06)',
@@ -59,12 +59,12 @@ export default function PlacementSection() {
         marginBottom: '2.25rem'
       }}>
         {/* Metric 1 */}
-        <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '1.25rem', borderLeft: '4px solid #c59b27' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#c59b27', marginBottom: '0.35rem' }}>
+        <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '1.25rem', borderLeft: '4px solid #f5c349' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#f5c349', marginBottom: '0.35rem' }}>
             <Award size={18} />
             <span style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b' }}>Highest Package</span>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#062a36', margin: '0.2rem 0' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#592106', margin: '0.2rem 0' }}>
             ₹ 12.0 LPA
           </div>
           <div style={{ fontSize: '0.85rem', color: '#000000', fontWeight: 700 }}>
@@ -73,12 +73,12 @@ export default function PlacementSection() {
         </div>
 
         {/* Metric 2 */}
-        <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '1.25rem', borderLeft: '4px solid #0d5c75' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0d5c75', marginBottom: '0.35rem' }}>
+        <div style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '1.25rem', borderLeft: '4px solid #472510' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#472510', marginBottom: '0.35rem' }}>
             <TrendingUp size={18} />
             <span style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b' }}>Average Package</span>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#062a36', margin: '0.2rem 0' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#592106', margin: '0.2rem 0' }}>
             ₹ 3.0 – 4.5 LPA
           </div>
           <div style={{ fontSize: '0.85rem', color: '#000000', fontWeight: 700 }}>
@@ -92,7 +92,7 @@ export default function PlacementSection() {
             <Building2 size={18} />
             <span style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b' }}>Corporate Linkages</span>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#062a36', margin: '0.2rem 0' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#592106', margin: '0.2rem 0' }}>
             600+
           </div>
           <div style={{ fontSize: '0.85rem', color: '#000000', fontWeight: 700 }}>
@@ -106,7 +106,7 @@ export default function PlacementSection() {
             <Users size={18} />
             <span style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', color: '#64748b' }}>Placement Support</span>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#062a36', margin: '0.2rem 0' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#592106', margin: '0.2rem 0' }}>
             100%
           </div>
           <div style={{ fontSize: '0.85rem', color: '#000000', fontWeight: 700 }}>

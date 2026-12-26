@@ -82,7 +82,7 @@ export default function EventsSection() {
   const filteredEvents = activeTab === "all" ? events : events.filter(e => e.category.toLowerCase() === activeTab.toLowerCase());
 
   return (
-    <section className="section" id="events" style={{ background: '#eaffef' }}>
+    <section className="section" id="events" style={{ background: 'var(--bg-site)' }}>
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Campus Vitality</span>
@@ -141,7 +141,7 @@ export default function EventsSection() {
               {/* Date Box */}
               <div 
                 style={{
-                  background: 'linear-gradient(135deg, #062a36 0%, #0d5c75 100%)',
+                  background: 'linear-gradient(135deg, #592106 0%, #472510 100%)',
                   color: '#ffffff',
                   borderRadius: 'var(--radius-md)',
                   padding: '0.75rem 0.6rem',
@@ -165,15 +165,15 @@ export default function EventsSection() {
               {/* Content */}
               <div style={{ flexGrow: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', flexWrap: 'wrap', gap: '0.4rem' }}>
-                  <span style={{ background: '#f0f9ff', color: '#0d5c75', fontSize: '0.7rem', fontWeight: '800', padding: '0.15rem 0.5rem', borderRadius: 'var(--radius-sm)', letterSpacing: '0.4px' }}>
+                  <span style={{ background: '#f0f9ff', color: '#472510', fontSize: '0.7rem', fontWeight: '800', padding: '0.15rem 0.5rem', borderRadius: 'var(--radius-sm)', letterSpacing: '0.4px' }}>
                     {event.tag}
                   </span>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                    <MapPin size={12} color="#0d5c75" /> {event.venue}
+                    <MapPin size={12} color="#472510" /> {event.venue}
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.1rem', color: '#062a36', fontWeight: '800', lineHeight: '1.35', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.1rem', color: '#592106', fontWeight: '800', lineHeight: '1.35', marginBottom: '0.5rem' }}>
                   {event.title}
                 </h3>
 
@@ -183,7 +183,7 @@ export default function EventsSection() {
 
                 <a 
                   href="#admissions"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem', fontWeight: '700', color: '#0d5c75' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem', fontWeight: '700', color: '#472510' }}
                 >
                   Register / Event Inquiries <ArrowRight size={13} />
                 </a>

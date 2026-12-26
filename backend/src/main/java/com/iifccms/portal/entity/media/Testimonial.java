@@ -29,6 +29,15 @@ public class Testimonial {
     @Column(name = "company_or_designation", length = 200)
     private String companyOrDesignation;
 
+    @Column(length = 100)
+    private String batch;
+
+    @Column
+    private Integer rating = 5;
+
+    @Column(name = "video_url", length = 500)
+    private String videoUrl;
+
     @Column(name = "quote_text", columnDefinition = "TEXT", nullable = false)
     private String quoteText;
 
@@ -49,5 +58,6 @@ public class Testimonial {
         createdAt = ZonedDateTime.now();
         if (displayOrder == null) displayOrder = 0;
         if (active == null) active = true;
+        if (rating == null) rating = 5;
     }
 }

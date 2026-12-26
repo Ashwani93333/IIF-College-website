@@ -5,9 +5,11 @@ import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
 import { ExternalLink, Award, FileText, ChevronRight, CheckCircle2, Globe } from 'lucide-react';
 import { ccsuLogo } from '../assets/assetImages';
+import { useApp } from '../context/AppContext';
 
 
 export default function CcsuWeblinksPage() {
+  const { weblinks } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || 'about-ccsu';
 
@@ -111,7 +113,7 @@ export default function CcsuWeblinksPage() {
                   />
                   <div>
                     <h2 className="content-heading" style={{ margin: 0 }}>About Chaudhary Charan Singh University</h2>
-                    <span style={{ fontSize: '0.85rem', color: '#0d5c75', fontWeight: 800 }}>ESTD. 1965 • MEERUT, UTTAR PRADESH • NAAC A++ ACCREDITED</span>
+                    <span style={{ fontSize: '0.85rem', color: '#472510', fontWeight: 800 }}>ESTD. 1965 • MEERUT, UTTAR PRADESH • NAAC A++ ACCREDITED</span>
                   </div>
                 </div>
                 
@@ -151,20 +153,24 @@ export default function CcsuWeblinksPage() {
                 </p>
 
                 <div className="ccsu-links-grid">
-                  {officialLinks.map((link, idx) => (
+                  {(weblinks || []).length === 0 ? (
+                    <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No CCS University weblinks have been added yet.
+                    </div>
+                  ) : (weblinks || []).map((link, idx) => (
                     <a 
-                      key={idx} 
+                      key={link.id || idx} 
                       href={link.url} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="ccsu-link-card"
                     >
                       <div className="link-card-top">
-                        <span className="link-badge">{link.badge}</span>
+                        <span className="link-badge">{link.badge || 'Official Portal'}</span>
                         <ExternalLink size={16} className="ext-icon" />
                       </div>
                       <h3 className="link-title">{link.title}</h3>
-                      <p className="link-desc">{link.desc}</p>
+                      <p className="link-desc">{link.description || link.desc}</p>
                       <div className="link-footer-cta">
                         <span>{link.url} &rarr;</span>
                       </div>

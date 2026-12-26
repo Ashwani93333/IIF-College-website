@@ -3,25 +3,23 @@ import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, Image } from 'lucide-react';
 
 export default function AdminGalleryPage() {
-  const { gallery, addGalleryItem, deleteGalleryItem } = useApp();
+  const { gallery, galleryCategories, addGalleryItem, deleteGalleryItem, uploadFile } = useApp();
   const [modalOpen, setModalOpen] = useState(false);
+  const categories = galleryCategories?.length ? galleryCategories : ['Students Activity'];
 
   const [form, setForm] = useState({
     title: "",
-    category: "Campus",
+    category: categories[0],
     caption: "",
     imageUrl: "",
     isActive: true
   });
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (uploadEvent) => {
-        setForm(prev => ({ ...prev, imageUrl: uploadEvent.target.result }));
-      };
-      reader.readAsDataURL(file);
+      const url = await uploadFile(file, 'gallery');
+      setForm(prev => ({ ...prev, imageUrl: url }));
     }
   };
 
@@ -33,7 +31,7 @@ export default function AdminGalleryPage() {
     }
     addGalleryItem(form);
     setModalOpen(false);
-    setForm({ title: "", category: "Campus", caption: "", imageUrl: "", isActive: true });
+    setForm({ title: "", category: categories[0], caption: "", imageUrl: "", isActive: true });
   };
 
   return (
@@ -95,11 +93,9 @@ export default function AdminGalleryPage() {
                 <div className="form-group">
                   <label>Category *</label>
                   <select className="form-control" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
-                    <option value="Campus">Campus</option>
-                    <option value="Library">Library</option>
-                    <option value="Labs">Labs</option>
-                    <option value="Sports">Sports</option>
-                    <option value="Cultural">Cultural</option>
+                    {categories.map(category => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="form-group">

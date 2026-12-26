@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface HeroSlideRepository extends JpaRepository<HeroSlide, Long> {
+public interface  HeroSlideRepository extends JpaRepository<HeroSlide, Long> {
     List<HeroSlide> findByActiveTrueOrderByDisplayOrderAsc();
 }

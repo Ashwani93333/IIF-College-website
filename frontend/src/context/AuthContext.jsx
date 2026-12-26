@@ -1,15 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
-
-// Static demo credentials (no backend connection)
-export const DEMO_ACCOUNTS = [
-  {
-    email: "admin@iifccms.edu.in",
-    password: "Admin@IIFCCMS2026!",
-    name: "IIFCCMS System Administrator",
-    role: "ROLE_SUPER_ADMIN",
-    roleLabel: "Super Administrator"
-  }
-];
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { apiClient } from '../api/apiClient';
 
 const AuthContext = createContext();
 
@@ -22,68 +12,136 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
-
+  // Admin routes stay blocked until the stored JWT has been verified against
+  // the backend, so a forged localStorage entry cannot open the admin panel.
+  const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
 
-  const login = async (usernameOrEmail, password) => {
+  const roleLabelFor = (role) => {
+    if (role === 'ROLE_SUPER_ADMIN') return 'Super Administrator';
+    if (role === 'ROLE_ACADEMIC_ADMIN') return 'Academic Administrator';
+    if (role === 'ROLE_ADMISSION_OFFICER') return 'Admission Officer';
+    return role ? role.replace('ROLE_', '').replace(/_/g, ' ') : 'Administrator';
+  };
+
+  const buildUserFromResponse = (res, token) => {
+    const roles = Array.isArray(res.roles) ? res.roles : [];
+    // Never assume elevated privileges when the backend omits roles.
+    const primaryRole = roles[0] || res.role || 'ROLE_STAFF';
+    return {
+      email: res.email,
+      name: res.fullName || res.username || 'Administrator',
+      role: primaryRole,
+      roles,
+      roleLabel: roleLabelFor(primaryRole),
+      token
+    };
+  };
+
+  const persistSession = (userData) => {
+    setCurrentUser(userData);
+    localStorage.setItem('iifccms_auth_token', userData.token);
+    localStorage.setItem('iifccms_auth_user', JSON.stringify(userData));
+    window.dispatchEvent(new CustomEvent('iifccms:auth-changed', { detail: { authenticated: true } }));
+  };
+
+  const clearLocalSession = () => {
+    setCurrentUser(null);
+    localStorage.removeItem('iifccms_auth_token');
+    localStorage.removeItem('iifccms_auth_user');
+  };
+
+  // Verify any persisted session with the backend on first load. Invalid or
+  // expired tokens are discarded, and the admin panel remains protected.
+  useEffect(() => {
+    let active = true;
+    const verifySession = async () => {
+      const token = localStorage.getItem('iifccms_auth_token');
+      if (!token) {
+        clearLocalSession();
+        if (active) setAuthLoading(false);
+        return;
+      }
+      try {
+        const me = await apiClient.getMe();
+        if (!active) return;
+        const userData = buildUserFromResponse(me, token);
+        setCurrentUser(userData);
+        localStorage.setItem('iifccms_auth_user', JSON.stringify(userData));
+      } catch {
+        if (!active) return;
+        clearLocalSession();
+        window.dispatchEvent(new CustomEvent('iifccms:auth-changed', { detail: { authenticated: false } }));
+      } finally {
+        if (active) setAuthLoading(false);
+      }
+    };
+    verifySession();
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep React state in sync when the API layer clears an expired session.
+  useEffect(() => {
+    const handleAuthChanged = () => {
+      try {
+        const stored = localStorage.getItem('iifccms_auth_user');
+        setCurrentUser(stored ? JSON.parse(stored) : null);
+      } catch {
+        setCurrentUser(null);
+      }
+    };
+    window.addEventListener('iifccms:auth-changed', handleAuthChanged);
+    return () => window.removeEventListener('iifccms:auth-changed', handleAuthChanged);
+  }, []);
+
+  const login = async (email, password) => {
     setAuthError("");
-    setIsLoading(true);
-
-    // Authenticate against static demo accounts only
-    const matched = DEMO_ACCOUNTS.find(
-      acc => (acc.email.toLowerCase() === usernameOrEmail.trim().toLowerCase() ||
-              acc.email.split('@')[0] === usernameOrEmail.trim().toLowerCase()) && 
-              acc.password === password
-    );
-
-    if (matched) {
-      const userData = {
-        email: matched.email,
-        name: matched.name,
-        role: matched.role,
-        roleLabel: matched.roleLabel,
-        token: "demo-jwt-token-" + Date.now()
-      };
-      setCurrentUser(userData);
-      localStorage.setItem('iifccms_auth_user', JSON.stringify(userData));
-      setIsLoading(false);
+    try {
+      const res = await apiClient.login(email.trim(), password);
+      const userData = buildUserFromResponse(res, res.accessToken);
+      persistSession(userData);
       return { success: true };
-    } else {
-      const err = "Invalid credentials. Please verify your email / username & password, or use the one-click demo login buttons below.";
-      setAuthError(err);
-      setIsLoading(false);
-      return { success: false, error: err };
+    } catch (apiErr) {
+      // Never fall back to hard-coded credentials. Access is granted only by
+      // the backend's authenticated identity provider.
+      let message;
+      if (apiErr?.status === 0) {
+        message = "Unable to reach the secure authentication server. Please try again.";
+      } else if (apiErr?.status === 429) {
+        message = apiErr.message || "Too many failed attempts. Please try again later.";
+      } else {
+        message = "Invalid credentials. Please verify your email and password.";
+      }
+      setAuthError(message);
+      return { success: false, error: message };
     }
   };
 
   const logout = () => {
-    setCurrentUser(null);
-    localStorage.removeItem('iifccms_auth_user');
+    clearLocalSession();
+    window.dispatchEvent(new CustomEvent('iifccms:auth-changed', { detail: { authenticated: false } }));
   };
 
   const hasRole = (requiredRoles) => {
     if (!currentUser) return false;
-    if (currentUser.role === 'ROLE_SUPER_ADMIN' || (currentUser.roles && currentUser.roles.includes('ROLE_SUPER_ADMIN'))) {
-      return true;
-    }
+    if (currentUser.role === 'ROLE_SUPER_ADMIN') return true;
     if (Array.isArray(requiredRoles)) {
-      return requiredRoles.some(r => r === currentUser.role || (currentUser.roles && currentUser.roles.includes(r)));
+      return requiredRoles.includes(currentUser.role);
     }
-    return currentUser.role === requiredRoles || (currentUser.roles && currentUser.roles.includes(requiredRoles));
+    return currentUser.role === requiredRoles;
   };
 
   return (
     <AuthContext.Provider value={{
       currentUser,
       isAuthenticated: !!currentUser,
-      isLoading,
+      authLoading,
       login,
       logout,
       hasRole,
       authError,
-      setAuthError,
-      demoAccounts: DEMO_ACCOUNTS
+      setAuthError
     }}>
       {children}
     </AuthContext.Provider>

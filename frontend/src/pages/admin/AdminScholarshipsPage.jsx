@@ -80,8 +80,8 @@ export default function AdminScholarshipsPage() {
       {/* Official Slabs Matrix Card */}
       <div className="data-card" style={{ marginBottom: '1.75rem', padding: '1.5rem', background: '#ffffff', borderLeft: '5px solid #15803d' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.85rem' }}>
-          <Sparkles size={20} style={{ color: '#c59b27' }} />
-          <h3 style={{ fontSize: '1.15rem', color: '#062a36', margin: 0, fontWeight: 900 }}>
+          <Sparkles size={20} style={{ color: '#f5c349' }} />
+          <h3 style={{ fontSize: '1.15rem', color: '#592106', margin: 0, fontWeight: 900 }}>
             Official Institutional Fee Concession Slabs (Public Fee Calculator Matrix)
           </h3>
         </div>
@@ -93,28 +93,28 @@ export default function AdminScholarshipsPage() {
           <div style={{ background: '#f0fdf4', border: '1.5px solid #bbf7d0', padding: '1rem', borderRadius: '6px' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#166534', textTransform: 'uppercase' }}>Tier 1: High Distinction</span>
             <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#15803d', margin: '0.2rem 0' }}>80% &amp; Above</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#062a36' }}>25% Tuition Waiver</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#592106' }}>25% Tuition Waiver</div>
             <span style={{ fontSize: '0.78rem', color: '#475569' }}>Up to ₹20,000/yr benefit</span>
           </div>
 
           <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', padding: '1rem', borderRadius: '6px' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0369a1', textTransform: 'uppercase' }}>Tier 2: Academic Merit</span>
             <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0369a1', margin: '0.2rem 0' }}>70% – 79.9%</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#062a36' }}>15% Tuition Waiver</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#592106' }}>15% Tuition Waiver</div>
             <span style={{ fontSize: '0.78rem', color: '#475569' }}>Up to ₹12,000/yr benefit</span>
           </div>
 
           <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', padding: '1rem', borderRadius: '6px' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#854d0e', textTransform: 'uppercase' }}>Tier 3: Merit / Means</span>
             <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#854d0e', margin: '0.2rem 0' }}>60% – 69.9%</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#062a36' }}>10% Tuition Waiver</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#592106' }}>10% Tuition Waiver</div>
             <span style={{ fontSize: '0.78rem', color: '#475569' }}>Up to ₹8,000/yr benefit</span>
           </div>
 
           <div style={{ background: '#fef2f2', border: '1.5px solid #fecaca', padding: '1rem', borderRadius: '6px' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#b91c1c', textTransform: 'uppercase' }}>Base Eligibility</span>
             <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#b91c1c', margin: '0.2rem 0' }}>50% (General)</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#062a36' }}>Standard Tuition</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#592106' }}>Standard Tuition</div>
             <span style={{ fontSize: '0.78rem', color: '#475569' }}>45% for SC/ST/OBC</span>
           </div>
         </div>
@@ -162,10 +162,10 @@ export default function AdminScholarshipsPage() {
 
               <div style={{ background: '#f8fafc', padding: '0.9rem', borderRadius: '6px', border: '1px solid #e2e8f0', marginBottom: '1rem', fontSize: '0.84rem' }}>
                 <div style={{ marginBottom: '0.35rem' }}>
-                  <strong style={{ color: '#062a36' }}>Eligibility:</strong> {sc.eligibility}
+                  <strong style={{ color: '#592106' }}>Eligibility:</strong> {sc.eligibility}
                 </div>
                 <div>
-                  <strong style={{ color: '#062a36' }}>Max Benefit:</strong> Upto ₹{Number(sc.maxBenefit || 50000).toLocaleString()}/-
+                  <strong style={{ color: '#592106' }}>Max Benefit:</strong> Upto ₹{Number(sc.maxBenefit || 50000).toLocaleString()}/-
                 </div>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function AdminScholarshipsPage() {
               <button 
                 onClick={() => handleOpenEdit(sc)}
                 className="btn-outline-white" 
-                style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', color: '#062a36', borderColor: '#cbd5e1' }}
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', color: '#592106', borderColor: '#cbd5e1' }}
               >
                 Modify
               </button>

@@ -203,29 +203,22 @@ INSERT INTO roles (id, name) VALUES
 (3, 'ROLE_ADMISSION_OFFICER')
 ON CONFLICT (id) DO NOTHING;
 
--- Default Super Admin User (Password: Admin@IIFCCMS2026!)
--- BCrypt: $2a$10$w8LqBqJj07/Fk/k1k.V66OHxV6rC2F1iL3O7GvV.z.Lq8GzX6L8gW
-INSERT INTO users (id, username, email, password_hash, full_name, is_active) VALUES 
-(1, 'admin', 'admin@iifccms.edu.in', '$2a$10$w8LqBqJj07/Fk/k1k.V66OHxV6rC2F1iL3O7GvV.z.Lq8GzX6L8gW', 'IIFCCMS System Administrator', TRUE)
-ON CONFLICT (id) DO NOTHING;
+-- NOTE: The default administrator account is created at application start-up
+-- (see PortalApplication#initDefaultAdmin). Its password is supplied through
+-- the ADMIN_INITIAL_PASSWORD environment variable or generated securely on
+-- first run. No credentials are seeded in source control.
 
-INSERT INTO user_roles (user_id, role_id) VALUES 
-(1, 1)
-ON CONFLICT (user_id, role_id) DO NOTHING;
-
--- Notice Categories
+-- Notice Categories (fixed public portal taxonomy)
 INSERT INTO notice_categories (id, name) VALUES 
-(1, 'Academic'),
-(2, 'Examination'),
-(3, 'Admission'),
-(4, 'General'),
-(5, 'Press Releases')
+(1, 'Notice'),
+(2, 'Press Release'),
+(3, 'Government Schemes')
 ON CONFLICT (id) DO NOTHING;
 
 -- Initial Notices
 INSERT INTO notices (id, category_id, title, slug, content, is_pinned, is_active, publish_date) VALUES 
-(1, 3, 'Admissions Open for Academic Session 2026-27 (B.Com, BBA, B.A.)', 'admissions-open-2026-27', 'Applications are invited from eligible candidates for admission into B.Com, B.B.A., and B.A. courses under NEP 2020 at IIFCCMS Greater Noida.', TRUE, TRUE, CURRENT_DATE),
-(2, 2, 'CCSU Odd Semester Examination Schedule Notification', 'ccsu-odd-semester-exam-schedule', 'Chaudhary Charan Singh University, Meerut has released the official timetable for the upcoming semester examinations for affiliated college code 472.', TRUE, TRUE, CURRENT_DATE),
+(1, 1, 'Admissions Open for Academic Session 2026-27 (B.Com, BBA, B.A.)', 'admissions-open-2026-27', 'Applications are invited from eligible candidates for admission into B.Com, B.B.A., and B.A. courses under NEP 2020 at IIFCCMS Greater Noida.', TRUE, TRUE, CURRENT_DATE),
+(2, 1, 'CCSU Odd Semester Examination Schedule Notification', 'ccsu-odd-semester-exam-schedule', 'Chaudhary Charan Singh University, Meerut has released the official timetable for the upcoming semester examinations for affiliated college code 472.', TRUE, TRUE, CURRENT_DATE),
 (3, 1, 'National Education Policy (NEP 2020) Multidisciplinary Curriculum Blueprint', 'nep-2020-multidisciplinary-framework', 'Comprehensive guidelines on major, minor, and skill enhancement vocational courses as structured for BBA and B.Com undergraduate programs.', FALSE, TRUE, CURRENT_DATE)
 ON CONFLICT (id) DO NOTHING;
 

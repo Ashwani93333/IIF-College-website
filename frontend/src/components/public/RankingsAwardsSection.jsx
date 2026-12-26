@@ -54,7 +54,7 @@ export default function RankingsAwardsSection() {
   ];
 
   return (
-    <section className="section" id="rankings" style={{ background: '#eaffef' }}>
+    <section className="section" id="rankings" style={{ background: 'var(--bg-site)' }}>
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Institutional Pedigree</span>
@@ -93,7 +93,7 @@ export default function RankingsAwardsSection() {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: '800', color: '#0d5c75', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: '800', color: '#472510', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
                       {item.badge}
                     </span>
                     <span style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.75rem', fontWeight: '800', padding: '0.2rem 0.55rem', borderRadius: 'var(--radius-sm)' }}>
@@ -102,10 +102,10 @@ export default function RankingsAwardsSection() {
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                    <div style={{ width: '42px', height: '42px', borderRadius: 'var(--radius-md)', background: '#0d5c75', color: '#fde047', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <div style={{ width: '42px', height: '42px', borderRadius: 'var(--radius-md)', background: '#472510', color: '#fde047', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <IconComponent size={22} />
                     </div>
-                    <h3 style={{ fontSize: '1.15rem', color: '#062a36', lineHeight: '1.3' }}>
+                    <h3 style={{ fontSize: '1.15rem', color: '#592106', lineHeight: '1.3' }}>
                       {item.title}
                     </h3>
                   </div>
@@ -115,8 +115,8 @@ export default function RankingsAwardsSection() {
                   </p>
                 </div>
 
-                <div style={{ borderTop: '1px dashed #e2e8f0', paddingTop: '0.85rem', marginTop: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#0d5c75', fontWeight: '700' }}>
-                  <CheckCircle2 size={15} color="#0d5c75" />
+                <div style={{ borderTop: '1px dashed #e2e8f0', paddingTop: '0.85rem', marginTop: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: '#472510', fontWeight: '700' }}>
+                  <CheckCircle2 size={15} color="#472510" />
                   <span>Verified Institutional Compliance</span>
                 </div>
               </div>

@@ -9,14 +9,14 @@ export default function LandingPlacementSection() {
       value: '₹ 12.0 LPA',
       detail: 'Corporate & Financial Advisory',
       icon: Award,
-      accentColor: '#dfb235'
+      accentColor: '#ffcc4e'
     },
     {
       label: 'Average Package',
       value: '₹ 3.0 – 4.5 LPA',
       detail: 'Undergraduate Degree Cohort',
       icon: TrendingUp,
-      accentColor: '#0d5c75'
+      accentColor: '#472510'
     },
     {
       label: 'Corporate Linkages',
@@ -50,7 +50,7 @@ export default function LandingPlacementSection() {
   ];
 
   return (
-    <section className="section landing-placements-section" id="placements" style={{ background: '#eaffef' }}>
+    <section className="section landing-placements-section theme-light-band" id="placements">
       <div className="container">
         {/* Section Header matching benchmark title design */}
         <div className="landing-section-header">
@@ -103,7 +103,7 @@ export default function LandingPlacementSection() {
                     <IconComp size={18} />
                   </div>
                 </div>
-                <div style={{ fontSize: '1.95rem', fontWeight: 900, color: '#062a36', marginBottom: '0.35rem', lineHeight: 1.15 }}>
+                <div style={{ fontSize: '1.95rem', fontWeight: 900, color: '#592106', marginBottom: '0.35rem', lineHeight: 1.15 }}>
                   {m.value}
                 </div>
                 <div style={{ fontSize: '0.92rem', color: '#1e293b', fontWeight: 600 }}>
@@ -134,8 +134,8 @@ export default function LandingPlacementSection() {
             borderBottom: '1px solid #f1f5f9'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Briefcase size={18} color="#0d5c75" />
-              <span style={{ fontSize: '1.02rem', fontWeight: 800, color: '#062a36', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
+              <Briefcase size={18} color="#472510" />
+              <span style={{ fontSize: '1.02rem', fontWeight: 800, color: '#592106', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
                 Prominent Industry Partners &amp; Sectors
               </span>
             </div>
@@ -161,7 +161,7 @@ export default function LandingPlacementSection() {
                   padding: '0.45rem 0.95rem',
                   fontSize: '0.88rem',
                   fontWeight: 700,
-                  color: '#062a36',
+                  color: '#592106',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem'
@@ -189,7 +189,7 @@ export default function LandingPlacementSection() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              background: '#062a36',
+              background: '#592106',
               color: '#ffffff',
               padding: '0.75rem 1.6rem',
               borderRadius: '8px',
@@ -201,7 +201,7 @@ export default function LandingPlacementSection() {
             }}
           >
             <span>View Comprehensive Placement Details</span>
-            <ArrowRight size={16} color="#dfb235" />
+            <ArrowRight size={16} color="#ffcc4e" />
           </Link>
           <Link
             to="/application-form"
@@ -209,8 +209,8 @@ export default function LandingPlacementSection() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              background: 'linear-gradient(135deg, #dfb235 0%, #c59b27 100%)',
-              color: '#062a36',
+              background: 'linear-gradient(135deg, #ffcc4e 0%, #f5c349 100%)',
+              color: '#592106',
               padding: '0.75rem 1.6rem',
               borderRadius: '8px',
               fontWeight: 900,

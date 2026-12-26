@@ -47,9 +47,19 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            // Missing/expired credentials return 401 (the client clears its session);
+            // an authenticated user without the required role receives 403.
+            .exceptionHandling(handling -> handling
+                .authenticationEntryPoint((request, response, authException) ->
+                        response.sendError(jakarta.servlet.http.HttpServletResponse.SC_UNAUTHORIZED,
+                                "Authentication required"))
+                .accessDeniedHandler((request, response, accessDeniedException) ->
+                        response.sendError(jakarta.servlet.http.HttpServletResponse.SC_FORBIDDEN,
+                                "Insufficient privileges"))
+            )
             .authorizeHttpRequests(authorize -> authorize
-                // Public authentication & health check
-                .requestMatchers("/auth/**").permitAll()
+                // Public authentication & health check (login only; /auth/me is protected)
+                .requestMatchers("/auth/login", "/auth/status").permitAll()
                 .requestMatchers("/error").permitAll()
                 // Public dynamic content endpoints
                 .requestMatchers("/public/**").permitAll()
@@ -57,8 +67,8 @@ public class SecurityConfig {
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 // Options pre-flight
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                // All admin panel endpoints require authentication
-                .requestMatchers("/admin/**").authenticated()
+                // Admin panel endpoints require an authenticated administrative role
+                .requestMatchers("/admin/**").hasAnyRole("SUPER_ADMIN", "ACADEMIC_ADMIN", "ADMISSION_OFFICER")
                 .anyRequest().authenticated()
             );
 
@@ -70,7 +80,11 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000"));
+        // Allow any local dev port (Vite falls back to 5174/5175 when 5173 is busy).
+        configuration.setAllowedOriginPatterns(Arrays.asList(
+                "http://localhost:*",
+                "http://127.0.0.1:*"
+        ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "X-Requested-With", "Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"));
         configuration.setExposedHeaders(List.of("Authorization"));

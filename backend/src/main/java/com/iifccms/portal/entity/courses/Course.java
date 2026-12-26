@@ -78,6 +78,9 @@ public class Course {
     @Column(name = "career_scope_json", columnDefinition = "TEXT")
     private String careerScopeJson;
 
+    @Column(name = "highlights_json", columnDefinition = "TEXT")
+    private String highlightsJson;
+
     @Column(name = "is_admissions_open", nullable = false)
     private Boolean admissionsOpen = true;
 

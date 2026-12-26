@@ -63,8 +63,16 @@ public class PublicPortalController {
     }
 
     // --- Notices & Circulars ---
+    @GetMapping("/notice-categories")
+    public ResponseEntity<List<NoticeCategory>> getNoticeCategories() {
+        return ResponseEntity.ok(noticeService.getNoticeCategories());
+    }
+
     @GetMapping("/notices")
-    public ResponseEntity<List<Notice>> getActiveNotices() {
+    public ResponseEntity<List<Notice>> getActiveNotices(@RequestParam(required = false) String category) {
+        if (category != null && !category.isBlank()) {
+            return ResponseEntity.ok(noticeService.getActiveNoticesByCategory(category));
+        }
         return ResponseEntity.ok(noticeService.getAllActiveNotices());
     }
 
@@ -102,10 +110,15 @@ public class PublicPortalController {
         return ResponseEntity.ok(mediaService.getActiveTestimonials());
     }
 
-    // --- Gallery & Hero Slides ---
+    // --- Gallery & Hero Slides (gallery powers both Campus Highlights and Photo Gallery) ---
     @GetMapping("/gallery")
     public ResponseEntity<List<MediaGallery>> getGallery(@RequestParam(required = false) String category) {
-        return ResponseEntity.ok(mediaService.getGalleryPhotos(category));
+        return ResponseEntity.ok(mediaService.getPublicGalleryPhotos(category));
+    }
+
+    @GetMapping("/gallery/categories")
+    public ResponseEntity<List<String>> getGalleryCategories() {
+        return ResponseEntity.ok(mediaService.getGalleryCategories(true));
     }
 
     @GetMapping("/hero-slides")

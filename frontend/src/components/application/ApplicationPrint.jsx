@@ -69,9 +69,9 @@ export default function ApplicationPrint({ data = null, isDraft = false }) {
           ==================================================================== */}
       <div className="print-page" style={{
         width: '194mm',
-        minHeight: '277mm',
-        margin: '0 auto 10mm auto',
-        padding: '7mm 8mm',
+        minHeight: '262mm',
+        margin: '0 auto',
+        padding: '6mm 7mm',
         border: '1.5px solid #000000',
         boxSizing: 'border-box',
         position: 'relative',
@@ -628,14 +628,13 @@ export default function ApplicationPrint({ data = null, isDraft = false }) {
           ==================================================================== */}
       <div className="print-page print-page-break" style={{
         width: '194mm',
-        minHeight: '277mm',
-        margin: '0 auto 10mm auto',
-        padding: '7mm 8mm',
+        minHeight: '262mm',
+        margin: '0 auto',
+        padding: '6mm 7mm',
         border: '1.5px solid #000000',
         boxSizing: 'border-box',
         position: 'relative',
-        background: '#ffffff',
-        pageBreakBefore: 'always'
+        background: '#ffffff'
       }}>
         {/* Draft Watermark */}
         {isDraft && (
@@ -850,14 +849,13 @@ export default function ApplicationPrint({ data = null, isDraft = false }) {
       {needsContinuation && (
         <div className="print-page print-page-break" style={{
           width: '194mm',
-          minHeight: '277mm',
-          margin: '0 auto 10mm auto',
-          padding: '7mm 8mm',
+          minHeight: '262mm',
+          margin: '0 auto',
+          padding: '6mm 7mm',
           border: '1.5px solid #000000',
           boxSizing: 'border-box',
           position: 'relative',
-          background: '#ffffff',
-          pageBreakBefore: 'always'
+          background: '#ffffff'
         }}>
           {isDraft && (
             <div className="draft-watermark" style={{

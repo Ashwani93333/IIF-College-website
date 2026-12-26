@@ -73,7 +73,7 @@ export default function AdmissionsSection({ prefillData }) {
     setStep(prev => prev + 1);
   };
 
-  const handleFinalSubmit = (e) => {
+  const handleFinalSubmit = async (e) => {
     e.preventDefault();
     const finalCourse = courses.find(c => c.id === Number(formData.courseId)) || courses[0];
     const payload = {
@@ -81,7 +81,7 @@ export default function AdmissionsSection({ prefillData }) {
       courseCode: finalCourse.code,
       courseTitle: finalCourse.title
     };
-    const createdApp = submitApplication(payload);
+    const createdApp = await submitApplication(payload);
     setSubmittedApp(createdApp);
     setStep(4);
   };
@@ -91,7 +91,7 @@ export default function AdmissionsSection({ prefillData }) {
   };
 
   return (
-    <section className="section" id="admissions" style={{ background: '#eaffef' }}>
+    <section className="section" id="admissions" style={{ background: 'var(--bg-white)' }}>
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Admissions Desk</span>

@@ -29,6 +29,15 @@ public class Faculty {
     @Column(length = 255, nullable = false)
     private String qualifications;
 
+    @Column(length = 255)
+    private String specialization;
+
+    @Column(length = 120)
+    private String experience;
+
+    @Column(length = 40)
+    private String phone;
+
     @Column(length = 120)
     private String email;
 

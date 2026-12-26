@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Camera, Image, Sparkles, X, ChevronRight, 
   Building2, Users, Award, BookOpen, Layers 
 } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
 
 // Import all 27 authentic institutional photos from assets/photo-gallery
 import img01 from '../../assets/photo-gallery/20170504_185443.jpg';
@@ -233,16 +234,34 @@ const GALLERY_ITEMS = [
 ];
 
 export default function GallerySection() {
+  const { gallery, galleryCategories } = useApp();
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const categories = [
-    "All",
-    "Global Dignitaries",
-    "Seminars & Conclaves",
-    "Campus & Architecture",
-    "Academic Facilities"
-  ];
+  // Admin-uploaded photos are the source of truth. The curated static archive
+  // remains as a fallback so the page is never empty before the first upload.
+  // Inactive records are hidden from the public view.
+  const activeGallery = useMemo(
+    () => (gallery || []).filter(item => item.active !== false),
+    [gallery]
+  );
+  const galleryItems = activeGallery.length > 0 ? activeGallery : GALLERY_ITEMS;
+
+  const categories = useMemo(() => {
+    const present = galleryItems.map(item => item.category).filter(Boolean);
+    const ordered = activeGallery.length > 0
+      ? [...(galleryCategories || []), ...present]
+      : present;
+    return ["All", ...Array.from(new Set(ordered))];
+  }, [activeGallery.length, galleryCategories, galleryItems]);
+
+  // If an admin removes the last photo of the selected category, fall back to
+  // the "All" view instead of showing an empty grid.
+  useEffect(() => {
+    if (activeCategory !== "All" && !categories.includes(activeCategory)) {
+      setActiveCategory("All");
+    }
+  }, [activeCategory, categories]);
 
   // Close modal on Escape
   useEffect(() => {
@@ -259,7 +278,7 @@ export default function GallerySection() {
     };
   }, [selectedImage]);
 
-  const filteredGallery = GALLERY_ITEMS.filter(item => {
+  const filteredGallery = galleryItems.filter(item => {
     if (activeCategory === "All") return true;
     return item.category === activeCategory;
   });
@@ -275,8 +294,8 @@ export default function GallerySection() {
             A curated photographic showcase of our 6.47-acre Greater Noida campus, smart lecture halls, central library, high-level dignitary convocations, and academic seminars.
           </p>
         </div>
-        <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '0.4rem 0.85rem', borderRadius: '8px', fontSize: '0.82rem', fontWeight: '700', color: '#062a36', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-          <Image size={15} color="#c59b27" />
+        <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '0.4rem 0.85rem', borderRadius: '8px', fontSize: '0.82rem', fontWeight: '700', color: '#592106', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+          <Image size={15} color="#f5c349" />
           <span>{filteredGallery.length} {filteredGallery.length === 1 ? 'Photograph' : 'Photographs'}</span>
         </div>
       </div>
@@ -284,7 +303,7 @@ export default function GallerySection() {
       {/* Filter Category Pills */}
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
         {categories.map(cat => {
-          const count = cat === "All" ? GALLERY_ITEMS.length : GALLERY_ITEMS.filter(i => i.category === cat).length;
+          const count = cat === "All" ? galleryItems.length : galleryItems.filter(i => i.category === cat).length;
           const isActive = activeCategory === cat;
           return (
             <button
@@ -297,8 +316,8 @@ export default function GallerySection() {
                 fontSize: '0.82rem',
                 fontWeight: '700',
                 border: '1.5px solid',
-                borderColor: isActive ? '#062a36' : '#e2e8f0',
-                background: isActive ? '#062a36' : '#ffffff',
+                borderColor: isActive ? '#592106' : '#e2e8f0',
+                background: isActive ? '#592106' : '#ffffff',
                 color: isActive ? '#ffffff' : '#334155',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -313,8 +332,8 @@ export default function GallerySection() {
                 fontSize: '0.72rem',
                 padding: '0.1rem 0.45rem',
                 borderRadius: '999px',
-                background: isActive ? '#dfb235' : '#f1f5f9',
-                color: '#062a36',
+                background: isActive ? '#ffcc4e' : '#f1f5f9',
+                color: '#592106',
                 fontWeight: '800'
               }}>
                 {count}
@@ -341,7 +360,7 @@ export default function GallerySection() {
               boxShadow: '0 4px 14px rgba(0, 0, 0, 0.06)',
               height: '240px',
               cursor: 'pointer',
-              background: '#062a36',
+              background: '#592106',
               border: '1px solid #e2e8f0'
             }}
           >
@@ -365,13 +384,13 @@ export default function GallerySection() {
               bottom: 0,
               left: 0,
               right: 0,
-              background: 'linear-gradient(180deg, transparent 0%, rgba(6, 42, 54, 0.95) 45%, #062a36 100%)',
+              background: 'linear-gradient(180deg, transparent 0%, rgba(6, 42, 54, 0.95) 45%, #592106 100%)',
               padding: '1.25rem 1rem 0.85rem',
               color: '#ffffff'
             }}>
               <span style={{
-                background: '#dfb235',
-                color: '#062a36',
+                background: '#ffcc4e',
+                color: '#592106',
                 fontSize: '0.68rem',
                 fontWeight: '800',
                 padding: '0.15rem 0.5rem',
