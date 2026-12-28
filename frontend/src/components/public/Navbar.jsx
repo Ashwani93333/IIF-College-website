@@ -46,7 +46,6 @@ export default function Navbar() {
           items: [
             { label: "Managing Committee", tab: "managing-committee" },
             { label: "Advisory Council", tab: "advisory-council" },
-            { label: "Principal", tab: "principal" },
             { label: "Approvals & Affiliations", tab: "approvals-affiliations" }
           ]
         },
@@ -75,8 +74,6 @@ export default function Navbar() {
       items: [
         { label: "Registration Process", tab: "registration" },
         { label: "Admission Notice", tab: "notice" },
-        { label: "Information Brochure", tab: "brochure" },
-        { label: "IIFCCMS Presentation", tab: "presentation" },
         { label: "Apply Online (Application Form)", path: "/application-form" },
         { label: "Fees", tab: "fees" },
         { label: "How to pay fee ?", tab: "fee-payment" },

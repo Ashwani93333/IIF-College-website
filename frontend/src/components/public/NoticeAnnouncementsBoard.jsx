@@ -21,13 +21,14 @@ const TAB_ICONS = {
  * AppContext, so anything published in the admin panel appears here.
  */
 export default function NoticeAnnouncementsBoard({ style }) {
-  const { notices } = useApp();
+  const { notices, isDataLoading, dataStatus } = useApp();
   const [activeTab, setActiveTab] = useState('notice-board');
   const [filterText, setFilterText] = useState('');
 
   const activeConfig = NOTICE_CATEGORIES.find(tab => tab.key === activeTab) || NOTICE_CATEGORIES[0];
   const categoryNotices = noticesForCategory(notices, activeConfig.category);
   const currentNotices = searchNotices(categoryNotices, filterText);
+  const noticesLoading = isDataLoading || dataStatus?.notices === 'loading';
 
   return (
     <div className="announcements-main-wrapper" style={style}>
@@ -78,11 +79,21 @@ export default function NoticeAnnouncementsBoard({ style }) {
 
         {/* In-Section Scrollable List Container */}
         <div className="announcements-scroll-area">
-          {currentNotices.length === 0 ? (
+          {noticesLoading ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', padding: '0.5rem 0' }} aria-busy="true">
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#742600' }}>Loading notices...</div>
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="announcement-item-card" style={{ padding: '1rem' }}>
+                  <div className="iif-skeleton" style={{ height: '16px', width: '68%', marginBottom: '0.55rem' }} />
+                  <div className="iif-skeleton" style={{ height: '12px', width: '40%' }} />
+                </div>
+              ))}
+            </div>
+          ) : currentNotices.length === 0 ? (
             <div className="announcements-empty-state">
               {filterText
                 ? `No announcements found matching "${filterText}".`
-                : `No ${activeConfig.label.toLowerCase()} have been published yet.`}
+                : 'No new notices right now.'}
             </div>
           ) : (
             currentNotices.map(item => {

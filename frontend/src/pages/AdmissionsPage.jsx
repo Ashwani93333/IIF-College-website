@@ -26,8 +26,6 @@ export default function AdmissionsPage() {
   const tabs = [
     { key: 'registration', label: 'Registration Process', icon: <FileCheck size={17} /> },
     { key: 'notice', label: 'Admission Notice', icon: <Bell size={17} /> },
-    { key: 'brochure', label: 'Information Brochure', icon: <Download size={17} /> },
-    { key: 'presentation', label: 'IIFCCMS Presentation', icon: <MonitorPlay size={17} /> },
     { key: 'apply', label: 'Application Form', icon: <FileEdit size={17} /> },
     { key: 'fees', label: 'Fees & Scholarship', icon: <CreditCard size={17} /> },
     { key: 'fee-payment', label: 'How to pay fee ?', icon: <HelpCircle size={17} /> },
@@ -168,70 +166,6 @@ export default function AdmissionsPage() {
                   <div className="notice-sign">
                     <strong>Registrar / Admission Secretariat</strong><br />
                     IIF College of Commerce and Management Studies
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* 3. Information Brochure */}
-            {currentTab === 'brochure' && (
-              <div className="tab-content-card">
-                <div className="content-badge">DIGITAL PROSPECTUS</div>
-                <h2 className="content-heading">Information Brochure</h2>
-
-                <p className="tab-lead-desc">
-                  Download the comprehensive institutional brochure containing full course details, faculty profiles, campus facilities, and placement track record.
-                </p>
-
-                <div className="brochure-download-card">
-                  <div className="brochure-mockup-icon">
-                    <FileText size={48} />
-                  </div>
-                  <div className="brochure-meta">
-                    <h3>IIFCCMS Information Prospectus</h3>
-                    <p>Format: PDF Document • Size: 4.8 MB • Language: English</p>
-                    <ul className="brochure-highlights">
-                      <li>Complete course structure for B.Com, BBA &amp; B.A.</li>
-                      <li>Scholarship criteria &amp; fee tables</li>
-                      <li>Placement partner directory &amp; alumni success stories</li>
-                    </ul>
-                    <a 
-                      href="#download" 
-                      onClick={(e) => { e.preventDefault(); alert("IIFCCMS Prospectus downloaded successfully."); }}
-                      className="btn-primary-gold"
-                      style={{ fontSize: '0.85rem', fontWeight: 800 }}
-                    >
-                      <Download size={16} /> Download Full Brochure (PDF)
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* 4. IIFCCMS Presentation */}
-            {currentTab === 'presentation' && (
-              <div className="tab-content-card">
-                <div className="content-badge">CAMPUS SLIDE DECK</div>
-                <h2 className="content-heading">IIFCCMS Institutional Presentation</h2>
-
-                <p className="tab-lead-desc">
-                  Explore our corporate overview presentation detailing 35+ years group pedigree, distinguished faculty, and academic infrastructure.
-                </p>
-
-                <div className="presentation-frame-wrap">
-                  <div className="presentation-slide-preview">
-                    <div className="slide-content-center">
-                      <MonitorPlay size={54} color="#fde047" />
-                      <h3>IIF CCMS Corporate &amp; Academic Overview</h3>
-                      <p>Interactive Slide Deck • Knowledge Park III Campus</p>
-                      <button 
-                        onClick={() => alert("Launching institutional slide deck presentation.")} 
-                        className="btn-primary-gold"
-                        style={{ marginTop: '1rem', fontSize: '0.85rem', fontWeight: 800 }}
-                      >
-                        Launch Interactive Presentation
-                      </button>
-                    </div>
                   </div>
                 </div>
               </div>

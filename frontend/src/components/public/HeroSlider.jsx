@@ -113,10 +113,23 @@ export default function HeroSlider() {
                   COLLEGE CODE: 472/454
                 </span>
               </div>
-              {slide.caption && (
-                <p className="hero-slide-caption">
-                  {slide.caption.replace(/College Code:\s*472(?!\/454)/gi, 'College Code: 472/454')}
-                </p>
+              {slide.title ? (
+                <>
+                  <h2 className="hero-slide-caption">
+                    {slide.title}
+                  </h2>
+                  {(slide.description || slide.caption) && (
+                    <p className="hero-slide-description">
+                      {(slide.description || slide.caption).replace(/College Code:\s*472(?!\/454)/gi, 'College Code: 472/454')}
+                    </p>
+                  )}
+                </>
+              ) : (
+                (slide.description || slide.caption) && (
+                  <p className="hero-slide-caption">
+                    {(slide.description || slide.caption).replace(/College Code:\s*472(?!\/454)/gi, 'College Code: 472/454')}
+                  </p>
+                )
               )}
             </div>
           </div>

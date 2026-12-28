@@ -106,27 +106,33 @@ export default function FacilitiesPage() {
                   Designed for collaborative and interactive pedagogies, our lecture rooms offer ergonomic seating, high-lumen digital projectors, and acoustic wall paneling.
                 </p>
 
-                <div className="facility-highlight-grid">
-                  {classroomItems.length === 0 ? (
-                    <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
-                      No classroom highlights have been added yet.
-                    </div>
-                  ) : classroomItems.map((item, idx) => (
-                    <div key={item.id || idx} className="fac-card">
-                      {item.photoUrl && (
+                {classroomItems.filter(i => i.photoUrl).length === 0 ? (
+                  <div style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                    No classroom photos have been uploaded yet.
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
+                    {classroomItems.filter(i => i.photoUrl).map((item, idx) => (
+                      <div
+                        key={item.id || idx}
+                        style={{
+                          borderRadius: '10px',
+                          overflow: 'hidden',
+                          border: '2px solid #e2e8f0',
+                          background: '#ffffff',
+                          boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+                          aspectRatio: '4 / 3'
+                        }}
+                      >
                         <img
                           src={item.photoUrl}
-                          alt={item.title}
-                          className="fac-img"
+                          alt="Smart Classroom"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
-                      )}
-                      <div className="fac-body">
-                        <h4>{item.title}</h4>
-                        <p>{item.description}</p>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -152,26 +158,29 @@ export default function FacilitiesPage() {
                     </p>
                   </div>
 
-                  <div className="library-stats-pills" style={{ marginTop: '2rem' }}>
-                    {libraryItems.filter(i => i.statValue).map((item, idx) => (
-                      <div key={item.id || idx} className="lib-pill">
-                        <span className="num">{item.statValue}</span>
-                        <span className="lbl">{item.statLabel || item.title}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {libraryItems.length === 0 && (
+                  {libraryItems.filter(i => i.photoUrl).length === 0 ? (
                     <div style={{ marginTop: '1.5rem', padding: '1.5rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
-                      No library highlights or photos have been added yet.
+                      No library photos have been uploaded yet.
                     </div>
-                  )}
-
-                  {libraryItems.some(i => i.photoUrl) && (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
+                  ) : (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem', marginTop: '1.75rem' }}>
                       {libraryItems.filter(i => i.photoUrl).map((item, idx) => (
-                        <div key={item.id || idx} style={{ borderRadius: '10px', overflow: 'hidden', height: '170px', border: '1px solid #cbd5e1' }}>
-                          <img src={item.photoUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <div
+                          key={item.id || idx}
+                          style={{
+                            borderRadius: '10px',
+                            overflow: 'hidden',
+                            border: '2px solid #e2e8f0',
+                            background: '#ffffff',
+                            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+                            aspectRatio: '4 / 3'
+                          }}
+                        >
+                          <img
+                            src={item.photoUrl}
+                            alt="Central Library"
+                            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                          />
                         </div>
                       ))}
                     </div>
@@ -195,27 +204,33 @@ export default function FacilitiesPage() {
                     The students have access to <strong>24 hours leased line Internet access</strong> with multimedia facilities and modern peripherals.
                   </p>
 
-                  <div className="facility-highlight-grid" style={{ marginTop: '2rem' }}>
-                    {computerItems.length === 0 ? (
-                      <div style={{ gridColumn: '1 / -1', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
-                        No computer centre highlights have been added yet.
-                      </div>
-                    ) : computerItems.map((item, idx) => (
-                      <div key={item.id || idx} className="fac-card">
-                        {item.photoUrl && (
+                  {computerItems.filter(i => i.photoUrl).length === 0 ? (
+                    <div style={{ marginTop: '1.75rem', padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
+                      No computer centre photos have been uploaded yet.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem', marginTop: '1.75rem' }}>
+                      {computerItems.filter(i => i.photoUrl).map((item, idx) => (
+                        <div
+                          key={item.id || idx}
+                          style={{
+                            borderRadius: '10px',
+                            overflow: 'hidden',
+                            border: '2px solid #e2e8f0',
+                            background: '#ffffff',
+                            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+                            aspectRatio: '4 / 3'
+                          }}
+                        >
                           <img
                             src={item.photoUrl}
-                            alt={item.title}
-                            className="fac-img"
+                            alt="Computer Centre"
+                            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                           />
-                        )}
-                        <div className="fac-body">
-                          <h4>{item.title}</h4>
-                          <p>{item.description}</p>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )}

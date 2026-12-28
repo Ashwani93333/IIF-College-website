@@ -193,12 +193,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/admissions?tab=brochure">
-                  <ChevronRight size={13} className="footer-link-arrow" />
-                  <span>Information Brochure &amp; Curriculum</span>
-                </Link>
-              </li>
-              <li>
                 <Link to="/admissions?tab=fees">
                   <ChevronRight size={13} className="footer-link-arrow" />
                   <span>Fee Structure &amp; Regulations</span>

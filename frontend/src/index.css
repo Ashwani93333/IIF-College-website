@@ -4154,7 +4154,7 @@ h2.content-heading {
   white-space: nowrap;
 }
 
-.glb-nav-link:hover, 
+.glb-nav-link:hover,
 .glb-nav-link.active,
 .nav-item-has-dropdown:hover > .glb-nav-link {
   background: rgba(255, 255, 255, 0.14);
@@ -12056,6 +12056,15 @@ h2.content-heading {
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
 }
 
+.hero-slide-description {
+  margin: 0.65rem 0 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
 @media (max-width: 1024px) {
   .hero-slide-content {
     left: 5.5rem;
@@ -15179,18 +15188,18 @@ h1, h2, h3, h4, h5, h6 {
   border-top-color: rgba(255, 255, 255, 0.2) !important;
 }
 
-/* Top Utility Bar (exact style guide tokens) */
+/* Top Utility Bar (cream theme matching Latest Updates stripe) */
 .glb-top-utility-bar {
-  background: #ffffff !important;
+  background: #fef3c7 !important;
   color: #361c0f !important;
-  border-bottom: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #fde68a !important;
   font-family: var(--sg-heading-font) !important;
 }
 
 .glb-top-utility-bar .glb-college-code {
-  color: #000000 !important;
+  color: #411b04 !important;
   font-size: 12px !important;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
   line-height: 14.4px !important;
 }
 
@@ -15211,7 +15220,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glb-top-utility-bar .divider {
-  color: #cbd5e1 !important;
+  color: #d9b85b !important;
 }
 
 .glb-helpline-box {
@@ -15228,61 +15237,61 @@ h1, h2, h3, h4, h5, h6 {
   color: #462e1c !important;
 }
 
-/* Brand Header — Highlighted Institutional Espresso Background with High-Contrast College Name & Details */
+/* Brand Header — Cream Background Matching Latest Updates Stripe with High-Contrast Dark Espresso Text */
 .glb-main-brand-header {
-  background: linear-gradient(135deg, #411b04 0%, #592106 52%, #472510 100%) !important;
-  border-bottom: 2px solid #f6c449 !important;
+  background: #fef3c7 !important;
+  border-bottom: 2px solid #ffcc4e !important;
   padding: 1rem 0 !important;
-  box-shadow: 0 4px 18px rgba(65, 27, 4, 0.22);
+  box-shadow: 0 4px 14px rgba(65, 27, 4, 0.1);
 }
 
 .glb-main-brand-header .brand-crest-img {
   background: #ffffff !important;
   padding: 5px !important;
   border-radius: 10px !important;
-  border: 2px solid #f6c449 !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid #d9b85b !important;
+  box-shadow: 0 4px 12px rgba(65, 27, 4, 0.14) !important;
 }
 
 .glb-main-brand-header .glb-brand-title {
   font-family: var(--sg-heading-font) !important;
   font-size: 1.62rem !important;
   font-weight: 800 !important;
-  color: #ffffff !important;
+  color: #411b04 !important;
   letter-spacing: 0.3px !important;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  text-shadow: none;
 }
 
 .glb-main-brand-header .brand-hindi-name {
   font-family: var(--sg-heading-font) !important;
   font-size: 1.36rem !important;
   font-weight: 700 !important;
-  color: #ffcc4e !important;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  color: #742600 !important;
+  text-shadow: none;
 }
 
 .glb-main-brand-header .brand-trust-meta {
   font-family: var(--sg-body-font) !important;
   font-size: 1.02rem !important;
   font-weight: 700 !important;
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.12) !important;
+  color: #462e1c !important;
+  background: rgba(89, 33, 6, 0.08) !important;
   padding: 0.28rem 0.7rem !important;
   border-radius: 6px !important;
-  border-left: 3px solid #f6c449 !important;
+  border-left: 3px solid #592106 !important;
   margin-top: 0.25rem !important;
 }
 
 .glb-main-brand-header .glb-badge-item {
   background: #ffffff !important;
-  border: 1.5px solid #f6c449 !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+  border: 1.5px solid #e5c158 !important;
+  box-shadow: 0 3px 10px rgba(65, 27, 4, 0.1) !important;
 }
 
 .glb-main-brand-header .glb-admission-highlight-badge {
   background: linear-gradient(135deg, #ffcc4e 0%, #f5c349 100%) !important;
-  border: 1.5px solid #ffffff !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  border: 1.5px solid #411b04 !important;
+  box-shadow: 0 3px 10px rgba(65, 27, 4, 0.15) !important;
 }
 
 .glb-main-brand-header .glb-admission-highlight-badge .sup-highlight,
@@ -15309,6 +15318,35 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glb-nav-link:hover,
+.glb-nav-link:focus-visible {
+  color: #ffcc4e !important;
+}
+
+/* 4-State Loading Skeleton & Server Alert (Official Institutional Theme) */
+@keyframes iifShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.iif-skeleton {
+  background: linear-gradient(90deg, #f1f2f2 25%, #fef3c7 50%, #f1f2f2 75%);
+  background-size: 200% 100%;
+  animation: iifShimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+.iif-server-alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: #fef3c7;
+  border: 1.5px solid #f6c449;
+  border-left: 5px solid #991b1b;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(65, 27, 4, 0.08);
+}
 .glb-nav-link.active,
 .nav-item-has-dropdown:hover > .glb-nav-link {
   background: #411b04 !important;

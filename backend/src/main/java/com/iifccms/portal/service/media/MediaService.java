@@ -107,6 +107,8 @@ public class MediaService {
         HeroSlide existing = heroSlideRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Slide not found: " + id));
         existing.setTag(updated.getTag());
+        existing.setTitle(updated.getTitle());
+        existing.setDescription(updated.getDescription());
         existing.setCaption(updated.getCaption());
         existing.setBgImageUrl(updated.getBgImageUrl());
         existing.setDisplayOrder(updated.getDisplayOrder());

@@ -495,6 +495,10 @@ export function AppProvider({ children }) {
   };
 
   // Hydrate live data from Spring Boot Backend API on mount
+  const [isDataLoading, setIsDataLoading] = useState(true);
+  const [backendOffline, setBackendOffline] = useState(false);
+  const [dataStatus, setDataStatus] = useState({});
+
   useEffect(() => {
     let active = true;
     const hydrate = async () => {
@@ -526,29 +530,32 @@ export function AppProvider({ children }) {
 
       if (!active) return;
       const failures = [];
+      const nextStatus = {};
 
-      // Synchronized batch update: apply live backend data ONLY when a valid,
-      // non-empty response arrives. When offline or empty, keep static defaults
-      // so every section and page displays immediately without loading spinners.
-      if (coursesRes.status === 'fulfilled' && Array.isArray(coursesRes.value) && coursesRes.value.length > 0) {
-        setCourses(coursesRes.value.map(mapCourseFromApi));
-      } else if (coursesRes.status === 'rejected') {
-        failures.push('courses');
-      }
+      const applyList = (key, res, setter, mapper = (x) => x) => {
+        if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+          if (res.value.length > 0) {
+            setter(res.value.map(mapper));
+            nextStatus[key] = 'success';
+          } else {
+            setter([]);
+            nextStatus[key] = 'empty';
+          }
+        } else if (res.status === 'rejected') {
+          nextStatus[key] = 'error';
+          failures.push(key);
+        }
+      };
 
-      if (noticesRes.status === 'fulfilled' && Array.isArray(noticesRes.value) && noticesRes.value.length > 0) {
-        setNotices(noticesRes.value.map(mapNoticeFromApi));
-      } else if (noticesRes.status === 'rejected') {
-        failures.push('notices');
-      }
+      // 4-state synchronized batch update:
+      // - fulfilled + non-empty -> live data ('success')
+      // - fulfilled + empty []  -> empty state ('empty')
+      // - rejected / offline    -> keep static asset fallback ('error')
+      applyList('courses', coursesRes, setCourses, mapCourseFromApi);
+      applyList('notices', noticesRes, setNotices, mapNoticeFromApi);
+      applyList('faculty', facultyRes, setFaculty, mapFacultyFromApi);
 
-      if (facultyRes.status === 'fulfilled' && Array.isArray(facultyRes.value) && facultyRes.value.length > 0) {
-        setFaculty(facultyRes.value.map(mapFacultyFromApi));
-      } else if (facultyRes.status === 'rejected') {
-        failures.push('faculty');
-      }
-
-      if (govRes.status === 'fulfilled' && Array.isArray(govRes.value) && govRes.value.length > 0) {
+      if (govRes.status === 'fulfilled' && Array.isArray(govRes.value)) {
         const mapped = govRes.value.map(g => ({
           ...g,
           name: g.fullName,
@@ -556,100 +563,72 @@ export function AppProvider({ children }) {
           photo: resolveAssetUrl(g.photoUrl),
           photoUrl: resolveAssetUrl(g.photoUrl)
         }));
-        const nextGov = mapped.filter(m => m.committeeType === 'board-of-governors');
-        const nextMc = mapped.filter(m => m.committeeType === 'managing-committee');
-        const nextAdv = mapped.filter(m => m.committeeType === 'advisory-council');
-        if (nextGov.length > 0) setGovernors(nextGov);
-        if (nextMc.length > 0) setManagingCommittee(nextMc);
-        if (nextAdv.length > 0) setAdvisoryCouncil(nextAdv);
+        setGovernors(mapped.filter(m => m.committeeType === 'board-of-governors'));
+        setManagingCommittee(mapped.filter(m => m.committeeType === 'managing-committee'));
+        setAdvisoryCouncil(mapped.filter(m => m.committeeType === 'advisory-council'));
+        nextStatus.governance = mapped.length > 0 ? 'success' : 'empty';
       } else if (govRes.status === 'rejected') {
+        nextStatus.governance = 'error';
         failures.push('governance');
       }
 
       if (principalRes.status === 'fulfilled' && Array.isArray(principalRes.value) && principalRes.value.length > 0) {
         const p = principalRes.value[0];
         setPrincipalDesk({ ...DEFAULT_PRINCIPAL_DESK, ...p, photoUrl: resolveAssetUrl(p.photoUrl) || DEFAULT_PRINCIPAL_DESK.photoUrl });
+        nextStatus.principalDesk = 'success';
       } else if (principalRes.status === 'rejected') {
+        nextStatus.principalDesk = 'error';
         failures.push('principal-desk');
       }
 
-      if (approvalsRes.status === 'fulfilled' && Array.isArray(approvalsRes.value) && approvalsRes.value.length > 0) {
-        setApprovals(approvalsRes.value.map(d => ({ ...d, date: d.issueDate, fileUrl: resolveAssetUrl(d.fileUrl) })));
-      } else if (approvalsRes.status === 'rejected') {
-        failures.push('approvals');
-      }
+      applyList('approvals', approvalsRes, setApprovals, d => ({ ...d, date: d.issueDate, fileUrl: resolveAssetUrl(d.fileUrl) }));
+      applyList('disclosures', disclosuresRes, setPublicDisclosures, d => ({ ...d, date: d.issueDate, fileUrl: resolveAssetUrl(d.fileUrl) }));
+      applyList('social', socialRes, setSocialInitiatives, s => ({ ...s, date: s.eventDate, photoUrl: resolveAssetUrl(s.photoUrl) }));
+      applyList('scholarships', scholarshipsRes, setScholarships, s => ({ ...s, isActive: s.active }));
+      applyList('feeParticulars', feePartRes, setFeeParticulars);
+      applyList('facilities', facilitiesRes, setFacilityItems, f => ({ ...f, photoUrl: resolveAssetUrl(f.photoUrl) }));
 
-      if (disclosuresRes.status === 'fulfilled' && Array.isArray(disclosuresRes.value) && disclosuresRes.value.length > 0) {
-        setPublicDisclosures(disclosuresRes.value.map(d => ({ ...d, date: d.issueDate, fileUrl: resolveAssetUrl(d.fileUrl) })));
-      } else if (disclosuresRes.status === 'rejected') {
-        failures.push('disclosures');
-      }
-
-      if (socialRes.status === 'fulfilled' && Array.isArray(socialRes.value) && socialRes.value.length > 0) {
-        setSocialInitiatives(socialRes.value.map(s => ({ ...s, date: s.eventDate, photoUrl: resolveAssetUrl(s.photoUrl) })));
-      } else if (socialRes.status === 'rejected') {
-        failures.push('social-initiatives');
-      }
-
-      if (scholarshipsRes.status === 'fulfilled' && Array.isArray(scholarshipsRes.value) && scholarshipsRes.value.length > 0) {
-        setScholarships(scholarshipsRes.value.map(s => ({ ...s, isActive: s.active })));
-      } else if (scholarshipsRes.status === 'rejected') {
-        failures.push('scholarships');
-      }
-
-      if (feePartRes.status === 'fulfilled' && Array.isArray(feePartRes.value) && feePartRes.value.length > 0) {
-        setFeeParticulars(feePartRes.value);
-      } else if (feePartRes.status === 'rejected') {
-        failures.push('fee-particulars');
-      }
-
-      if (facilitiesRes.status === 'fulfilled' && Array.isArray(facilitiesRes.value) && facilitiesRes.value.length > 0) {
-        setFacilityItems(facilitiesRes.value.map(f => ({ ...f, photoUrl: resolveAssetUrl(f.photoUrl) })));
-      } else if (facilitiesRes.status === 'rejected') {
-        failures.push('facilities');
-      }
-
-      if (galleryRes.status === 'fulfilled' && Array.isArray(galleryRes.value) && galleryRes.value.length > 0) {
-        const mappedGallery = sortGalleryItems(galleryRes.value.map(mapGalleryFromApi));
-        setGallery(mappedGallery);
-        setGalleryCategories(mergeGalleryCategories(
-          DEFAULT_GALLERY_CATEGORIES,
-          galleryCatRes.status === 'fulfilled' ? galleryCatRes.value : [],
-          mappedGallery.map(item => item.category)
-        ));
+      if (galleryRes.status === 'fulfilled' && Array.isArray(galleryRes.value)) {
+        if (galleryRes.value.length > 0) {
+          const mappedGallery = sortGalleryItems(galleryRes.value.map(mapGalleryFromApi));
+          setGallery(mappedGallery);
+          setGalleryCategories(mergeGalleryCategories(
+            DEFAULT_GALLERY_CATEGORIES,
+            galleryCatRes.status === 'fulfilled' ? galleryCatRes.value : [],
+            mappedGallery.map(item => item.category)
+          ));
+          nextStatus.gallery = 'success';
+        } else {
+          setGallery([]);
+          nextStatus.gallery = 'empty';
+        }
       } else if (galleryRes.status === 'rejected') {
+        nextStatus.gallery = 'error';
         failures.push('gallery');
       }
 
-      if (heroRes.status === 'fulfilled' && Array.isArray(heroRes.value) && heroRes.value.length > 0) {
-        setHeroSlides(heroRes.value.map(h => ({ ...h, bgImage: resolveAssetUrl(h.bgImageUrl), isActive: h.active })));
-      } else if (heroRes.status === 'rejected') {
-        failures.push('hero-slides');
-      }
-
-      if (testimonialsRes.status === 'fulfilled' && Array.isArray(testimonialsRes.value) && testimonialsRes.value.length > 0) {
-        setTestimonials(testimonialsRes.value.map(mapTestimonialFromApi));
-      } else if (testimonialsRes.status === 'rejected') {
-        failures.push('testimonials');
-      }
-
-      if (updatesRes.status === 'fulfilled' && Array.isArray(updatesRes.value) && updatesRes.value.length > 0) {
-        setCampusUpdates(updatesRes.value.map(u => ({ ...u, photoUrl: resolveAssetUrl(u.photoUrl) })));
-      } else if (updatesRes.status === 'rejected') {
-        failures.push('campus-updates');
-      }
-
-      if (weblinksRes.status === 'fulfilled' && Array.isArray(weblinksRes.value) && weblinksRes.value.length > 0) {
-        setWeblinks(weblinksRes.value);
-      } else if (weblinksRes.status === 'rejected') {
-        failures.push('weblinks');
-      }
+      applyList('heroSlides', heroRes, setHeroSlides, h => ({
+        ...h,
+        title: h.title || '',
+        description: h.description || h.caption || '',
+        bgImage: resolveAssetUrl(h.bgImageUrl),
+        isActive: h.active
+      }));
+      applyList('testimonials', testimonialsRes, setTestimonials, mapTestimonialFromApi);
+      applyList('campusUpdates', updatesRes, setCampusUpdates, u => ({ ...u, photoUrl: resolveAssetUrl(u.photoUrl) }));
+      applyList('weblinks', weblinksRes, setWeblinks);
 
       if (configRes.status === 'fulfilled' && configRes.value && typeof configRes.value === 'object' && Object.keys(configRes.value).length > 0) {
         setSettings(prev => ({ ...prev, ...mapSettingsFromConfig(configRes.value) }));
+        nextStatus.configurations = 'success';
       } else if (configRes.status === 'rejected') {
+        nextStatus.configurations = 'error';
         failures.push('configurations');
       }
+
+      setDataStatus(nextStatus);
+      setBackendOffline(failures.length >= 3);
+      setIsDataLoading(false);
 
       if (failures.length > 0) {
         console.warn('IIFCCMS backend offline/partial — using default static data for:', failures);
@@ -971,22 +950,16 @@ export function AppProvider({ children }) {
       return mapped;
     } catch (err) {
       console.error('Application submission to backend failed:', err);
-      const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-      const newAppId = `IIFCCMS-2026-${randomSuffix}`;
-      const now = new Date();
-      const submittedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const newApp = {
-        ...formData,
-        id: Date.now(),
-        applicationId: newAppId,
-        status: "SUBMITTED",
-        counselorNotes: "Application saved locally because the server could not be reached.",
-        submittedAt,
-        savedLocally: true
+      const message =
+        err?.message && !err.message.toLowerCase().includes('failed to fetch')
+          ? `Server error: ${err.message}`
+          : 'Server unavailable: Our application server could not be reached right now. Your application was NOT submitted. Please try again later or contact the Admissions Office.';
+      showToast(message, "error");
+      return {
+        ok: false,
+        error: true,
+        message
       };
-      setApplications(prev => [newApp, ...prev]);
-      showToast(`Server unavailable — application saved locally only (email not sent). ID: ${newAppId}`, "error");
-      return newApp;
     }
   };
 
@@ -1195,12 +1168,21 @@ export function AppProvider({ children }) {
     try {
       const saved = await apiClient.createHeroSlide({
         tag: slide.tag,
-        caption: slide.caption,
+        title: slide.title,
+        description: slide.description,
+        caption: slide.description || slide.caption || slide.title || '',
         bgImageUrl: slide.bgImage,
         displayOrder: heroSlides.length + 1,
         active: slide.isActive !== false
       });
-      setHeroSlides(prev => [...prev, { ...slide, ...saved, bgImage: resolveAssetUrl(saved.bgImageUrl), isActive: saved.active !== false }]);
+      setHeroSlides(prev => [...prev, {
+        ...slide,
+        ...saved,
+        title: saved.title ?? slide.title ?? '',
+        description: saved.description || saved.caption || slide.description || '',
+        bgImage: resolveAssetUrl(saved.bgImageUrl),
+        isActive: saved.active !== false
+      }]);
       showToast("Landing banner photo added!");
     } catch {
       setHeroSlides(prev => [...prev, { ...slide, id: Date.now(), order: heroSlides.length + 1, isActive: true }]);
@@ -1214,13 +1196,23 @@ export function AppProvider({ children }) {
     try {
       const saved = await apiClient.updateHeroSlide(id, {
         tag: merged.tag,
-        caption: merged.caption,
+        title: merged.title,
+        description: merged.description,
+        caption: merged.description || merged.caption || merged.title || '',
         bgImageUrl: merged.bgImage || merged.bgImageUrl,
         displayOrder: merged.order ?? merged.displayOrder ?? 0,
         active: merged.isActive !== false
       });
       setHeroSlides(prev => prev.map(s => s.id === id
-        ? { ...s, ...merged, ...saved, bgImage: resolveAssetUrl(saved.bgImageUrl), isActive: saved.active !== false }
+        ? {
+            ...s,
+            ...merged,
+            ...saved,
+            title: saved.title ?? merged.title ?? '',
+            description: saved.description || saved.caption || merged.description || '',
+            bgImage: resolveAssetUrl(saved.bgImageUrl),
+            isActive: saved.active !== false
+          }
         : s
       ));
     } catch {
@@ -1780,6 +1772,9 @@ export function AppProvider({ children }) {
 
   return (
     <AppContext.Provider value={{
+      isDataLoading,
+      backendOffline,
+      dataStatus,
       settings,
       courses,
       notices,

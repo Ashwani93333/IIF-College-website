@@ -8,195 +8,73 @@ import { useApp } from '../context/AppContext';
 import { Calendar, Users, Tv, Bell, ChevronRight, X, Maximize2 } from 'lucide-react';
 
 function UpdateLandscapeCard({ item, fallbackCategory, onOpen }) {
-  const badgeLabel = item.category || fallbackCategory;
+  const badgeLabel = item.eventDate || item.category || fallbackCategory;
   return (
     <article
-      className="update-landscape-card"
-      onClick={() => item.photoUrl && onOpen({
-        image: item.photoUrl,
-        title: item.title,
-        subtitle: item.subtitle,
-        desc: item.description,
-        category: badgeLabel,
-        eventDate: item.eventDate
-      })}
+      className="tab-photo-split-block"
       style={{
-        background: '#ffffff',
-        border: '1px solid #e2e8f0',
-        borderRadius: '12px',
-        overflow: 'hidden',
-        boxShadow: '0 4px 16px rgba(71, 37, 16, 0.08)',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        cursor: item.photoUrl ? 'pointer' : 'default',
-        transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease'
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-4px)';
-        e.currentTarget.style.boxShadow = '0 12px 28px rgba(71, 37, 16, 0.14)';
-        e.currentTarget.style.borderColor = '#f6c449';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = '0 4px 16px rgba(71, 37, 16, 0.08)';
-        e.currentTarget.style.borderColor = '#e2e8f0';
+        alignItems: 'stretch',
+        marginBottom: 0,
+        gridTemplateColumns: item.photoUrl ? undefined : '1fr'
       }}
     >
       {item.photoUrl && (
         <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            aspectRatio: '16 / 9',
-            background: '#f1f2f2',
-            overflow: 'hidden'
-          }}
+          className="tab-photo-frame"
+          onClick={() => onOpen({
+            image: item.photoUrl,
+            title: item.title,
+            subtitle: item.subtitle,
+            desc: item.description,
+            category: item.category || fallbackCategory,
+            eventDate: item.eventDate
+          })}
+          style={{ minHeight: '250px', cursor: 'pointer' }}
         >
           <img
             src={item.photoUrl}
             alt={item.title || 'Campus update photograph'}
             loading="lazy"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center',
-              display: 'block',
-              transition: 'transform 0.35s ease'
-            }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
           {badgeLabel && (
-            <span
-              style={{
-                position: 'absolute',
-                top: '0.75rem',
-                left: '0.75rem',
-                background: '#472510',
-                color: '#ffcc4e',
-                fontFamily: 'var(--sg-heading-font, "Open Sans", sans-serif)',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                padding: '0.28rem 0.65rem',
-                borderRadius: '4px',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)'
-              }}
-            >
-              {badgeLabel}
-            </span>
+            <div className="tab-photo-badge">{badgeLabel}</div>
           )}
-          <span
-            style={{
-              position: 'absolute',
-              bottom: '0.65rem',
-              right: '0.65rem',
-              width: '32px',
-              height: '32px',
-              borderRadius: '50%',
-              background: 'rgba(65, 27, 4, 0.78)',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.3)'
-            }}
-            aria-hidden="true"
-          >
-            <Maximize2 size={14} />
-          </span>
         </div>
       )}
 
       <div
+        className="tab-split-content"
         style={{
-          padding: '1.15rem 1.25rem',
-          flex: 1,
+          background: '#f8fafc',
+          padding: '1.75rem',
+          borderRadius: '10px',
+          border: '1px solid #e2e8f0',
+          borderLeft: '4px solid #472510',
+          boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '0.45rem'
+          justifyContent: 'center'
         }}
       >
-        {!item.photoUrl && badgeLabel && (
-          <span
-            style={{
-              alignSelf: 'flex-start',
-              background: '#f1f2f2',
-              color: '#472510',
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              padding: '0.2rem 0.55rem',
-              borderRadius: '4px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em'
-            }}
-          >
-            {badgeLabel}
-          </span>
-        )}
-
-        <h3
-          style={{
-            margin: 0,
-            fontFamily: 'var(--sg-heading-font, "Open Sans", sans-serif)',
-            fontSize: '1.06rem',
-            fontWeight: 700,
-            lineHeight: 1.35,
-            color: '#472510'
-          }}
-        >
+        <h3 style={{ fontSize: '1.35rem', color: '#472510', fontWeight: 800, margin: '0 0 0.35rem', lineHeight: 1.35 }}>
           {item.title}
         </h3>
-
+        {item.eventDate && (
+          <p style={{ fontSize: '0.92rem', color: '#64748b', fontWeight: 700, margin: '0 0 0.35rem' }}>
+            Date: {item.eventDate}
+          </p>
+        )}
         {item.subtitle && (
-          <p
-            style={{
-              margin: 0,
-              fontFamily: 'var(--sg-heading-font, "Open Sans", sans-serif)',
-              fontSize: '0.84rem',
-              fontWeight: 600,
-              color: '#742600',
-              lineHeight: 1.45
-            }}
-          >
+          <p style={{ fontSize: '0.94rem', color: '#742600', fontWeight: 600, margin: '0 0 0.4rem', lineHeight: 1.45 }}>
             {item.subtitle}
           </p>
         )}
-
+        <div style={{ borderTop: '1px solid #cbd5e1', margin: '0.35rem 0 0.95rem' }} />
         {item.description && (
-          <p
-            style={{
-              margin: 0,
-              fontFamily: 'var(--sg-body-font, "Lato", sans-serif)',
-              fontSize: '0.9rem',
-              fontWeight: 400,
-              color: '#333333',
-              lineHeight: 1.6
-            }}
-          >
+          <p style={{ fontSize: '1.02rem', color: '#334155', fontWeight: 500, lineHeight: 1.7, margin: 0 }}>
             {item.description}
           </p>
-        )}
-
-        {item.eventDate && (
-          <div
-            style={{
-              marginTop: 'auto',
-              paddingTop: '0.65rem',
-              borderTop: '1px solid #f1f2f2',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              fontFamily: 'var(--sg-accent-font, "Hind", sans-serif)',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              color: '#808285'
-            }}
-          >
-            <Calendar size={14} color="#a95024" />
-            <span>{item.eventDate}</span>
-          </div>
         )}
       </div>
     </article>
@@ -306,119 +184,12 @@ export default function LatestUpdatesPage() {
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
                     {conferenceItems.map((conf, idx) => (
-                      <article
+                      <UpdateLandscapeCard
                         key={conf.id || idx}
-                        style={{
-                          background: '#ffffff',
-                          border: '1px solid #e2e8f0',
-                          borderRadius: '12px',
-                          overflow: 'hidden',
-                          boxShadow: '0 4px 16px rgba(71, 37, 16, 0.08)'
-                        }}
-                      >
-                        {conf.photoUrl && (
-                          <div
-                            onClick={() => setSelectedPhoto({
-                              image: conf.photoUrl,
-                              title: conf.title,
-                              subtitle: conf.subtitle,
-                              desc: conf.description,
-                              category: conf.category || 'ACADEMIC SUMMITS',
-                              eventDate: conf.eventDate
-                            })}
-                            style={{
-                              position: 'relative',
-                              width: '100%',
-                              aspectRatio: '16 / 9',
-                              background: '#f1f2f2',
-                              overflow: 'hidden',
-                              cursor: 'pointer'
-                            }}
-                          >
-                            <img
-                              src={conf.photoUrl}
-                              alt={conf.title || 'International Conference'}
-                              loading="lazy"
-                              style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover',
-                                objectPosition: 'center',
-                                display: 'block'
-                              }}
-                            />
-                            <span
-                              style={{
-                                position: 'absolute',
-                                top: '0.9rem',
-                                left: '0.9rem',
-                                background: '#472510',
-                                color: '#ffcc4e',
-                                fontFamily: 'var(--sg-heading-font, "Open Sans", sans-serif)',
-                                fontSize: '0.72rem',
-                                fontWeight: 700,
-                                padding: '0.3rem 0.7rem',
-                                borderRadius: '4px',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.05em',
-                                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)'
-                              }}
-                            >
-                              {conf.category || 'ACADEMIC SUMMITS'}
-                            </span>
-                            <span
-                              style={{
-                                position: 'absolute',
-                                bottom: '0.85rem',
-                                right: '0.85rem',
-                                width: '36px',
-                                height: '36px',
-                                borderRadius: '50%',
-                                background: 'rgba(65, 27, 4, 0.8)',
-                                color: '#ffffff',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
-                              }}
-                              aria-hidden="true"
-                            >
-                              <Maximize2 size={16} />
-                            </span>
-                          </div>
-                        )}
-
-                        <div style={{ padding: '1.35rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                          <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#472510', lineHeight: 1.35 }}>
-                            {conf.title}
-                          </h3>
-                          {conf.subtitle && (
-                            <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#742600' }}>
-                              {conf.subtitle}
-                            </p>
-                          )}
-                          {conf.description && (
-                            <p style={{ margin: 0, fontSize: '0.95rem', color: '#333333', lineHeight: 1.65 }}>
-                              {conf.description}
-                            </p>
-                          )}
-                          {conf.eventDate && (
-                            <div
-                              style={{
-                                marginTop: '0.35rem',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.4rem',
-                                fontSize: '0.82rem',
-                                fontWeight: 600,
-                                color: '#808285'
-                              }}
-                            >
-                              <Calendar size={14} color="#a95024" />
-                              <span>{conf.eventDate}</span>
-                            </div>
-                          )}
-                        </div>
-                      </article>
+                        item={conf}
+                        fallbackCategory="ACADEMIC SUMMITS"
+                        onOpen={setSelectedPhoto}
+                      />
                     ))}
                   </div>
                 )}
@@ -439,13 +210,7 @@ export default function LatestUpdatesPage() {
                     No student activities have been added yet.
                   </div>
                 ) : (
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
-                      gap: '1.5rem'
-                    }}
-                  >
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
                     {studentActivityItems.map((act, idx) => (
                       <UpdateLandscapeCard
                         key={act.id || idx}
@@ -473,13 +238,7 @@ export default function LatestUpdatesPage() {
                     No media coverage items have been added yet.
                   </div>
                 ) : (
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
-                      gap: '1.5rem'
-                    }}
-                  >
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
                     {mediaItems.map((m, mIdx) => (
                       <UpdateLandscapeCard
                         key={m.id || mIdx}

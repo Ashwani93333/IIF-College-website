@@ -18,9 +18,21 @@ export default function AdminCompliancePage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
 
+  const isCcsuApproval = (item) => {
+    const c = (item?.category || '').toLowerCase();
+    return c.includes('ccsu') || c.includes('university affiliation');
+  };
+
+  const normalizeApprovalCategory = (cat) => {
+    const c = (cat || '').toLowerCase();
+    return (c.includes('ccsu') || c.includes('university affiliation'))
+      ? 'CCSU Affiliation'
+      : 'AICTE Approval';
+  };
+
   const [form, setForm] = useState({
     title: "",
-    category: "University Affiliation",
+    category: "AICTE Approval",
     refCode: "",
     date: new Date().toISOString().split('T')[0],
     fileUrl: "#",
@@ -28,12 +40,17 @@ export default function AdminCompliancePage() {
     description: ""
   });
 
-  const handleOpenAdd = () => {
+  const handleOpenAdd = (defaultCategory = null) => {
     setEditingItem(null);
+    const category = activeTab === 'approvals'
+      ? (defaultCategory || "AICTE Approval")
+      : "Mandatory Statutory Compliance";
     setForm({
       title: "",
-      category: activeTab === 'approvals' ? "University Affiliation" : "Mandatory Statutory Compliance",
-      refCode: activeTab === 'approvals' ? "CCSU/AFFIL/REG" : "DOC-COMP-01",
+      category,
+      refCode: activeTab === 'approvals'
+        ? (category === 'CCSU Affiliation' ? "CCSU/AFFIL/REG" : "AICTE/APPR/REG")
+        : "DOC-COMP-01",
       date: new Date().toISOString().split('T')[0],
       fileUrl: "#",
       photoUrl: "",
@@ -46,7 +63,9 @@ export default function AdminCompliancePage() {
     setEditingItem(item);
     setForm({
       title: item.title || "",
-      category: item.category || (activeTab === 'approvals' ? "University Affiliation" : "Mandatory Statutory Compliance"),
+      category: activeTab === 'approvals'
+        ? normalizeApprovalCategory(item.category)
+        : (item.category || "Mandatory Statutory Compliance"),
       refCode: item.refCode || "",
       date: item.date || new Date().toISOString().split('T')[0],
       fileUrl: item.fileUrl || "#",
@@ -71,6 +90,8 @@ export default function AdminCompliancePage() {
     setModalOpen(false);
   };
 
+  const aicteApprovals = (approvals || []).filter(item => !isCcsuApproval(item));
+  const ccsuAffiliations = (approvals || []).filter(isCcsuApproval);
   const currentList = activeTab === 'approvals' ? approvals : publicDisclosures;
 
   return (
@@ -86,7 +107,7 @@ export default function AdminCompliancePage() {
           </p>
         </div>
 
-        <button onClick={handleOpenAdd} className="btn-primary-gold" style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}>
+        <button onClick={() => handleOpenAdd()} className="btn-primary-gold" style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}>
           <Plus size={16} /> Add {activeTab === 'approvals' ? 'Approval Document' : activeTab === 'disclosures' ? 'Public Disclosure Entry' : 'Social Initiative'}
         </button>
       </div>
@@ -172,6 +193,99 @@ export default function AdminCompliancePage() {
                   <h4 style={{ fontSize: '1.05rem', color: 'var(--primary-navy)', margin: '0.2rem 0 0.45rem' }}>{si.title}</h4>
                   <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>{si.description}</p>
                 </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : activeTab === 'approvals' ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          {[
+            { key: 'AICTE Approval', heading: 'Downloads AICTE Approval', items: aicteApprovals, badgeBg: '#fef3c7', badgeColor: '#92400e' },
+            { key: 'CCSU Affiliation', heading: 'Downloads CCSU Affiliation Letter', items: ccsuAffiliations, badgeBg: '#e0f2fe', badgeColor: '#0369a1' }
+          ].map(section => (
+            <div key={section.key} className="data-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--primary-navy)' }}>{section.heading}</h3>
+                  <span style={{ background: section.badgeBg, color: section.badgeColor, padding: '0.15rem 0.55rem', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800 }}>
+                    {section.items.length}
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleOpenAdd(section.key)}
+                  className="btn-primary-gold"
+                  style={{ fontSize: '0.8rem', padding: '0.4rem 0.85rem' }}
+                >
+                  <Plus size={14} /> Add {section.key}
+                </button>
+              </div>
+              <div className="data-table-wrapper">
+                <table className="admin-data-table">
+                  <thead>
+                    <tr>
+                      <th>Reference Code</th>
+                      <th>Document Title</th>
+                      <th>Issue / Verification Date</th>
+                      <th>Download Link</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.items.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} style={{ textAlign: 'center', padding: '1.5rem', color: '#64748b' }}>
+                          No {section.key} documents uploaded yet.
+                        </td>
+                      </tr>
+                    ) : section.items.map(item => (
+                      <tr key={item.id}>
+                        <td>
+                          <span className="code-tag" style={{ background: '#f8fafc', border: '1px solid #cbd5e1', color: '#592106', fontWeight: 800 }}>
+                            {item.refCode || "DOC-REF"}
+                          </span>
+                        </td>
+                        <td>
+                          <strong style={{ color: 'var(--primary-navy)' }}>{item.title}</strong>
+                        </td>
+                        <td style={{ fontSize: '0.82rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                          {item.date}
+                        </td>
+                        <td>
+                          <a
+                            href={item.fileUrl || "#"}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ fontSize: '0.8rem', color: '#472510', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                          >
+                            <Download size={13} /> View File
+                          </a>
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', gap: '0.4rem' }}>
+                            <button
+                              onClick={() => handleOpenEdit(item)}
+                              style={{ color: '#0369a1', background: 'none', border: 'none', cursor: 'pointer', padding: '0.2rem' }}
+                              title="Edit Entry"
+                            >
+                              <Edit3 size={15} />
+                            </button>
+                            <button
+                              onClick={() => {
+                                if (window.confirm(`Delete: "${item.title}"?`)) {
+                                  deleteApproval(item.id);
+                                }
+                              }}
+                              style={{ color: '#dc2626', background: 'none', border: 'none', cursor: 'pointer', padding: '0.2rem' }}
+                              title="Delete Entry"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           ))}
@@ -339,16 +453,14 @@ export default function AdminCompliancePage() {
                   </div>
                   {activeTab === 'approvals' ? (
                     <div className="form-group">
-                      <label>Authority / Category</label>
+                      <label>Category *</label>
                       <select
                         className="form-control"
                         value={form.category}
                         onChange={e => setForm({ ...form, category: e.target.value })}
                       >
-                        <option value="University Affiliation">University Affiliation (CCSU)</option>
-                        <option value="Statutory Approvals">Statutory Approvals</option>
-                        <option value="UGC Recognition">UGC Recognition</option>
-                        <option value="State Government NOC">State Government NOC</option>
+                        <option value="AICTE Approval">AICTE Approval</option>
+                        <option value="CCSU Affiliation">CCSU Affiliation</option>
                       </select>
                     </div>
                   ) : (

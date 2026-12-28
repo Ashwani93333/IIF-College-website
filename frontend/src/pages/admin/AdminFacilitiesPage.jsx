@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { MonitorPlay, BookOpen, Cpu, Plus, Trash2, Edit3 } from 'lucide-react';
+import { Plus, Trash2, Edit3, Upload } from 'lucide-react';
 
 export default function AdminFacilitiesPage() {
   const { facilityItems, addFacilityItem, updateFacilityItem, deleteFacilityItem, uploadFile } = useApp();
@@ -8,14 +8,10 @@ export default function AdminFacilitiesPage() {
   const [activeTab, setActiveTab] = useState('CLASSROOM'); // 'CLASSROOM' | 'LIBRARY' | 'COMPUTER_CENTRE'
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [uploading, setUploading] = useState(false);
 
   const [form, setForm] = useState({
     sectionType: 'CLASSROOM',
-    title: '',
-    badge: 'LEARNING SPACES',
-    description: '',
-    statValue: '',
-    statLabel: '',
     photoUrl: '',
     active: true
   });
@@ -24,11 +20,6 @@ export default function AdminFacilitiesPage() {
     setEditingItem(null);
     setForm({
       sectionType: activeTab,
-      title: '',
-      badge: activeTab === 'CLASSROOM' ? 'LEARNING SPACES' : activeTab === 'LIBRARY' ? 'KNOWLEDGE RESOURCE CENTER' : 'HIGH PERFORMANCE COMPUTING',
-      description: '',
-      statValue: '',
-      statLabel: '',
       photoUrl: '',
       active: true
     });
@@ -39,11 +30,6 @@ export default function AdminFacilitiesPage() {
     setEditingItem(item);
     setForm({
       sectionType: item.sectionType || activeTab,
-      title: item.title || '',
-      badge: item.badge || '',
-      description: item.description || '',
-      statValue: item.statValue || '',
-      statLabel: item.statLabel || '',
       photoUrl: item.photoUrl || '',
       active: item.active !== false
     });
@@ -53,37 +39,56 @@ export default function AdminFacilitiesPage() {
   const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const url = await uploadFile(file, 'facilities');
-      setForm((prev) => ({ ...prev, photoUrl: url }));
+      setUploading(true);
+      try {
+        const url = await uploadFile(file, 'facilities');
+        setForm((prev) => ({ ...prev, photoUrl: url }));
+      } finally {
+        setUploading(false);
+      }
     }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!form.photoUrl) {
+      alert('Please upload a photograph.');
+      return;
+    }
+    const payload = {
+      sectionType: form.sectionType,
+      title: `${form.sectionType} Photo`,
+      badge: form.sectionType,
+      description: '',
+      statValue: '',
+      statLabel: '',
+      photoUrl: form.photoUrl,
+      active: form.active !== false
+    };
     if (editingItem) {
-      updateFacilityItem(editingItem.id, form);
+      updateFacilityItem(editingItem.id, payload);
     } else {
-      addFacilityItem(form);
+      addFacilityItem(payload);
     }
     setModalOpen(false);
   };
 
-  const filtered = (facilityItems || []).filter((f) => f.sectionType === activeTab);
+  const filtered = (facilityItems || []).filter((f) => f.sectionType === activeTab && f.photoUrl);
 
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h2 style={{ fontSize: '1.6rem', color: 'var(--primary-navy)' }}>
-            Infrastructure &amp; Academic Facilities CMS
+            Infrastructure &amp; Academic Facilities Photos CMS
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            Manage 100% Air-Conditioned Smart Classrooms (Item 11), Central Library &amp; Archives (Item 12), and Computer Centre (Item 13).
+            Upload photos only for Smart Classrooms, Central Library &amp; Archives, and Computer Centre.
           </p>
         </div>
 
         <button onClick={handleOpenAdd} className="btn-primary-gold" style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}>
-          <Plus size={16} /> Add Facility Item
+          <Plus size={16} /> Upload Photo
         </button>
       </div>
 
@@ -102,7 +107,7 @@ export default function AdminFacilitiesPage() {
             cursor: 'pointer'
           }}
         >
-          11. Smart Classrooms ({(facilityItems || []).filter(f => f.sectionType === 'CLASSROOM').length})
+          11. Smart Classrooms ({(facilityItems || []).filter(f => f.sectionType === 'CLASSROOM' && f.photoUrl).length})
         </button>
 
         <button
@@ -118,7 +123,7 @@ export default function AdminFacilitiesPage() {
             cursor: 'pointer'
           }}
         >
-          12. Central Library &amp; Archives ({(facilityItems || []).filter(f => f.sectionType === 'LIBRARY').length})
+          12. Central Library &amp; Archives ({(facilityItems || []).filter(f => f.sectionType === 'LIBRARY' && f.photoUrl).length})
         </button>
 
         <button
@@ -134,57 +139,51 @@ export default function AdminFacilitiesPage() {
             cursor: 'pointer'
           }}
         >
-          13. Computer Centre ({(facilityItems || []).filter(f => f.sectionType === 'COMPUTER_CENTRE').length})
+          13. Computer Centre ({(facilityItems || []).filter(f => f.sectionType === 'COMPUTER_CENTRE' && f.photoUrl).length})
         </button>
       </div>
 
-      {/* Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
-        {filtered.map((item) => (
-          <div key={item.id} className="data-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div>
-              {item.photoUrl && (
-                <div style={{ height: '170px', overflow: 'hidden', background: '#592106' }}>
-                  <img src={item.photoUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                </div>
-              )}
-              <div style={{ padding: '1.25rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                  <span className="code-tag" style={{ fontSize: '0.72rem' }}>{item.badge || activeTab}</span>
-                  <div style={{ display: 'flex', gap: '0.35rem' }}>
-                    <button onClick={() => handleOpenEdit(item)} style={{ color: '#0369a1', background: 'none', border: 'none', cursor: 'pointer' }}>
-                      <Edit3 size={15} />
-                    </button>
-                    <button
-                      onClick={() => {
-                        if (window.confirm(`Delete "${item.title}"?`)) deleteFacilityItem(item.id);
-                      }}
-                      style={{ color: '#dc2626', background: 'none', border: 'none', cursor: 'pointer' }}
-                    >
-                      <Trash2 size={15} />
-                    </button>
-                  </div>
-                </div>
-                {item.statValue && (
-                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#472510', marginBottom: '0.2rem' }}>
-                    {item.statValue} <span style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700 }}>{item.statLabel}</span>
-                  </div>
-                )}
-                <h4 style={{ fontSize: '1.05rem', color: 'var(--primary-navy)', margin: '0 0 0.4rem' }}>{item.title}</h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>{item.description}</p>
+      {/* Photo-only Matrix Grid */}
+      {filtered.length === 0 ? (
+        <div className="data-card" style={{ padding: '3rem', textAlign: 'center', color: '#64748b' }}>
+          <Upload size={32} style={{ opacity: 0.45, marginBottom: '0.5rem' }} />
+          <p style={{ margin: 0 }}>No photos uploaded in this section yet. Click &ldquo;Upload Photo&rdquo; to add one.</p>
+        </div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.25rem' }}>
+          {filtered.map((item) => (
+            <div key={item.id} className="data-card" style={{ overflow: 'hidden', position: 'relative', aspectRatio: '4 / 3' }}>
+              <img src={item.photoUrl} alt="Facility" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <div style={{ position: 'absolute', top: '8px', right: '8px', display: 'flex', gap: '0.35rem' }}>
+                <button
+                  onClick={() => handleOpenEdit(item)}
+                  style={{ background: '#ffffff', color: '#592106', border: 'none', borderRadius: '4px', padding: '0.35rem', cursor: 'pointer', boxShadow: '0 2px 6px rgba(0,0,0,0.2)' }}
+                  title="Replace Photo"
+                >
+                  <Edit3 size={14} />
+                </button>
+                <button
+                  onClick={() => {
+                    if (window.confirm('Delete this photo?')) deleteFacilityItem(item.id);
+                  }}
+                  style={{ background: '#ef4444', color: '#ffffff', border: 'none', borderRadius: '4px', padding: '0.35rem', cursor: 'pointer', boxShadow: '0 2px 6px rgba(0,0,0,0.2)' }}
+                  title="Delete Photo"
+                >
+                  <Trash2 size={14} />
+                </button>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       {/* Modal */}
       {modalOpen && (
         <div className="modal-overlay" onClick={() => setModalOpen(false)}>
-          <div className="modal-dialog" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px' }}>
+          <div className="modal-dialog" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '520px' }}>
             <div className="modal-header">
               <h3 style={{ fontSize: '1.25rem', color: 'var(--primary-navy)' }}>
-                {editingItem ? `Edit Facility: ${editingItem.title}` : 'Add Facility Item'}
+                {editingItem ? 'Replace Facility Photo' : 'Upload Facility Photo'}
               </h3>
               <button onClick={() => setModalOpen(false)} style={{ fontSize: '1.5rem', color: 'var(--text-muted)', background: 'none', border: 'none', cursor: 'pointer' }}>
                 &times;
@@ -192,53 +191,25 @@ export default function AdminFacilitiesPage() {
             </div>
 
             <form onSubmit={handleSubmit}>
-              <div className="modal-body" style={{ maxHeight: '72vh', overflowY: 'auto' }}>
-                <div className="form-grid-2">
-                  <div className="form-group">
-                    <label>Facility Section *</label>
-                    <select className="form-control" value={form.sectionType} onChange={(e) => setForm({ ...form, sectionType: e.target.value })}>
-                      <option value="CLASSROOM">11. Smart Classrooms</option>
-                      <option value="LIBRARY">12. Central Library &amp; Archives</option>
-                      <option value="COMPUTER_CENTRE">13. Computer Centre</option>
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label>Section Badge</label>
-                    <input type="text" className="form-control" value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} />
-                  </div>
+              <div className="modal-body">
+                <div className="form-group">
+                  <label>Facility Section *</label>
+                  <select className="form-control" value={form.sectionType} onChange={(e) => setForm({ ...form, sectionType: e.target.value })}>
+                    <option value="CLASSROOM">11. Smart Classrooms</option>
+                    <option value="LIBRARY">12. Central Library &amp; Archives</option>
+                    <option value="COMPUTER_CENTRE">13. Computer Centre</option>
+                  </select>
                 </div>
 
                 <div className="form-group">
-                  <label>Title / Feature Heading *</label>
-                  <input type="text" required className="form-control" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-                </div>
-
-                {form.sectionType === 'LIBRARY' && (
-                  <div className="form-grid-2">
-                    <div className="form-group">
-                      <label>Highlight Stat Number (Optional)</label>
-                      <input type="text" className="form-control" placeholder="e.g. 55,000+" value={form.statValue} onChange={(e) => setForm({ ...form, statValue: e.target.value })} />
-                    </div>
-                    <div className="form-group">
-                      <label>Stat Label (Optional)</label>
-                      <input type="text" className="form-control" placeholder="e.g. Books in Finance & Accounting" value={form.statLabel} onChange={(e) => setForm({ ...form, statLabel: e.target.value })} />
-                    </div>
-                  </div>
-                )}
-
-                <div className="form-group">
-                  <label>Upload Facility Photograph</label>
+                  <label>Upload Photograph *</label>
                   <input type="file" accept="image/*" className="form-control" onChange={handleFileUpload} />
+                  {uploading && <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.35rem' }}>Uploading photo...</div>}
                   {form.photoUrl && (
-                    <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', height: '140px', border: '1px solid #cbd5e1' }}>
+                    <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', height: '200px', border: '1px solid #cbd5e1' }}>
                       <img src={form.photoUrl} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
                   )}
-                </div>
-
-                <div className="form-group">
-                  <label>Description *</label>
-                  <textarea rows={3} required className="form-control" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
                 </div>
               </div>
 
@@ -246,8 +217,8 @@ export default function AdminFacilitiesPage() {
                 <button type="button" onClick={() => setModalOpen(false)} className="btn-outline-white" style={{ color: 'var(--primary-navy)', borderColor: 'var(--border-subtle)' }}>
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary-gold">
-                  {editingItem ? 'Save Changes' : 'Add Facility'}
+                <button type="submit" className="btn-primary-gold" disabled={uploading}>
+                  {editingItem ? 'Save Photo' : 'Publish Photo'}
                 </button>
               </div>
             </form>

@@ -20,6 +20,12 @@ public class HeroSlide {
     private String tag;
 
     @Column(length = 255)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(length = 255)
     private String caption;
 
     @Column(name = "bg_image_url", length = 500, nullable = false)

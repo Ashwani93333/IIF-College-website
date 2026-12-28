@@ -91,6 +91,8 @@ export default function AdminLandingMediaPage() {
   const [editingHero, setEditingHero] = useState(null);
   const [heroForm, setHeroForm] = useState({
     tag: '',
+    title: '',
+    description: '',
     caption: '',
     bgImage: '',
     order: 1,
@@ -124,10 +126,10 @@ export default function AdminLandingMediaPage() {
     ? gallery
     : gallery.filter(item => item.category === galleryFilter);
 
-  const handleFileChange = async (e, callback) => {
+  const handleFileChange = async (e, callback, folder = 'gallery') => {
     const file = e.target.files?.[0];
     if (file) {
-      const url = await uploadFile(file, 'gallery');
+      const url = await uploadFile(file, folder);
       callback(url);
     }
   };
@@ -138,16 +140,20 @@ export default function AdminLandingMediaPage() {
       setEditingHero(slide);
       setHeroForm({
         tag: slide.tag || '',
-        caption: slide.caption || '',
+        title: slide.title || '',
+        description: slide.description || slide.caption || '',
+        caption: slide.caption || slide.description || '',
         bgImage: slide.bgImage || '',
-        order: slide.order || 1,
+        order: slide.order ?? slide.displayOrder ?? 1,
         isActive: slide.isActive !== false
       });
     } else {
       setEditingHero(null);
       setHeroForm({
         tag: 'CAMPUS OVERVIEW',
-        caption: 'IIFCCMS • Greater Noida (College Code: 472/454)',
+        title: '',
+        description: '',
+        caption: '',
         bgImage: '',
         order: heroSlides.length + 1,
         isActive: true
@@ -312,7 +318,7 @@ export default function AdminLandingMediaPage() {
                   </button>
                   <button
                     onClick={() => {
-                      if (window.confirm(`Delete slide: "${slide.caption}"?`)) {
+                      if (window.confirm(`Delete slide: "${slide.title || slide.description || slide.caption}"?`)) {
                         deleteHeroSlide(slide.id);
                       }
                     }}
@@ -329,9 +335,14 @@ export default function AdminLandingMediaPage() {
                   <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-gold-dark)', textTransform: 'uppercase' }}>
                     {slide.tag}
                   </div>
-                  <h4 style={{ fontSize: '0.98rem', color: 'var(--primary-navy)', margin: '0.3rem 0 0.5rem' }}>
-                    {slide.caption}
-                  </h4>
+                  {slide.title && (
+                    <h4 style={{ fontSize: '1.05rem', color: 'var(--primary-navy)', margin: '0.3rem 0 0.25rem', fontWeight: 800 }}>
+                      {slide.title}
+                    </h4>
+                  )}
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.2rem 0 0.5rem', lineHeight: 1.45 }}>
+                    {slide.description || slide.caption}
+                  </p>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0', fontSize: '0.8rem', color: '#64748b' }}>
                   <span>Status: <strong style={{ color: slide.isActive !== false ? '#16a34a' : '#dc2626' }}>{slide.isActive !== false ? 'Live on Landing' : 'Hidden'}</strong></span>
@@ -448,24 +459,37 @@ export default function AdminLandingMediaPage() {
             <form onSubmit={handleSaveHero}>
               <div className="modal-body">
                 <div className="form-group">
-                  <label>Banner Category Tag (e.g. CAMPUS OVERVIEW, CAREER LAUNCHPAD) *</label>
+                  <label>Banner Category Tag (e.g. CAMPUS OVERVIEW, CAREER LAUNCHPAD)</label>
                   <input
                     type="text"
-                    required
                     className="form-control"
+                    placeholder="e.g. CAMPUS OVERVIEW"
                     value={heroForm.tag}
                     onChange={e => setHeroForm({ ...heroForm, tag: e.target.value })}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label>Banner Main Caption / Heading *</label>
-                  <textarea
-                    rows="2"
+                  <label>Banner Title *</label>
+                  <input
+                    type="text"
                     required
                     className="form-control"
-                    value={heroForm.caption}
-                    onChange={e => setHeroForm({ ...heroForm, caption: e.target.value })}
+                    placeholder="Enter banner title / headline"
+                    value={heroForm.title}
+                    onChange={e => setHeroForm({ ...heroForm, title: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Banner Description *</label>
+                  <textarea
+                    rows="3"
+                    required
+                    className="form-control"
+                    placeholder="Enter banner description shown on the landing page"
+                    value={heroForm.description}
+                    onChange={e => setHeroForm({ ...heroForm, description: e.target.value, caption: e.target.value })}
                   />
                 </div>
 
@@ -475,7 +499,7 @@ export default function AdminLandingMediaPage() {
                     type="file"
                     accept="image/*"
                     className="form-control"
-                    onChange={e => handleFileChange(e, (url) => setHeroForm({ ...heroForm, bgImage: url }))}
+                    onChange={e => handleFileChange(e, (url) => setHeroForm({ ...heroForm, bgImage: url }), 'hero')}
                   />
                   <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
                     *Recommended size: 1920x800px. High resolution JPG or PNG.

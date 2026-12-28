@@ -63,7 +63,6 @@ export default function AboutPage() {
     governors,
     managingCommittee,
     advisoryCouncil,
-    principalDesk,
     approvals,
     publicDisclosures,
     socialInitiatives
@@ -89,7 +88,6 @@ export default function AboutPage() {
     { key: 'board-of-governors', label: 'Board of Governors', icon: <Building2 size={17} /> },
     { key: 'managing-committee', label: 'Managing Committee', icon: <Users size={17} /> },
     { key: 'advisory-council', label: 'Advisory Council', icon: <Shield size={17} /> },
-    { key: 'principal', label: 'Principal', icon: <GraduationCap size={17} /> },
     { key: 'approvals-affiliations', label: 'Approvals & Affiliations', icon: <CheckCircle2 size={17} /> },
     { key: 'public-disclosure', label: 'Public Disclosure', icon: <FileText size={17} /> },
     { key: 'social-initiatives', label: 'Social Initiatives', icon: <HeartHandshake size={17} /> },
@@ -462,80 +460,37 @@ export default function AboutPage() {
               </div>
             )}
 
-            {/* 7. Principal */}
-            {currentTab === 'principal' && (
-              <div className="tab-content-card">
-                <div className="content-badge">ACADEMIC &amp; INSTITUTIONAL LEADERSHIP</div>
-                <h2 className="content-heading">{principalDesk?.headline || "Principal's Desk"}</h2>
-
-                {!principalDesk ? (
-                  <div className="empty-state-box" style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
-                    Principal&apos;s Desk profile has not been published yet.
-                  </div>
-                ) : (
-                  <>
-                    {/* Photo Split Layout with Yellow Background Card */}
-                    <div className="tab-photo-split-block" style={{ alignItems: 'stretch', marginBottom: '2rem' }}>
-                      <div className="tab-photo-frame" style={{ minHeight: '280px' }}>
-                        {principalDesk.photoUrl ? (
-                          <img src={principalDesk.photoUrl} alt="Principal, IIFCCMS" />
-                        ) : (
-                          <div style={{ width: '100%', height: '100%', minHeight: '280px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f1f5f9', color: '#94a3b8' }}>
-                            <GraduationCap size={48} />
-                          </div>
-                        )}
-                        <div className="tab-photo-badge">{principalDesk.badgeText || 'PRINCIPAL & PROFESSOR'}</div>
-                      </div>
-                      <div className="tab-split-content" style={{
-                        background: '#f4b638',
-                        padding: '1.75rem',
-                        borderRadius: '8px',
-                        boxShadow: '0 4px 12px rgba(244, 182, 56, 0.25)',
-                        border: '1px solid #e0a328',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'center'
-                      }}>
-                        <p style={{ fontSize: '1.12rem', color: '#000000', fontWeight: 700, lineHeight: 1.75, margin: 0 }}>
-                          &ldquo; {principalDesk.quote} &rdquo;
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="rich-text-content">
-                      {(principalDesk.bodyContent || '').split('\n').filter(Boolean).map((para, idx) => (
-                        <p key={idx}>{para}</p>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
-
             {/* 8. Approvals & Affiliations */}
-            {currentTab === 'approvals-affiliations' && (
-              <div className="tab-content-card">
-                <h2 className="ref-tab-title">Approvals &amp; Affiliations</h2>
+            {currentTab === 'approvals-affiliations' && (() => {
+              const isCcsu = (d) => {
+                const c = (d.category || '').toLowerCase();
+                return c.includes('ccsu') || c.includes('university affiliation');
+              };
+              const aicteDocs = approvalDocs.filter(d => !isCcsu(d));
+              const ccsuDocs = approvalDocs.filter(isCcsu);
 
-                {approvalDocs.length === 0 ? (
-                  <div className="empty-state-box" style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b' }}>
-                    No approvals or affiliation documents have been published yet.
-                  </div>
-                ) : (
+              return (
+                <div className="tab-content-card">
+                  <h2 className="ref-tab-title">Approvals &amp; Affiliations</h2>
+
                   <div className="ref-download-grid-container">
-                    {/* Column 1: Downloads Statutory Sanctions */}
+                    {/* Column 1: Downloads AICTE Approval */}
                     <div className="ref-download-col">
-                      <h3 className="ref-col-heading">Downloads Statutory Sanctions</h3>
+                      <h3 className="ref-col-heading">Downloads AICTE Approval</h3>
 
                       <div className="ref-doc-list">
-                        {approvalDocs
-                          .filter(d => !d.category || !d.category.toLowerCase().includes('ccsu'))
-                          .map((doc, idx) => (
+                        {aicteDocs.length === 0 ? (
+                          <div style={{ padding: '1.25rem', textAlign: 'center', background: '#f8fafc', borderRadius: '6px', color: '#64748b', fontSize: '0.92rem' }}>
+                            No AICTE Approval documents have been published yet.
+                          </div>
+                        ) : (
+                          aicteDocs.map((doc, idx) => (
                             <div key={doc.id || idx} className={`ref-doc-row ${idx % 2 === 0 ? 'shaded' : 'white'}`}>
                               <span className="ref-doc-title">{doc.title}</span>
                               <PdfDownloadBadge label={doc.title} fileUrl={doc.fileUrl} />
                             </div>
-                          ))}
+                          ))
+                        )}
                       </div>
                     </div>
 
@@ -544,24 +499,28 @@ export default function AboutPage() {
                       <h3 className="ref-col-heading">Downloads CCSU Affiliation Letter</h3>
 
                       <div className="ref-doc-list">
-                        {approvalDocs
-                          .filter(d => d.category && d.category.toLowerCase().includes('ccsu'))
-                          .map((doc, idx) => (
+                        {ccsuDocs.length === 0 ? (
+                          <div style={{ padding: '1.25rem', textAlign: 'center', background: '#f8fafc', borderRadius: '6px', color: '#64748b', fontSize: '0.92rem' }}>
+                            No CCSU Affiliation Letter documents have been published yet.
+                          </div>
+                        ) : (
+                          ccsuDocs.map((doc, idx) => (
                             <div key={doc.id || idx} className={`ref-doc-row ${idx % 2 === 0 ? 'shaded' : 'white'}`}>
                               <span className="ref-doc-title">{doc.title}</span>
                               <PdfDownloadBadge label={doc.title} fileUrl={doc.fileUrl} />
                             </div>
-                          ))}
+                          ))
+                        )}
                       </div>
                     </div>
                   </div>
-                )}
 
-                <div style={{ marginTop: '2rem', padding: '1rem 1.25rem', background: '#f8fafc', borderRadius: '8px', borderLeft: '4px solid #472510', fontSize: '1.08rem', color: '#000000', fontWeight: 700, lineHeight: 1.7 }}>
-                  <strong>Statutory Note:</strong> IIF College of Commerce and Management Studies (IIFCCMS) is affiliated to Chaudhary Charan Singh University, Meerut (Accredited NAAC A++ Grade). All academic circulars, enrollment records, and semester exam rosters conform directly to CCSU regulations.
+                  <div style={{ marginTop: '2rem', padding: '1rem 1.25rem', background: '#f8fafc', borderRadius: '8px', borderLeft: '4px solid #472510', fontSize: '1.08rem', color: '#000000', fontWeight: 700, lineHeight: 1.7 }}>
+                    <strong>Statutory Note:</strong> IIF College of Commerce and Management Studies (IIFCCMS) is affiliated to Chaudhary Charan Singh University, Meerut (Accredited NAAC A++ Grade). All academic circulars, enrollment records, and semester exam rosters conform directly to CCSU regulations.
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {/* 9. Public Disclosure */}
             {currentTab === 'public-disclosure' && (
@@ -619,31 +578,57 @@ export default function AboutPage() {
                   <div className="empty-state-box" style={{ padding: '2rem', textAlign: 'center', background: '#f8fafc', borderRadius: '8px', color: '#64748b', marginTop: '1.5rem' }}>
                     No social initiatives have been added yet.
                   </div>
-                ) : socialItems.map((item, idx) => (
-                  <div
-                    key={item.id || idx}
-                    className="ref-social-event-block"
-                    style={idx > 0 ? { marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid #e2e8f0' } : undefined}
-                  >
-                    <h3 className="ref-event-title">
-                      {item.title}{item.date || item.eventDate ? ` - ${item.date || item.eventDate}` : ''}
-                    </h3>
-                    <p className="ref-event-desc">{item.description}</p>
-                    {item.photoUrl && (
-                      <div className="ref-photo-cards-grid">
-                        <div className="ref-photo-card">
-                          <div className="ref-photo-wrapper">
-                            <img src={item.photoUrl} alt={item.title} />
-                            <div className="ref-crest-badge">
-                              <span className="crest-title">IIFCCMS</span>
-                              <span className="crest-sub">GREATER NOIDA</span>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', marginTop: '1.75rem' }}>
+                    {socialItems.map((item, idx) => (
+                      <div
+                        key={item.id || idx}
+                        className="tab-photo-split-block"
+                        style={{
+                          alignItems: 'stretch',
+                          marginBottom: 0,
+                          gridTemplateColumns: item.photoUrl ? undefined : '1fr'
+                        }}
+                      >
+                        {item.photoUrl && (
+                          <div className="tab-photo-frame" style={{ minHeight: '250px' }}>
+                            <img src={item.photoUrl} alt={item.title} style={{ objectFit: 'cover' }} />
+                            <div className="tab-photo-badge">
+                              {item.date || item.eventDate || 'IIFCCMS • SOCIAL INITIATIVE'}
                             </div>
                           </div>
+                        )}
+                        <div
+                          className="tab-split-content"
+                          style={{
+                            background: '#f8fafc',
+                            padding: '1.75rem',
+                            borderRadius: '10px',
+                            border: '1px solid #e2e8f0',
+                            borderLeft: '4px solid #472510',
+                            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'center'
+                          }}
+                        >
+                          <h3 style={{ fontSize: '1.35rem', color: '#472510', fontWeight: 800, margin: '0 0 0.35rem' }}>
+                            {item.title}
+                          </h3>
+                          {(item.date || item.eventDate) && (
+                            <p style={{ fontSize: '0.92rem', color: '#64748b', fontWeight: 700, margin: '0 0 0.9rem' }}>
+                              Date: {item.date || item.eventDate}
+                            </p>
+                          )}
+                          <div style={{ borderTop: '1px solid #cbd5e1', margin: '0.25rem 0 0.95rem' }} />
+                          <p style={{ fontSize: '1.02rem', color: '#334155', fontWeight: 500, lineHeight: 1.7, margin: 0 }}>
+                            {item.description}
+                          </p>
                         </div>
                       </div>
-                    )}
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
             )}
 

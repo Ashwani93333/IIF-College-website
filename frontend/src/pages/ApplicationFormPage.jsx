@@ -5,16 +5,17 @@ import MarqueeAlert from '../components/public/MarqueeAlert';
 import Footer from '../components/public/Footer';
 import { useApp } from '../context/AppContext';
 import { 
-  CheckCircle2, ArrowLeft, Download, Copy, Check, Mail 
+  CheckCircle2, ArrowLeft, Download, Copy, Check, Mail, AlertTriangle 
 } from 'lucide-react';
 import ApplicationWizard from '../components/application/ApplicationWizard';
 import ApplicationPrint from '../components/application/ApplicationPrint';
 import { downloadPdf } from '../utils/pdfGenerator';
 
 export default function ApplicationFormPage() {
-  const { submitApplication } = useApp();
+  const { submitApplication, backendOffline } = useApp();
   const [submittedApp, setSubmittedApp] = useState(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [serverError, setServerError] = useState('');
   const [copiedId, setCopiedId] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -44,13 +45,17 @@ export default function ApplicationFormPage() {
       details: formData
     };
 
+    setServerError('');
     const saved = await submitApplication(applicationRecord);
-    const newRecord = saved || { 
-      applicationId: `IIFCCMS-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-      savedLocally: true
-    };
+    if (!saved || saved.error) {
+      setServerError(
+        saved?.message ||
+        'Server error: Could not connect to the admissions server. Your application was NOT submitted. Please try again later or contact the Admissions Office.'
+      );
+      return;
+    }
 
-    setSubmittedApp({ ...newRecord, rawData: formData });
+    setSubmittedApp({ ...saved, rawData: formData });
     setShowSuccessModal(true);
   };
 
@@ -415,6 +420,100 @@ export default function ApplicationFormPage() {
                 }}
               >
                 <Download size={18} /> Download Application Form (PDF)
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Server Offline Banner */}
+        {backendOffline && (
+          <div className="no-print iif-server-alert-banner" role="alert">
+            <AlertTriangle size={22} style={{ flexShrink: 0, color: '#991b1b' }} />
+            <div>
+              <strong style={{ display: 'block', color: '#411b04', fontSize: '0.96rem', marginBottom: '0.15rem' }}>
+                Server Temporarily Unavailable
+              </strong>
+              <span style={{ color: '#462e1c', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                We are currently displaying static institutional details because the backend server cannot be reached. Online application submission requires a live server connection.
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Server Error Modal on Submit */}
+        {serverError && (
+          <div
+            className="no-print"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: 'rgba(65, 27, 4, 0.78)',
+              backdropFilter: 'blur(5px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 999999,
+              padding: '1.25rem'
+            }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setServerError('');
+            }}
+          >
+            <div style={{
+              background: '#ffffff',
+              borderRadius: '18px',
+              border: '2px solid #b91c1c',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.4)',
+              maxWidth: '500px',
+              width: '100%',
+              padding: '2rem 1.75rem',
+              textAlign: 'center'
+            }}>
+              <div style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                background: '#fee2e2',
+                color: '#b91c1c',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 1rem'
+              }}>
+                <AlertTriangle size={34} />
+              </div>
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#411b04', margin: '0 0 0.6rem' }}>
+                Server Error — Submission Failed
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: '#334155', lineHeight: 1.6, margin: '0 0 1.35rem' }}>
+                {serverError}
+              </p>
+              <div style={{
+                background: '#fef3c7',
+                border: '1px solid #f6c449',
+                borderRadius: '8px',
+                padding: '0.7rem 0.9rem',
+                fontSize: '0.82rem',
+                color: '#462e1c',
+                marginBottom: '1.4rem'
+              }}>
+                No confirmation email has been sent and no Reference ID was generated. Your entered form details are still on screen so you can retry once the server is available.
+              </div>
+              <button
+                type="button"
+                onClick={() => setServerError('')}
+                style={{
+                  background: '#472510',
+                  color: '#ffcc4e',
+                  border: 'none',
+                  borderRadius: '8px',
+                  padding: '0.75rem 1.75rem',
+                  fontWeight: 800,
+                  fontSize: '0.95rem',
+                  cursor: 'pointer'
+                }}
+              >
+                Close &amp; Retry Later
               </button>
             </div>
           </div>
